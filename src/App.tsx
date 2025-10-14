@@ -1,6 +1,6 @@
 function App() {
    return (
-       <div>Hello GRPS!!!</div>
+       <div>Hello GRPS</div>
    )
 }
 
