@@ -1,0 +1,102 @@
+import Button from "../../common/Button.tsx";
+import {Link, NavLink} from "react-router-dom";
+import {useState} from "react";
+import {useSelector} from "react-redux";
+import {isUserAuthenticated} from "../../../store/reducers/auth.ts";
+import Avatar from "../../common/Avatar.tsx";
+import {FaBars, FaTimes} from "react-icons/fa";
+import Cart from "../../common/Cart.tsx";
+import Logo from "../../common/Logo.tsx";
+
+interface NavItem {
+    name: string;
+    path: string;
+}
+
+const navItems: NavItem[] = [
+    {name: "Trang chủ", path: "/"},
+    {name: "Sản phẩm", path: "/products"},
+    {name: "Liên hệ", path: "/about-us"},
+
+];
+
+const Header = () => {
+    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+    const isAuthenticated = useSelector(isUserAuthenticated);
+
+
+    const linkClass = ({isActive}: { isActive: boolean }) =>
+        `transition-colors duration-200 !leading-relaxed ${
+            isActive ? "font-semibold border-b-2 border-white pb-1" : ""
+        }`;
+
+    const AuthButtons = () => (
+        <div className="hidden lg:flex items-center space-x-6">
+            <Link to="/signup" className="font-medium transition-colors duration-300">
+                Đăng ký
+            </Link>
+            <Link to="/login">
+                <Button customVariant={'orange'} className="!py-4 !px-4 !font-medium">
+                    Đăng nhập
+                </Button>
+            </Link>
+        </div>
+    );
+
+    return <header className="fixed top-0 z-50 w-full lg:px-20 h-18 flex border-b border-gray-200 bg-white">
+        <div className="container mx-auto px-6 py-2 flex justify-between items-center">
+            <Logo hasTitle/>
+            <nav className="hidden md:flex items-center space-x-8 !leading-relaxed">
+                {navItems.map(navItem =>
+                    <NavLink to={navItem.path} className={linkClass}>{navItem.name}</NavLink>
+                )}
+            </nav>
+            {/*<div className="flex items-center space-x-4">*/}
+            {/*    <Input*/}
+            {/*        prefix={<SearchOutlined className="text-gray-400"/>}*/}
+            {/*        placeholder="Search for..."*/}
+            {/*        className="!rounded-full"*/}
+            {/*    />*/}
+
+            {/*</div>*/}
+            <div className="hidden lg:block">
+                {isAuthenticated ? <div className={'flex items-center gap-10'}><Cart/><Avatar/></div> :
+                    <AuthButtons/>}
+            </div>
+
+            <div className="lg:hidden">
+                <button onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
+                    {isMobileMenuOpen ? <FaTimes size={24}/> : <FaBars size={24}/>}
+                </button>
+            </div>
+        </div>
+        <div
+            className={`lg:hidden absolute w-full bg-red transition-all duration-300 ease-in-out overflow-hidden ${isMobileMenuOpen ? 'max-h-screen py-4' : 'max-h-0'}`}>
+            <ul className="flex flex-col items-center space-y-4 ">
+                {navItems.map((navItem) => (
+                    <NavLink to={navItem.path} className={linkClass}>{navItem.name}</NavLink>
+                ))}
+            </ul>
+            <div className="mt-6 pt-4 border-t border-gray-700 flex flex-col items-center space-y-4 px-6">
+                {isAuthenticated ? (
+                    <div className={'flex items-center gap-10'}><Cart/><Avatar/></div>
+                ) : (
+                    <>
+                        <Link to="/signup" className="w-full text-center font-medium "
+                              onClick={() => setIsMobileMenuOpen(false)}>
+                            Đăng ký
+                        </Link>
+                        <Link to="/login" className="w-full" onClick={() => setIsMobileMenuOpen(false)}>
+                            <Button customVariant={'orange'} className="w-full">
+                                Đăng nhập
+                            </Button>
+                        </Link>
+                    </>
+                )}
+            </div>
+        </div>
+
+    </header>
+};
+
+export default Header;
