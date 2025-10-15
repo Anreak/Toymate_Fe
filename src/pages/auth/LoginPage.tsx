@@ -2,7 +2,6 @@ import authBanner from "../../assets/images/auth-banner.png"
 import Button from "../../components/common/Button.tsx";
 import Input from "../../components/common/Input.tsx";
 import {Form} from "antd";
-import FormItem from "antd/es/form/FormItem";
 import {useAuth} from "../../hooks/useAuth.ts";
 
 const LoginPage = () => {
@@ -29,41 +28,55 @@ const LoginPage = () => {
                         Đăng nhập vào <span className="text-primary">ToyMate</span>
                     </h2>
 
-                    <Form form={form} onFinish={handleLogin} className="space-y-5">
-                        <FormItem>
+                    <Form
+                        form={form}
+                        layout="vertical"
+                        onFinish={handleLogin}
+                        className="space-y-5"
+                    >
+                        <Form.Item
+                            name="email"
+                            label="Email"
+                            rules={[
+                                {required: true, message: "Vui lòng nhập email!"},
+                                {type: "email", message: "Email không hợp lệ!"},
+                            ]}
+                        >
                             <Input
-                                customVariant={'borderBottom'}
-                                label={'Email'}
-                                type="text"
-                                placeholder="Email"
+                                customVariant="borderBottom"
+                                type="email"
+                                placeholder="Nhập email của bạn"
                             />
-                        </FormItem>
-                        <FormItem>
-                            <Input
-                                customVariant={'borderBottom'}
-                                label={'Mật khẩu'}
-                                type="password"
-                                placeholder="Mật khẩu"
-                            />
-                        </FormItem>
+                        </Form.Item>
 
-                        <FormItem>
-                            <div className="flex items-center justify-between pt-4">
-                                <Button
-                                    disabled={isLoading}
-                                    customVariant={'orange'}
-                                    htmlType="submit"
-                                >
-                                    Đăng nhập
-                                </Button>
-                                <a
-                                    href="#"
-                                    className="!text-red-500 text-sm hover:!underline hover:!text-red-600"
-                                >
-                                    Forget Password?
-                                </a>
-                            </div>
-                        </FormItem>
+                        <Form.Item
+                            name="password"
+                            label="Mật khẩu"
+                            rules={[{required: true, message: "Vui lòng nhập mật khẩu!"}]}
+                        >
+                            <Input
+                                customVariant="borderBottom"
+                                type="password"
+                                placeholder="Nhập mật khẩu"
+                            />
+                        </Form.Item>
+
+                        <div className="flex items-center justify-between pt-4">
+                            <Button
+                                disabled={isLoading}
+                                customVariant="orange"
+                                htmlType="submit"
+                            >
+                                {isLoading ? "Đang đăng nhập..." : "Đăng nhập"}
+                            </Button>
+
+                            <a
+                                href="#"
+                                className="text-sm text-secondary hover:underline hover:text-primary"
+                            >
+                                Quên mật khẩu?
+                            </a>
+                        </div>
                     </Form>
                 </div>
             </div>

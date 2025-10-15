@@ -1,9 +1,10 @@
 import {useState} from 'react';
 import {useAxiosInstance} from "./useAxiosInstance";
-import type {AxiosResponse} from "axios";
+import type {AxiosError, AxiosResponse} from "axios";
 import type {ILoginRequest, ILoginResponse} from "../types/auth.type";
 import {useDispatch} from "react-redux";
 import {loginSuccess} from "../store/reducers/auth.ts";
+import {getErrorMessage} from "../utils/helpers.ts";
 
 export const useAuth = () => {
     const instance = useAxiosInstance();
@@ -22,7 +23,7 @@ export const useAuth = () => {
             dispatch(loginSuccess(data));
             return data;
         } catch (error) {
-            console.log(error);
+            getErrorMessage(error as AxiosError);
             throw error;
         } finally {
             setIsLoading(false);
