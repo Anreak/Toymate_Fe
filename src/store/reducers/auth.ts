@@ -1,0 +1,52 @@
+import {createSelector, createSlice, type PayloadAction,} from "@reduxjs/toolkit";
+import type {IAppState} from "../store.ts";
+import type {ILoginResponse} from "../../types/auth.type.ts";
+
+export interface IAuthState {
+    isUserAuthenticated: boolean;
+    accessToken: string;
+    roleName: string
+}
+
+
+const initialState: IAuthState = {
+    isUserAuthenticated: false,
+    accessToken: "",
+    roleName: "",
+};
+
+const authReducer = createSlice({
+    name: "user",
+    initialState,
+    reducers: {
+        loginSuccess(state: IAuthState, action: PayloadAction<ILoginResponse>) {
+            const {data} = action.payload;
+            state.isUserAuthenticated = true;
+            state.accessToken = data
+        },
+        setAccessToken(state: IAuthState, action: PayloadAction<string>) {
+            state.accessToken = action.payload;
+        },
+        logOut() {
+            return initialState;
+        },
+    },
+});
+
+const rootState = (state: IAppState) => state.auth;
+
+export const getAccessToken = createSelector(
+    rootState,
+    (state: IAuthState) => state.accessToken,
+);
+export const getRole = createSelector(
+    rootState,
+    (state: IAuthState) => state.roleName,
+);
+export const isUserAuthenticated = createSelector(
+    rootState,
+    (state: IAuthState) => state.isUserAuthenticated,
+);
+export const {logOut, loginSuccess, setAccessToken} = authReducer.actions;
+
+export default authReducer;

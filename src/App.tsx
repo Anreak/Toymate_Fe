@@ -1,7 +1,16 @@
+import {RouterProvider} from "react-router-dom";
+import {router} from "./router/routes.tsx";
+import {ConfigProvider} from "antd";
+
 function App() {
-   return (
-       <div>Hello GRPS</div>
-   )
+    return <ConfigProvider
+        theme={{
+            token: {
+                colorPrimary: "#DB4444",
+            }
+        }}>
+        <RouterProvider router={router}/>
+    </ConfigProvider>
 }
 
 export default App
