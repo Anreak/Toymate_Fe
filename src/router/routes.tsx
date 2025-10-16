@@ -4,6 +4,10 @@ import CustomerLayout from "../components/buyer/layout/CustomerLayout.tsx";
 import AuthRoute from "./AuthRoute.tsx";
 import LoginPage from "../pages/auth/LoginPage.tsx";
 import Homepage from "../pages/buyer/Homepage.tsx";
+import RequireAuth from "./RequireAuth.tsx";
+import {ROLES} from "../constants/role.ts";
+import AdminLayout from "../components/admin/layout/AdminLayout.tsx";
+import CategoryPage from "../pages/admin/CategoryPage.tsx";
 
 export const routes: RouteObject[] = [
     {
@@ -15,6 +19,15 @@ export const routes: RouteObject[] = [
                     {
                         path: "/",
                         element: <Homepage/>
+                    }
+                ]
+            },
+            {
+                element: <AdminLayout/>,
+                children: [
+                    {
+                        path: "/admin/categories",
+                        element: <CategoryPage/>
                     }
                 ]
             }
@@ -33,6 +46,20 @@ export const routes: RouteObject[] = [
                 ]
             }
 
+        ]
+    },
+    {
+        element: <RequireAuth allowedRoles={[ROLES.ADMIN]}/>,
+        children: [
+            {
+                element: <AdminLayout/>,
+                children: [
+                    {
+                        path: "/admin/categories",
+                        element: <CategoryPage/>
+                    }
+                ]
+            }
         ]
     }
 ]

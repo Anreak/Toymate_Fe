@@ -8,7 +8,6 @@ export interface IAuthState {
     roleName: string
 }
 
-
 const initialState: IAuthState = {
     isUserAuthenticated: false,
     accessToken: "",

@@ -21,7 +21,7 @@ const Button: React.FC<MyButtonProps> = ({
             bgColor = "bg-primary !text-white";
             break;
         case "white":
-            bgColor = "!bg-transparent";
+            bgColor = "!bg-transparent !text-black";
             break;
     }
     return (
