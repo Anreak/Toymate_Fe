@@ -1,8 +1,8 @@
-import {useAxiosInstance} from "./useAxiosInstance.tsx";
-import type {AxiosError, AxiosResponse} from "axios";
-import type {ICategoryResponse, ICreateCategoryRequest} from "../types/category.type.ts";
-import {useCallback, useState} from "react";
-import {getErrorMessage} from "../utils/helpers.ts";
+import { useAxiosInstance } from "./useAxiosInstance.tsx";
+import type { AxiosError, AxiosResponse } from "axios";
+import type { ICategoryResponse, ICreateCategoryRequest, IUpdateCategoryRequest } from "../types/category.type.ts";
+import { useCallback, useState } from "react";
+import { getErrorMessage } from "../utils/helpers.ts";
 
 export const useCategory = () => {
     const instance = useAxiosInstance()
@@ -25,5 +25,21 @@ export const useCategory = () => {
         }
     }
 
-    return {listCategories, getListCategories, createCategory}
+    const updateCategory = async (payload: IUpdateCategoryRequest) => {
+        try {
+            await instance.put("/api/Category", payload)
+        } catch (error) {
+            getErrorMessage(error as AxiosError)
+        }
+    }
+
+    const deleteCategory = async (id: number) => {
+        try {
+            await instance.delete(`/api/Category/${id}`)
+        } catch (error) {
+            getErrorMessage(error as AxiosError)
+        }
+    }
+
+    return { listCategories, getListCategories, createCategory, updateCategory, deleteCategory }
 }
