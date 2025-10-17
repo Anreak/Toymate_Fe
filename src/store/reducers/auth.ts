@@ -21,7 +21,8 @@ const authReducer = createSlice({
         loginSuccess(state: IAuthState, action: PayloadAction<ILoginResponse>) {
             const {data} = action.payload;
             state.isUserAuthenticated = true;
-            state.accessToken = data
+            state.accessToken = data.token
+            state.roleName = data.role
         },
         setAccessToken(state: IAuthState, action: PayloadAction<string>) {
             state.accessToken = action.payload;

@@ -8,7 +8,7 @@ const PublicRoute = () => {
     const roles = useSelector(getRole);
     let children = <Suspense fallback={<div>Loading...</div>}><Outlet/></Suspense>;
     if (roles.includes(ROLES.ADMIN)) {
-        children = <Navigate to={"/admin/dashboard"}/>;
+        children = <Navigate to={"/admin/categories"}/>;
     }
     return children
 };

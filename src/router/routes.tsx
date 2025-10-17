@@ -22,15 +22,7 @@ export const routes: RouteObject[] = [
                     }
                 ]
             },
-            {
-                element: <AdminLayout/>,
-                children: [
-                    {
-                        path: "/admin/categories",
-                        element: <CategoryPage/>
-                    }
-                ]
-            }
+            
         ]
     },
     {

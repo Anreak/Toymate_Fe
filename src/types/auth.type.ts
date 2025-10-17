@@ -6,5 +6,8 @@ export interface ILoginRequest {
 export interface ILoginResponse {
     result: number,
     message: string | null,
-    data: string
+    data: {
+        token: string
+        role: string
+    }
 }
