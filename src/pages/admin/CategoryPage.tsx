@@ -55,7 +55,6 @@ const CategoryPage: React.FC = () => {
             render: (_, record) => (
                 <Space size="middle">
                     <Button
-                        customVariant="white"
                         type="primary"
                         onClick={() => {
                             setSelectedCategory(record);
@@ -66,7 +65,6 @@ const CategoryPage: React.FC = () => {
                         Sửa
                     </Button>
                     <Button
-                        customVariant="white"
                         type="primary"
                         danger
                         onClick={() => handleDelete(record.id)}
@@ -82,7 +80,7 @@ const CategoryPage: React.FC = () => {
         <div className="p-6 bg-white rounded-xl shadow-md">
             <Space className="flex justify-between mb-4">
                 <Title level={3} className="text-primary">Category Management</Title>
-                <Button customVariant={'white'} type="primary" onClick={() => setIsCreateModalOpen(true)}>
+                <Button type="primary" onClick={() => setIsCreateModalOpen(true)}>
                     + Thêm danh mục
                 </Button>
             </Space>
