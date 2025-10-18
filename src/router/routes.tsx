@@ -10,7 +10,12 @@ import AdminLayout from "../components/admin/layout/AdminLayout.tsx";
 import CategoryPage from "../pages/admin/CategoryPage.tsx";
 import ProductListingPage from "../pages/buyer/ProductListingPage.tsx";
 import ProductDetailPage from "../pages/buyer/ProductDetailPage.tsx";
+<<<<<<< HEAD
 import DiscountPage from "../pages/admin/DiscountPage.tsx";
+=======
+import RegisterPage from "../pages/auth/RegisterPage.tsx";
+import VerifyEmailPage from "../pages/auth/VerifyEmailPage.tsx";
+>>>>>>> 43b7a7ce4a9a4ea9052ad98b7e07016b16727a02
 
 export const routes: RouteObject[] = [
     {
@@ -45,6 +50,14 @@ export const routes: RouteObject[] = [
                     {
                         path: '/login',
                         element: <LoginPage/>
+                    },
+                    {
+                        path: '/signup',
+                        element: <RegisterPage/>
+                    },
+                    {
+                        path: '/verify-email',
+                        element: <VerifyEmailPage/>
                     },
                 ]
             }

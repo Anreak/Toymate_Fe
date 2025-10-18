@@ -15,7 +15,7 @@ const CategoryBrowseSection: React.FC<CategoryBrowseSectionProps> = ({loading}) 
         getListCategories().then()
     }, [getListCategories])
     return (
-        <section className="container mx-auto mt-20">
+        <section className="container mx-auto mt-20 lg:px-20">
             <SectionHeader tag="Categories" title="Browse By Category"/>
 
             {loading ? (
