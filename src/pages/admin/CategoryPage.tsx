@@ -21,7 +21,7 @@ const CategoryPage: React.FC = () => {
 
     const handleCreate = async (values: ICreateCategoryRequest) => {
         await createCategory(values);
-        message.success("Tạo danh mục thành công!");
+
         setIsCreateModalOpen(false);
         form.resetFields();
         await getListCategories();
@@ -30,7 +30,6 @@ const CategoryPage: React.FC = () => {
     const handleUpdate = async (values: IUpdateCategoryRequest) => {
         if (selectedCategory) {
             await updateCategory({...values, id: selectedCategory.id});
-            message.success("Cập nhật danh mục thành công!");
             setIsUpdateModalOpen(false);
             updateForm.resetFields();
             setSelectedCategory(null);
@@ -91,6 +90,7 @@ const CategoryPage: React.FC = () => {
                 columns={columns}
                 dataSource={listCategories}
                 pagination={{pageSize: 5}}
+                scroll={{x: 'max-content'}}
             />
 
             <Modal

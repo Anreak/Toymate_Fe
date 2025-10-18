@@ -1,8 +1,9 @@
 import {useAxiosInstance} from "./useAxiosInstance.tsx";
 import type {AxiosError, AxiosResponse} from "axios";
-import type {IDiscountResponse, ICreateDiscountRequest, IUpdateDiscountRequest} from "../types/discount.type.ts";
+import type {ICreateDiscountRequest, IDiscountResponse, IUpdateDiscountRequest} from "../types/discount.type.ts";
 import {useCallback, useState} from "react";
 import {getErrorMessage} from "../utils/helpers.ts";
+import {notification} from "antd";
 
 export const useDiscount = () => {
     const instance = useAxiosInstance()
@@ -28,6 +29,7 @@ export const useDiscount = () => {
     const updateDiscount = async (payload: IUpdateDiscountRequest) => {
         try {
             await instance.put("/api/Discount", payload)
+            notification.success({message: "Cập nhật mã giảm giá thành công!"});
         } catch (error) {
             getErrorMessage(error as AxiosError)
         }
@@ -51,5 +53,5 @@ export const useDiscount = () => {
         }
     }, [instance])
 
-    return { listDiscounts, getListDiscounts, createDiscount, updateDiscount, deleteDiscount, getDiscountById }
+    return {listDiscounts, getListDiscounts, createDiscount, updateDiscount, deleteDiscount, getDiscountById}
 }

@@ -1,13 +1,13 @@
-import React, { useEffect, useState } from "react";
-import { DatePicker, Form, Input, InputNumber, message, Modal, Space, Switch, Table, Typography } from "antd";
-import type { ColumnsType } from "antd/es/table";
-import { useDiscount } from "../../hooks/useDiscount.ts";
-import type { IDiscountResponse, ICreateDiscountRequest, IUpdateDiscountRequest } from "../../types/discount.type.ts";
+import React, {useEffect, useState} from "react";
+import {DatePicker, Form, Input, InputNumber, message, Modal, Space, Switch, Table, Typography} from "antd";
+import type {ColumnsType} from "antd/es/table";
+import {useDiscount} from "../../hooks/useDiscount.ts";
+import type {ICreateDiscountRequest, IDiscountResponse, IUpdateDiscountRequest} from "../../types/discount.type.ts";
 import Button from "../../components/common/Button.tsx";
-import dayjs, { Dayjs } from "dayjs"; // Vẫn cần Day.js cho DatePicker
+import dayjs, {Dayjs} from "dayjs"; // Vẫn cần Day.js cho DatePicker
 
-const { Title } = Typography;
-const { TextArea } = Input;
+const {Title} = Typography;
+const {TextArea} = Input;
 
 // --- Định nghĩa Kiểu dữ liệu cho Form (Để giải quyết lỗi TypeScript) ---
 // Tách biệt kiểu dữ liệu của Form (Dayjs) với kiểu dữ liệu của API (string)
@@ -89,7 +89,7 @@ const DiscountPage: React.FC = () => {
             } as IUpdateDiscountRequest;
 
             await updateDiscount(formattedValues);
-            message.success("Cập nhật mã giảm giá thành công!");
+
             setIsUpdateModalOpen(false);
             updateForm.resetFields();
             setSelectedDiscount(null);
@@ -106,10 +106,10 @@ const DiscountPage: React.FC = () => {
     // --- Định nghĩa Cột Bảng ---
 
     const columns: ColumnsType<IDiscountResponse> = [
-        { title: "ID", dataIndex: "id", key: "id", width: 80 },
-        { title: "Mã", dataIndex: "code", key: "code", width: 120 },
-        { title: "Loại", dataIndex: "discountType", key: "discountType", width: 120 },
-        { title: "Giá trị", dataIndex: "value", key: "value", width: 100 },
+        {title: "ID", dataIndex: "id", key: "id", width: 80},
+        {title: "Mã", dataIndex: "code", key: "code", width: 120},
+        {title: "Loại", dataIndex: "discountType", key: "discountType", width: 120},
+        {title: "Giá trị", dataIndex: "value", key: "value", width: 100},
         {
             title: "Trạng thái", dataIndex: "isActive", key: "isActive", width: 100,
             render: (isActive: boolean) => (
@@ -169,46 +169,56 @@ const DiscountPage: React.FC = () => {
                 rowKey="id"
                 columns={columns}
                 dataSource={listDiscounts}
-                pagination={{ pageSize: 10 }}
+                pagination={{pageSize: 10}}
             />
 
             {/* Modal Thêm mới */}
             <Modal
                 title="Thêm mã giảm giá mới"
                 open={isCreateModalOpen}
-                onCancel={() => { setIsCreateModalOpen(false); createForm.resetFields(); }}
+                onCancel={() => {
+                    setIsCreateModalOpen(false);
+                    createForm.resetFields();
+                }}
                 okText="Tạo"
                 cancelText="Hủy"
                 onOk={() => createForm.submit()}
                 destroyOnClose
             >
                 <Form form={createForm} layout="vertical" onFinish={handleCreate}>
-                    <Form.Item label="Mã Giảm Giá (Code)" name="code" rules={[{ required: true, message: "Vui lòng nhập mã giảm giá" }]}>
-                        <Input placeholder="Ví dụ: SUMMER20" />
+                    <Form.Item label="Mã Giảm Giá (Code)" name="code"
+                               rules={[{required: true, message: "Vui lòng nhập mã giảm giá"}]}>
+                        <Input placeholder="Ví dụ: SUMMER20"/>
                     </Form.Item>
-                    <Form.Item label="Giá Trị (Value)" name="value" rules={[{ required: true, message: "Vui lòng nhập giá trị" }]}>
-                        <InputNumber min={0} style={{ width: '100%' }} placeholder="Ví dụ: 20000 hoặc 0.1 (10%)" />
+                    <Form.Item label="Giá Trị (Value)" name="value"
+                               rules={[{required: true, message: "Vui lòng nhập giá trị"}]}>
+                        <InputNumber min={0} style={{width: '100%'}} placeholder="Ví dụ: 20000 hoặc 0.1 (10%)"/>
                     </Form.Item>
-                    <Form.Item label="Loại Giảm Giá" name="discountType" rules={[{ required: true, message: "Vui lòng chọn loại giảm giá" }]}>
-                        <Input placeholder="Ví dụ: PERCENTAGE, FIXED_AMOUNT" />
+                    <Form.Item label="Loại Giảm Giá" name="discountType"
+                               rules={[{required: true, message: "Vui lòng chọn loại giảm giá"}]}>
+                        <Input placeholder="Ví dụ: PERCENTAGE, FIXED_AMOUNT"/>
                     </Form.Item>
-                    <Form.Item label="Ngày Bắt Đầu" name="startDate" rules={[{ required: true, message: "Vui lòng chọn ngày bắt đầu" }]}>
-                        <DatePicker showTime style={{ width: '100%' }} />
+                    <Form.Item label="Ngày Bắt Đầu" name="startDate"
+                               rules={[{required: true, message: "Vui lòng chọn ngày bắt đầu"}]}>
+                        <DatePicker showTime style={{width: '100%'}}/>
                     </Form.Item>
-                    <Form.Item label="Ngày Kết Thúc" name="endDate" rules={[{ required: true, message: "Vui lòng chọn ngày kết thúc" }]}>
-                        <DatePicker showTime style={{ width: '100%' }} />
+                    <Form.Item label="Ngày Kết Thúc" name="endDate"
+                               rules={[{required: true, message: "Vui lòng chọn ngày kết thúc"}]}>
+                        <DatePicker showTime style={{width: '100%'}}/>
                     </Form.Item>
-                    <Form.Item label="Số Lần Dùng Tối Đa" name="maximumUses" initialValue={100} valuePropName="maximumUses">
-                        <InputNumber min={1} style={{ width: '100%' }} />
+                    <Form.Item label="Số Lần Dùng Tối Đa" name="maximumUses" initialValue={100}
+                               valuePropName="maximumUses">
+                        <InputNumber min={1} style={{width: '100%'}}/>
                     </Form.Item>
-                    <Form.Item label="Số Tiền Đơn Hàng Tối Thiểu" name="minimumOrderAmount" initialValue={0} valuePropName="minimumOrderAmount">
-                        <InputNumber min={0} style={{ width: '100%' }} />
+                    <Form.Item label="Số Tiền Đơn Hàng Tối Thiểu" name="minimumOrderAmount" initialValue={0}
+                               valuePropName="minimumOrderAmount">
+                        <InputNumber min={0} style={{width: '100%'}}/>
                     </Form.Item>
                     <Form.Item label="Mô tả" name="description">
-                        <TextArea rows={2} />
+                        <TextArea rows={2}/>
                     </Form.Item>
                     <Form.Item label="Hoạt động" name="isActive" valuePropName="checked" initialValue={true}>
-                        <Switch />
+                        <Switch/>
                     </Form.Item>
                 </Form>
             </Modal>
@@ -229,34 +239,39 @@ const DiscountPage: React.FC = () => {
             >
                 <Form form={updateForm} layout="vertical" onFinish={handleUpdate}>
                     <Form.Item label="ID" name="id">
-                        <Input disabled />
+                        <Input disabled/>
                     </Form.Item>
-                    <Form.Item label="Mã Giảm Giá (Code)" name="code" rules={[{ required: true, message: "Vui lòng nhập mã giảm giá" }]}>
-                        <Input placeholder="Ví dụ: SUMMER20" />
+                    <Form.Item label="Mã Giảm Giá (Code)" name="code"
+                               rules={[{required: true, message: "Vui lòng nhập mã giảm giá"}]}>
+                        <Input placeholder="Ví dụ: SUMMER20"/>
                     </Form.Item>
-                    <Form.Item label="Giá Trị (Value)" name="value" rules={[{ required: true, message: "Vui lòng nhập giá trị" }]}>
-                        <InputNumber min={0} style={{ width: '100%' }} placeholder="Ví dụ: 20000 hoặc 0.1 (10%)" />
+                    <Form.Item label="Giá Trị (Value)" name="value"
+                               rules={[{required: true, message: "Vui lòng nhập giá trị"}]}>
+                        <InputNumber min={0} style={{width: '100%'}} placeholder="Ví dụ: 20000 hoặc 0.1 (10%)"/>
                     </Form.Item>
-                    <Form.Item label="Loại Giảm Giá" name="discountType" rules={[{ required: true, message: "Vui lòng chọn loại giảm giá" }]}>
-                        <Input placeholder="Ví dụ: PERCENTAGE, FIXED_AMOUNT" />
+                    <Form.Item label="Loại Giảm Giá" name="discountType"
+                               rules={[{required: true, message: "Vui lòng chọn loại giảm giá"}]}>
+                        <Input placeholder="Ví dụ: PERCENTAGE, FIXED_AMOUNT"/>
                     </Form.Item>
-                    <Form.Item label="Ngày Bắt Đầu" name="startDate" rules={[{ required: true, message: "Vui lòng chọn ngày bắt đầu" }]}>
-                        <DatePicker showTime style={{ width: '100%' }} />
+                    <Form.Item label="Ngày Bắt Đầu" name="startDate"
+                               rules={[{required: true, message: "Vui lòng chọn ngày bắt đầu"}]}>
+                        <DatePicker showTime style={{width: '100%'}}/>
                     </Form.Item>
-                    <Form.Item label="Ngày Kết Thúc" name="endDate" rules={[{ required: true, message: "Vui lòng chọn ngày kết thúc" }]}>
-                        <DatePicker showTime style={{ width: '100%' }} />
+                    <Form.Item label="Ngày Kết Thúc" name="endDate"
+                               rules={[{required: true, message: "Vui lòng chọn ngày kết thúc"}]}>
+                        <DatePicker showTime style={{width: '100%'}}/>
                     </Form.Item>
                     <Form.Item label="Số Lần Dùng Tối Đa" name="maximumUses">
-                        <InputNumber min={1} style={{ width: '100%' }} />
+                        <InputNumber min={1} style={{width: '100%'}}/>
                     </Form.Item>
                     <Form.Item label="Số Tiền Đơn Hàng Tối Thiểu" name="minimumOrderAmount">
-                        <InputNumber min={0} style={{ width: '100%' }} />
+                        <InputNumber min={0} style={{width: '100%'}}/>
                     </Form.Item>
                     <Form.Item label="Mô tả" name="description">
-                        <TextArea rows={2} />
+                        <TextArea rows={2}/>
                     </Form.Item>
                     <Form.Item label="Hoạt động" name="isActive" valuePropName="checked">
-                        <Switch />
+                        <Switch/>
                     </Form.Item>
                 </Form>
             </Modal>

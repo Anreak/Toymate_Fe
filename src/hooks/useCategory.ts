@@ -3,6 +3,7 @@ import type {AxiosError, AxiosResponse} from "axios";
 import type {ICategoryResponse, ICreateCategoryRequest, IUpdateCategoryRequest} from "../types/category.type.ts";
 import {useCallback, useState} from "react";
 import {getErrorMessage} from "../utils/helpers.ts";
+import {notification} from "antd";
 
 export const useCategory = () => {
     const instance = useAxiosInstance()
@@ -20,6 +21,7 @@ export const useCategory = () => {
     const createCategory = async (payload: ICreateCategoryRequest) => {
         try {
             await instance.post("/api/Category", payload)
+            notification.success({message: "Tạo danh mục thành công!"});
         } catch (error) {
             getErrorMessage(error as AxiosError)
         }
@@ -51,5 +53,5 @@ export const useCategory = () => {
         }
     }, [instance])
 
-    return { listCategories, getListCategories, createCategory, updateCategory, deleteCategory, getCategoryById }
+    return {listCategories, getListCategories, createCategory, updateCategory, deleteCategory, getCategoryById}
 }
