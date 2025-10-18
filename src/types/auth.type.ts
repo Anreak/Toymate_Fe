@@ -11,3 +11,14 @@ export interface ILoginResponse {
         role: string
     }
 }
+
+export interface IRegisterRequest {
+    email: string;
+    username: string;
+    password: string;
+}
+
+export interface IVerifyEmailParams {
+    token: string;
+    userId: string;
+}

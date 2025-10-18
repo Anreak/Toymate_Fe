@@ -1,10 +1,11 @@
-import {useState} from 'react';
+import {useCallback, useState} from 'react';
 import {useAxiosInstance} from "./useAxiosInstance";
 import type {AxiosError, AxiosResponse} from "axios";
-import type {ILoginRequest, ILoginResponse} from "../types/auth.type";
+import type {ILoginRequest, ILoginResponse, IRegisterRequest, IVerifyEmailParams} from "../types/auth.type";
 import {useDispatch} from "react-redux";
 import {loginSuccess} from "../store/reducers/auth.ts";
 import {getErrorMessage} from "../utils/helpers.ts";
+import {notification} from "antd";
 
 export const useAuth = () => {
     const instance = useAxiosInstance();
@@ -30,6 +31,34 @@ export const useAuth = () => {
         }
     };
 
+    const register = useCallback(async (payload: IRegisterRequest): Promise<boolean> => {
+        setIsLoading(true);
+        try {
+            await instance.post('/api/Auth/register', payload);
+            notification.success({
+                message: 'Yêu cầu đăng ký đã được gửi. Vui lòng kiểm tra email của bạn để xác minh tài khoản.'
+            });
+            return true;
+        } catch (err) {
+            getErrorMessage(err as AxiosError);
+            return false;
+        } finally {
+            setIsLoading(false);
+        }
+    }, [instance]);
 
-    return {login, isLoading};
+    const verifyEmail = useCallback(async (params: IVerifyEmailParams): Promise<boolean> => {
+        setIsLoading(true);
+        try {
+            await instance.get('/api/Auth/verify-email', {params});
+            return true;
+        } catch (err) {
+            getErrorMessage(err as AxiosError);
+            return false;
+        } finally {
+            setIsLoading(false);
+        }
+    }, [instance]);
+
+    return {login, register, verifyEmail, isLoading};
 };
