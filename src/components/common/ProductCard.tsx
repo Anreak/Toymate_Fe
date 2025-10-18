@@ -1,30 +1,30 @@
-import React from 'react';
+import {Avatar, Rate} from 'antd';
 import {FaCartPlus, FaEye, FaHeart} from 'react-icons/fa';
+import {useNavigate} from 'react-router-dom';
+import {formatVND} from '../../utils/helpers';
 import type {IProductSummary} from '../../types/product.type';
-import {Rate} from 'antd';
-import {useNavigate} from "react-router-dom";
-import {formatVND} from "../../utils/helpers.ts";
 
 interface ProductCardProps {
     product: IProductSummary;
 }
 
-
 const ProductCard: React.FC<ProductCardProps> = ({product}) => {
+    const navigate = useNavigate();
     const discountPercentage = product.originalPrice
         ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
         : 0;
-    const navigate = useNavigate();
 
     return (
         <div className="w-72 flex-shrink-0 group">
             <div
-                className="relative bg-gray-100 rounded overflow-hidden mb-4 aspect-square flex items-center justify-center p-4">
-                <img
-                    src={product.imageUrl || 'https://via.placeholder.com/200'}
-                    alt={product.name}
-                    className="object-contain max-h-full max-w-full"
-                />
+                className="relative bg-gray-100 rounded overflow-hidden mb-4 aspect-square flex items-center justify-center">
+                <Avatar
+                    shape="square"
+                    src={product.imageUrl}
+                    style={{fontSize: 14, backgroundColor: '#e5e7eb', color: '#4b5563', width: '100%', height: '100%'}}
+                >
+                    {product.name}
+                </Avatar>
 
                 {discountPercentage > 0 && (
                     <span className="absolute top-3 left-3 bg-red-500 text-white text-xs px-3 py-1 rounded">
@@ -35,14 +35,14 @@ const ProductCard: React.FC<ProductCardProps> = ({product}) => {
                 <div className="absolute top-3 right-3 flex flex-col gap-2">
                     <button
                         className="bg-white rounded-full p-2 hover:bg-red-500 hover:text-white transition-colors"
-                        aria-label="Thêm vào danh sách yêu thích"
+                        aria-label="Thêm vào yêu thích"
                     >
                         <FaHeart/>
                     </button>
                     <button
                         onClick={() => navigate(`/products/${product.id}`)}
                         className="bg-white rounded-full p-2 hover:bg-red-500 hover:text-white transition-colors"
-                        aria-label="Xem nhanh"
+                        aria-label="Xem chi tiết"
                     >
                         <FaEye/>
                     </button>
@@ -57,7 +57,6 @@ const ProductCard: React.FC<ProductCardProps> = ({product}) => {
 
             <div>
                 <h3 className="font-medium truncate">{product.name}</h3>
-
                 <div className="flex items-center gap-3 mt-2">
                     <span className="text-red-500 font-medium">{formatVND(product.price)}</span>
                     {product.originalPrice && product.originalPrice > product.price && (
