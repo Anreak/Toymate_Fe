@@ -12,12 +12,15 @@ const RegisterPage: React.FC = () => {
     const [isSubmitted, setIsSubmitted] = useState(false);
     const {register, isLoading} = useAuth();
 
-    const handleRegister = async (values: IRegisterRequest) => {
-        const success = await register(values);
+    const handleRegister = async (values: IRegisterRequest & { confirmPassword?: string }) => {
+        const {confirmPassword, ...payload} = values;
+        console.log(confirmPassword);
+        const success = await register(payload);
         if (success) {
             setIsSubmitted(true);
         }
     };
+
 
     if (isSubmitted) {
         return (
