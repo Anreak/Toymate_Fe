@@ -1,0 +1,78 @@
+import React from 'react';
+import {FaEye, FaHeart} from 'react-icons/fa';
+import type {IProductSummary} from '../../types/product.type';
+import {Rate} from 'antd';
+
+interface ProductCardProps {
+    product: IProductSummary;
+}
+
+const formatVND = (value: number) =>
+    new Intl.NumberFormat('vi-VN', {
+        style: 'currency',
+        currency: 'VND',
+        maximumFractionDigits: 0, // VND không dùng số lẻ
+    }).format(value);
+
+const ProductCard: React.FC<ProductCardProps> = ({product}) => {
+    const discountPercentage = product.originalPrice
+        ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
+        : 0;
+
+    return (
+        <div className="w-72 flex-shrink-0 group">
+            <div
+                className="relative bg-gray-100 rounded overflow-hidden mb-4 aspect-square flex items-center justify-center p-4">
+                <img
+                    src={product.imageUrl || 'https://via.placeholder.com/200'}
+                    alt={product.name}
+                    className="object-contain max-h-full max-w-full"
+                />
+
+                {discountPercentage > 0 && (
+                    <span className="absolute top-3 left-3 bg-red-500 text-white text-xs px-3 py-1 rounded">
+            -{discountPercentage}%
+          </span>
+                )}
+
+                <div className="absolute top-3 right-3 flex flex-col gap-2">
+                    <button
+                        className="bg-white rounded-full p-2 hover:bg-red-500 hover:text-white transition-colors"
+                        aria-label="Thêm vào danh sách yêu thích"
+                    >
+                        <FaHeart/>
+                    </button>
+                    <button
+                        className="bg-white rounded-full p-2 hover:bg-red-500 hover:text-white transition-colors"
+                        aria-label="Xem nhanh"
+                    >
+                        <FaEye/>
+                    </button>
+                </div>
+
+                <button
+                    className="absolute bottom-0 w-full bg-black text-white py-2 text-center transform translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                    Thêm vào giỏ
+                </button>
+            </div>
+
+            <div>
+                <h3 className="font-medium truncate">{product.name}</h3>
+
+                <div className="flex items-center gap-3 mt-2">
+                    <span className="text-red-500 font-medium">{formatVND(product.price)}</span>
+                    {product.originalPrice && product.originalPrice > product.price && (
+                        <span className="text-gray-500 line-through">{formatVND(product.originalPrice)}</span>
+                    )}
+                </div>
+
+                <div className="flex items-center gap-2 mt-2">
+                    <Rate allowHalf disabled defaultValue={4.5} style={{fontSize: 16}}/>
+                    <span className="text-gray-500 text-sm">(đã bán {product.soldItem})</span>
+                </div>
+            </div>
+        </div>
+    );
+};
+
+export default ProductCard;

@@ -12,3 +12,24 @@ export interface IProductSummary {
     imageUrl?: string;
     originalPrice?: number;
 }
+
+export interface IProductResponse {
+    id: number;
+    sellerId: number;
+    categoryId: number;
+    name: string;
+    description: string;
+    weight: number;
+    price: number;
+    soldItem: number;
+    quantity: number;
+    createdAt: string;
+    isAvailable: boolean;
+    cartitems: unknown[];
+    category: unknown | null;
+    orderitems: unknown[];
+    productimages: unknown[];
+    reviews: unknown[];
+    seller: unknown | null;
+    collections: unknown[];
+}
