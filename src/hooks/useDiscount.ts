@@ -1,0 +1,55 @@
+import {useAxiosInstance} from "./useAxiosInstance.tsx";
+import type {AxiosError, AxiosResponse} from "axios";
+import type {IDiscountResponse, ICreateDiscountRequest, IUpdateDiscountRequest} from "../types/discount.type.ts";
+import {useCallback, useState} from "react";
+import {getErrorMessage} from "../utils/helpers.ts";
+
+export const useDiscount = () => {
+    const instance = useAxiosInstance()
+    const [listDiscounts, setListDiscounts] = useState<IDiscountResponse[]>([]);
+
+    const getListDiscounts = useCallback(async () => {
+        try {
+            const response: AxiosResponse<IDiscountResponse[]> = await instance.get("/api/Discount")
+            setListDiscounts(response.data)
+        } catch (error) {
+            getErrorMessage(error as AxiosError)
+        }
+    }, [instance])
+
+    const createDiscount = async (payload: ICreateDiscountRequest) => {
+        try {
+            await instance.post("/api/Discount", payload)
+        } catch (error) {
+            getErrorMessage(error as AxiosError)
+        }
+    }
+
+    const updateDiscount = async (payload: IUpdateDiscountRequest) => {
+        try {
+            await instance.put("/api/Discount", payload)
+        } catch (error) {
+            getErrorMessage(error as AxiosError)
+        }
+    }
+
+    const deleteDiscount = async (id: number) => {
+        try {
+            await instance.delete(`/api/Discount/${id}`)
+        } catch (error) {
+            getErrorMessage(error as AxiosError)
+        }
+    }
+
+    const getDiscountById = useCallback(async (id: number): Promise<IDiscountResponse | null> => {
+        try {
+            const response: AxiosResponse<IDiscountResponse> = await instance.get(`/api/Discount/${id}`)
+            return response.data
+        } catch (error) {
+            getErrorMessage(error as AxiosError)
+            return null
+        }
+    }, [instance])
+
+    return { listDiscounts, getListDiscounts, createDiscount, updateDiscount, deleteDiscount, getDiscountById }
+}

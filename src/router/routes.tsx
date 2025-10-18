@@ -10,6 +10,7 @@ import AdminLayout from "../components/admin/layout/AdminLayout.tsx";
 import CategoryPage from "../pages/admin/CategoryPage.tsx";
 import ProductListingPage from "../pages/buyer/ProductListingPage.tsx";
 import ProductDetailPage from "../pages/buyer/ProductDetailPage.tsx";
+import DiscountPage from "../pages/admin/DiscountPage.tsx";
 
 export const routes: RouteObject[] = [
     {
@@ -59,6 +60,10 @@ export const routes: RouteObject[] = [
                     {
                         path: "/admin/categories",
                         element: <CategoryPage/>
+                    },
+                    {
+                        path: "/admin/discounts",
+                        element: <DiscountPage/>
                     }
                 ]
             }
