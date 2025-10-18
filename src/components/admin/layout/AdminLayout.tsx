@@ -22,6 +22,12 @@ const adminMenuItems = [
         path: "/admin/categories",
         icon: <BiBook size={20}/>
     },
+    {
+        key: "3",
+        label: "DISCOUNT",
+        path: "/admin/discounts",
+        icon: <BiBook size={20}/>
+    },
 ]
 
 const AdminLayout = () => {
