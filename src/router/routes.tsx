@@ -12,6 +12,8 @@ import ProductListingPage from "../pages/buyer/ProductListingPage.tsx";
 import ProductDetailPage from "../pages/buyer/ProductDetailPage.tsx";
 import RegisterPage from "../pages/auth/RegisterPage.tsx";
 import VerifyEmailPage from "../pages/auth/VerifyEmailPage.tsx";
+import ForgotPasswordPage from "../pages/auth/ForgotPasswordPage.tsx";
+import ResetPasswordPage from "../pages/auth/ResetPasswordPage.tsx";
 
 export const routes: RouteObject[] = [
     {
@@ -54,6 +56,14 @@ export const routes: RouteObject[] = [
                     {
                         path: '/verify-email',
                         element: <VerifyEmailPage/>
+                    },
+                    {
+                        path: '/forgot-password',
+                        element: <ForgotPasswordPage/>
+                    },
+                    {
+                        path: '/change-password',
+                        element: <ResetPasswordPage/>
                     },
                 ]
             }

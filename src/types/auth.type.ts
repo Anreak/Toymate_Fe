@@ -22,3 +22,14 @@ export interface IVerifyEmailParams {
     token: string;
     userId: string;
 }
+
+
+export interface IForgotPasswordRequest {
+    email: string;
+}
+
+export interface IResetPasswordRequest {
+    token: string;
+    userId: string;
+    newPassword: string;
+}
