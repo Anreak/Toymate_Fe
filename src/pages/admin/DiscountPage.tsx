@@ -137,7 +137,7 @@ const DiscountPage: React.FC = () => {
                             setIsUpdateModalOpen(true);
                         }}
                     >
-                        Sửa
+                        Chi tiết/Sửa
                     </Button>
                     <Button
                         type="primary"
