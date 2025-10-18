@@ -63,7 +63,7 @@ export const routes: RouteObject[] = [
                         element: <ForgotPasswordPage/>
                     },
                     {
-                        path: '/change-password',
+                        path: '/reset-password',
                         element: <ResetPasswordPage/>
                     },
                 ]
