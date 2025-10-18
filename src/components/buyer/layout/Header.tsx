@@ -64,14 +64,14 @@ const Header = () => {
                     <AuthButtons/>}
             </div>
 
-            <div className="lg:hidden">
+            <div className="lg:hidden relative z-10">
                 <button onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
                     {isMobileMenuOpen ? <FaTimes size={24}/> : <FaBars size={24}/>}
                 </button>
             </div>
         </div>
         <div
-            className={`lg:hidden absolute w-full bg-red transition-all duration-300 ease-in-out overflow-hidden ${isMobileMenuOpen ? 'max-h-screen py-4' : 'max-h-0'}`}>
+            className={`lg:hidden absolute bg-white w-full bg-red transition-all duration-300 ease-in-out overflow-hidden ${isMobileMenuOpen ? 'max-h-screen py-4' : 'max-h-0'}`}>
             <ul className="flex flex-col items-center space-y-4 ">
                 {navItems.map((navItem) => (
                     <NavLink to={navItem.path} className={linkClass}>{navItem.name}</NavLink>

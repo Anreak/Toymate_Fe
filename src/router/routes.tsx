@@ -8,6 +8,8 @@ import RequireAuth from "./RequireAuth.tsx";
 import {ROLES} from "../constants/role.ts";
 import AdminLayout from "../components/admin/layout/AdminLayout.tsx";
 import CategoryPage from "../pages/admin/CategoryPage.tsx";
+import ProductListingPage from "../pages/buyer/ProductListingPage.tsx";
+import ProductDetailPage from "../pages/buyer/ProductDetailPage.tsx";
 
 export const routes: RouteObject[] = [
     {
@@ -19,10 +21,18 @@ export const routes: RouteObject[] = [
                     {
                         path: "/",
                         element: <Homepage/>
+                    },
+                    {
+                        path: "/products",
+                        element: <ProductListingPage/>
+                    },
+                    {
+                        path: "/products/:id",
+                        element: <ProductDetailPage/>
                     }
                 ]
             },
-            
+
         ]
     },
     {

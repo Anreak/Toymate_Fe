@@ -10,7 +10,7 @@ interface LogoProps {
 const Logo: FC<LogoProps> = ({hasTitle, mode = "dark"}) => {
     return <Link to="/" className="flex items-center gap-2">
         {hasTitle && <span
-            className={clsx("text-2xl font-bold tracking-wide hidden lg:flex", mode === "dark" ? "text-primary" : "text-primary")}>ToyMate</span>}
+            className={clsx("text-2xl font-bold tracking-wide relative", mode === "dark" ? "text-primary" : "text-primary")}>ToyMate</span>}
     </Link>
 }
 

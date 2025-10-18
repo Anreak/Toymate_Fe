@@ -4,7 +4,7 @@ import React, {type ReactNode} from "react";
 import clsx from "clsx";
 
 interface MyButtonProps extends ButtonProps {
-    children: ReactNode;
+    children?: ReactNode;
     customVariant?: "orange" | "white";
     customClass?: string
 }

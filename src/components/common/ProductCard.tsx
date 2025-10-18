@@ -1,23 +1,20 @@
 import React from 'react';
-import {FaEye, FaHeart} from 'react-icons/fa';
+import {FaCartPlus, FaEye, FaHeart} from 'react-icons/fa';
 import type {IProductSummary} from '../../types/product.type';
 import {Rate} from 'antd';
+import {useNavigate} from "react-router-dom";
+import {formatVND} from "../../utils/helpers.ts";
 
 interface ProductCardProps {
     product: IProductSummary;
 }
 
-const formatVND = (value: number) =>
-    new Intl.NumberFormat('vi-VN', {
-        style: 'currency',
-        currency: 'VND',
-        maximumFractionDigits: 0, // VND không dùng số lẻ
-    }).format(value);
 
 const ProductCard: React.FC<ProductCardProps> = ({product}) => {
     const discountPercentage = product.originalPrice
         ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
         : 0;
+    const navigate = useNavigate();
 
     return (
         <div className="w-72 flex-shrink-0 group">
@@ -43,6 +40,7 @@ const ProductCard: React.FC<ProductCardProps> = ({product}) => {
                         <FaHeart/>
                     </button>
                     <button
+                        onClick={() => navigate(`/products/${product.id}`)}
                         className="bg-white rounded-full p-2 hover:bg-red-500 hover:text-white transition-colors"
                         aria-label="Xem nhanh"
                     >
@@ -51,7 +49,8 @@ const ProductCard: React.FC<ProductCardProps> = ({product}) => {
                 </div>
 
                 <button
-                    className="absolute bottom-0 w-full bg-black text-white py-2 text-center transform translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                    className="absolute flex items-center justify-center gap-3 bottom-0 w-full bg-black text-white py-2 text-center transform translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                    <FaCartPlus/>
                     Thêm vào giỏ
                 </button>
             </div>

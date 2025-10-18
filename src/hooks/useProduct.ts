@@ -1,11 +1,12 @@
 import {useCallback, useState} from 'react';
 import {useAxiosInstance} from "./useAxiosInstance.tsx";
-import type {IProductSummary} from "../types/product.type.ts";
+import type {IProductResponse, IProductSummary} from "../types/product.type.ts";
 import type {AxiosError, AxiosResponse} from 'axios';
 import {getErrorMessage} from '../utils/helpers';
 
 export const useProducts = () => {
     const instance = useAxiosInstance();
+    const [product, setProduct] = useState<IProductResponse | null>(null);
     const [products, setProducts] = useState<IProductSummary[]>([]);
     const [loading, setLoading] = useState<boolean>(false);
 
@@ -21,10 +22,13 @@ export const useProducts = () => {
         }
     }, [instance]);
 
-    const getProductById = useCallback(async (id: number): Promise<IProductSummary | null> => {
+    const getProductById = useCallback(async (id: number) => {
         try {
-            const response: AxiosResponse<IProductSummary> = await instance.get(`/api/Product/GetById/${id}`);
-            return response.data;
+            const response: AxiosResponse<{
+                data: IProductResponse
+            }> = await instance.get(`/api/Product/GetById/${id}`);
+            console.log(response.data.data);
+            setProduct(response.data.data);
         } catch (err) {
             getErrorMessage(err as AxiosError);
             return null;
@@ -32,6 +36,7 @@ export const useProducts = () => {
     }, [instance]);
 
     return {
+        product,
         products,
         loading,
         getListProducts,
