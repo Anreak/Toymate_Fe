@@ -9,7 +9,6 @@ import dayjs from "dayjs";
 const { Title } = Typography;
 const { Item } = Descriptions;
 
-// --- Định nghĩa Kiểu dữ liệu cho Form (Các trường có thể sửa đổi) ---
 interface ITransactionFormValues {
     id: number;
     sellerOrdersId: number;
@@ -22,7 +21,6 @@ interface ITransactionFormValues {
     paymentGatewayRef: string;
 }
 
-// Hàm định dạng tiền tệ (An toàn)
 const formatCurrency = (amount: number | null | undefined): string => {
     if (amount === undefined || amount === null) {
         return 'N/A';
@@ -30,7 +28,6 @@ const formatCurrency = (amount: number | null | undefined): string => {
     return amount.toLocaleString('vi-VN', { style: 'currency', currency: 'VND' });
 };
 
-// Hàm định dạng ngày tháng hiển thị thân thiện
 const displayDateTime = (dateString: string | undefined | null): string => {
     if (!dateString) return "N/A";
     return dayjs(dateString).format('HH:mm:ss DD/MM/YYYY');
@@ -51,7 +48,6 @@ const TransactionPage: React.FC = () => {
 
     const [updateForm] = Form.useForm<ITransactionFormValues>();
 
-    // selectedTransaction giữ bản sao đầy đủ của giao dịch (bao gồm read-only fields)
     const [selectedTransaction, setSelectedTransaction] = useState<ITransactionResponse | null>(null);
     const [detailTransaction, setDetailTransaction] = useState<ITransactionResponse | null>(null);
 
@@ -59,7 +55,6 @@ const TransactionPage: React.FC = () => {
         getListTransactions().then();
     }, [getListTransactions]);
 
-    // --- Logic Xử lý Detail ---
     const handleViewDetail = async (id: number) => {
         const transaction = await getTransactionById(id);
         if (transaction) {
@@ -70,22 +65,14 @@ const TransactionPage: React.FC = () => {
         }
     };
 
-    // -----------------------------------------------------------------
-    // SỬA ĐỔI: Gửi Payload ĐẦY ĐỦ cho Backend
-    // -----------------------------------------------------------------
     const handleUpdate = async (values: ITransactionFormValues) => {
         if (selectedTransaction) {
-
-            // 1. Kết hợp dữ liệu read-only từ selectedTransaction
-            //    với dữ liệu mới từ form (values).
             const fullPayload: ITransactionResponse = {
-                ...selectedTransaction, // Lấy toàn bộ trường read-only (createdAt, isReversed, seller, etc.)
-                ...values,              // Ghi đè bằng các giá trị mới từ form
+                ...selectedTransaction,
+                ...values,
             };
 
-            // 2. Ép kiểu thành IUpdateTransactionRequest (Đã sửa transactionType trong IUpdateTransactionRequest)
             const finalPayload: IUpdateTransactionRequest = {
-                // Chỉ lấy các trường mà API UPDATE thực sự cần và cho phép thay đổi
                 id: fullPayload.id,
                 sellerOrdersId: fullPayload.sellerOrdersId,
                 sellerId: fullPayload.sellerId,
@@ -95,9 +82,6 @@ const TransactionPage: React.FC = () => {
                 taxAmount: fullPayload.taxAmount,
                 netSellerAmount: fullPayload.netSellerAmount,
                 paymentGatewayRef: fullPayload.paymentGatewayRef,
-                // LƯU Ý: Nếu backend yêu cầu tất cả các trường (bao gồm cả read-only)
-                // bạn nên truyền fullPayload, nhưng theo IUpdateTransactionRequest hiện tại, 
-                // chúng ta chỉ lấy các trường khớp.
             } as IUpdateTransactionRequest;
 
             await updateTransaction(finalPayload);
@@ -109,13 +93,11 @@ const TransactionPage: React.FC = () => {
         }
     };
 
-    // --- Logic Xử lý Delete ---
     const handleDelete = async (id: number) => {
         await deleteTransaction(id);
         await getListTransactions();
     };
 
-    // --- Định nghĩa Cột Bảng và Render (Giữ nguyên) ---
 
     const columns: ColumnsType<ITransactionResponse> = [
         { title: "ID", dataIndex: "id", key: "id", width: 80 },
@@ -123,10 +105,6 @@ const TransactionPage: React.FC = () => {
         {
             title: "Tổng Tiền", dataIndex: "amount", key: "amount", align: 'right',
             render: (amount: number) => formatCurrency(amount)
-        },
-        {
-            title: "Lợi Nhuận Ròng", dataIndex: "netSellerAmount", key: "netSellerAmount", align: 'right',
-            render: (netSellerAmount: number) => formatCurrency(netSellerAmount)
         },
         { title: "Mã Cổng TT", dataIndex: "paymentGatewayRef", key: "paymentGatewayRef", width: 150 },
         {
@@ -157,7 +135,6 @@ const TransactionPage: React.FC = () => {
                         type="primary"
                         onClick={() => {
                             setSelectedTransaction(record);
-                            // Set giá trị form chỉ cho các trường form cần sửa
                             updateForm.setFieldsValue(record);
                             setIsUpdateModalOpen(true);
                         }}
@@ -176,7 +153,6 @@ const TransactionPage: React.FC = () => {
         },
     ];
 
-    // --- JSX Render ---
     return (
         <div className="p-6 bg-white rounded-xl shadow-md">
             <Space className="flex justify-between mb-4">
@@ -191,7 +167,6 @@ const TransactionPage: React.FC = () => {
                 pagination={{ pageSize: 10 }}
             />
 
-            {/* Modal Xem chi tiết (Giữ nguyên) */}
             <Modal
                 title="Chi tiết Giao Dịch"
                 open={isDetailModalOpen}
@@ -230,8 +205,6 @@ const TransactionPage: React.FC = () => {
                 )}
             </Modal>
 
-
-            {/* Modal Cập nhật */}
             <Modal
                 title="Cập nhật Giao Dịch (Chỉ dùng cho Debug/Admin)"
                 open={isUpdateModalOpen}
@@ -264,7 +237,6 @@ const TransactionPage: React.FC = () => {
                     <Form.Item label="Mã Cổng TT" name="paymentGatewayRef" rules={[{ required: true }]}>
                         <Input />
                     </Form.Item>
-                    {/* Giữ nguyên các trường cần cập nhật. Các trường read-only được gửi qua selectedTransaction */}
                 </Form>
             </Modal>
         </div>
