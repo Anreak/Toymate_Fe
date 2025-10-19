@@ -34,6 +34,12 @@ const adminMenuItems = [
         path: "/admin/transactions",
         icon: <BiBook size={20}/>
     },
+    {
+        key: "5",
+        label: "BLACKLIST",
+        path: "/admin/blacklistedenty",
+        icon: <BiBook size={20}/>
+    },
 ]
 
 const AdminLayout = () => {
