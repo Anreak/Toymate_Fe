@@ -18,7 +18,7 @@ export interface IUpdateTransactionRequest {
     id: number,
     sellerOrdersId: number,
     sellerId: number,
-    transactionType: "string",
+    transactionType: string,
     amount: number,
     platformFee: number,
     taxAmount: number,

@@ -9,7 +9,7 @@ import dayjs from "dayjs";
 const { Title } = Typography;
 const { Item } = Descriptions;
 
-// --- Định nghĩa Kiểu dữ liệu cho Form ---
+// --- Định nghĩa Kiểu dữ liệu cho Form (Các trường có thể sửa đổi) ---
 interface ITransactionFormValues {
     id: number;
     sellerOrdersId: number;
@@ -43,7 +43,7 @@ const TransactionPage: React.FC = () => {
         getListTransactions,
         updateTransaction,
         deleteTransaction,
-        getTransactionById // Hàm lấy chi tiết
+        getTransactionById
     } = useTransaction();
 
     const [isUpdateModalOpen, setIsUpdateModalOpen] = useState(false);
@@ -51,6 +51,7 @@ const TransactionPage: React.FC = () => {
 
     const [updateForm] = Form.useForm<ITransactionFormValues>();
 
+    // selectedTransaction giữ bản sao đầy đủ của giao dịch (bao gồm read-only fields)
     const [selectedTransaction, setSelectedTransaction] = useState<ITransactionResponse | null>(null);
     const [detailTransaction, setDetailTransaction] = useState<ITransactionResponse | null>(null);
 
@@ -58,7 +59,7 @@ const TransactionPage: React.FC = () => {
         getListTransactions().then();
     }, [getListTransactions]);
 
-    // --- Logic Xử lý Detail (Sử dụng getTransactionById) ---
+    // --- Logic Xử lý Detail ---
     const handleViewDetail = async (id: number) => {
         const transaction = await getTransactionById(id);
         if (transaction) {
@@ -66,20 +67,40 @@ const TransactionPage: React.FC = () => {
             setIsDetailModalOpen(true);
         } else {
             setDetailTransaction(null);
-            // Thông báo lỗi được xử lý trong hook, nếu cần thêm UI thông báo tại đây:
-            // notification.error({message: "Lỗi", description: "Không thể tải chi tiết giao dịch."});
         }
     };
 
-    // --- Logic Xử lý Update ---
+    // -----------------------------------------------------------------
+    // SỬA ĐỔI: Gửi Payload ĐẦY ĐỦ cho Backend
+    // -----------------------------------------------------------------
     const handleUpdate = async (values: ITransactionFormValues) => {
         if (selectedTransaction) {
-            const formattedValues: IUpdateTransactionRequest = {
-                ...values,
-                id: selectedTransaction.id,
+
+            // 1. Kết hợp dữ liệu read-only từ selectedTransaction
+            //    với dữ liệu mới từ form (values).
+            const fullPayload: ITransactionResponse = {
+                ...selectedTransaction, // Lấy toàn bộ trường read-only (createdAt, isReversed, seller, etc.)
+                ...values,              // Ghi đè bằng các giá trị mới từ form
+            };
+
+            // 2. Ép kiểu thành IUpdateTransactionRequest (Đã sửa transactionType trong IUpdateTransactionRequest)
+            const finalPayload: IUpdateTransactionRequest = {
+                // Chỉ lấy các trường mà API UPDATE thực sự cần và cho phép thay đổi
+                id: fullPayload.id,
+                sellerOrdersId: fullPayload.sellerOrdersId,
+                sellerId: fullPayload.sellerId,
+                transactionType: fullPayload.transactionType,
+                amount: fullPayload.amount,
+                platformFee: fullPayload.platformFee,
+                taxAmount: fullPayload.taxAmount,
+                netSellerAmount: fullPayload.netSellerAmount,
+                paymentGatewayRef: fullPayload.paymentGatewayRef,
+                // LƯU Ý: Nếu backend yêu cầu tất cả các trường (bao gồm cả read-only)
+                // bạn nên truyền fullPayload, nhưng theo IUpdateTransactionRequest hiện tại, 
+                // chúng ta chỉ lấy các trường khớp.
             } as IUpdateTransactionRequest;
 
-            await updateTransaction(formattedValues); // Thành công được xử lý trong useTransaction
+            await updateTransaction(finalPayload);
 
             setIsUpdateModalOpen(false);
             updateForm.resetFields();
@@ -90,11 +111,11 @@ const TransactionPage: React.FC = () => {
 
     // --- Logic Xử lý Delete ---
     const handleDelete = async (id: number) => {
-        await deleteTransaction(id); // Thành công được xử lý trong useTransaction
+        await deleteTransaction(id);
         await getListTransactions();
     };
 
-    // --- Định nghĩa Cột Bảng ---
+    // --- Định nghĩa Cột Bảng và Render (Giữ nguyên) ---
 
     const columns: ColumnsType<ITransactionResponse> = [
         { title: "ID", dataIndex: "id", key: "id", width: 80 },
@@ -136,7 +157,7 @@ const TransactionPage: React.FC = () => {
                         type="primary"
                         onClick={() => {
                             setSelectedTransaction(record);
-                            // Set giá trị form cho các trường có thể sửa đổi
+                            // Set giá trị form chỉ cho các trường form cần sửa
                             updateForm.setFieldsValue(record);
                             setIsUpdateModalOpen(true);
                         }}
@@ -170,7 +191,7 @@ const TransactionPage: React.FC = () => {
                 pagination={{ pageSize: 10 }}
             />
 
-            {/* Modal Xem chi tiết */}
+            {/* Modal Xem chi tiết (Giữ nguyên) */}
             <Modal
                 title="Chi tiết Giao Dịch"
                 open={isDetailModalOpen}
@@ -184,37 +205,24 @@ const TransactionPage: React.FC = () => {
             >
                 {detailTransaction && (
                     <Descriptions bordered column={2} size="middle" className="mt-4">
-                        {/* Cột 1: Thông tin cơ bản */}
                         <Item label="ID">{detailTransaction.id}</Item>
                         <Item label="Loại Giao Dịch">{detailTransaction.transactionType}</Item>
-
-                        {/* Cột 2: Tham chiếu */}
                         <Item label="ID Đơn hàng Bán">{detailTransaction.sellerOrdersId}</Item>
                         <Item label="Mã Cổng TT">{detailTransaction.paymentGatewayRef}</Item>
-
-                        {/* Cột 3: Tiền tệ */}
                         <Item label="Tổng Tiền Giao Dịch">{formatCurrency(detailTransaction.amount)}</Item>
                         <Item label="Phí Nền tảng">{formatCurrency(detailTransaction.platformFee)}</Item>
-
-                        {/* Cột 4: Lợi nhuận */}
                         <Item label="Thuế">{formatCurrency(detailTransaction.taxAmount)}</Item>
                         <Item label="Lợi Nhuận Ròng">{formatCurrency(detailTransaction.netSellerAmount)}</Item>
-
-                        {/* Cột 5: Metadata */}
                         <Item label="ID Người bán">{detailTransaction.sellerId}</Item>
                         <Item label="Người bán (Tên)" span={1}>
                             {detailTransaction.seller || 'N/A'}
                         </Item>
-
-                        {/* Cột 6: Thời gian & Trạng thái */}
                         <Item label="Ngày Tạo">{displayDateTime(detailTransaction.createdAt)}</Item>
                         <Item label="Trạng thái Đảo ngược">
                             <span className={detailTransaction.isReversed ? "text-red-500 font-medium" : "text-green-500 font-medium"}>
                                 {detailTransaction.isReversed ? "ĐÃ ĐẢO NGƯỢC" : "BÌNH THƯỜNG"}
                             </span>
                         </Item>
-
-                        {/* Trường cuối cùng, chiếm 2 cột nếu cần */}
                         <Item label="Chi tiết Đơn hàng" span={2}>
                             {detailTransaction.sellerOrders || 'N/A'}
                         </Item>
@@ -256,6 +264,7 @@ const TransactionPage: React.FC = () => {
                     <Form.Item label="Mã Cổng TT" name="paymentGatewayRef" rules={[{ required: true }]}>
                         <Input />
                     </Form.Item>
+                    {/* Giữ nguyên các trường cần cập nhật. Các trường read-only được gửi qua selectedTransaction */}
                 </Form>
             </Modal>
         </div>
