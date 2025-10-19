@@ -16,6 +16,7 @@ import VerifyEmailPage from "../pages/auth/VerifyEmailPage.tsx";
 import ForgotPasswordPage from "../pages/auth/ForgotPasswordPage.tsx";
 import ResetPasswordPage from "../pages/auth/ResetPasswordPage.tsx";
 import CartPage from "../pages/buyer/CartPage.tsx";
+import TransactionPage from "../pages/admin/TransactionPage.tsx";
 
 export const routes: RouteObject[] = [
     {
@@ -97,6 +98,10 @@ export const routes: RouteObject[] = [
                     {
                         path: "/admin/discounts",
                         element: <DiscountPage/>
+                    },
+                    {
+                        path: "/admin/transactions",
+                        element: <TransactionPage/>
                     }
                 ]
             }

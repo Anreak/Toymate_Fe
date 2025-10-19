@@ -21,6 +21,7 @@ export const useDiscount = () => {
     const createDiscount = async (payload: ICreateDiscountRequest) => {
         try {
             await instance.post("/api/Discount", payload)
+            notification.success({message: "Tạo mã giảm giá thành công!"});
         } catch (error) {
             getErrorMessage(error as AxiosError)
         }
@@ -38,6 +39,7 @@ export const useDiscount = () => {
     const deleteDiscount = async (id: number) => {
         try {
             await instance.delete(`/api/Discount/${id}`)
+            notification.success({message: "Xoá mã giảm giá thành công!"});
         } catch (error) {
             getErrorMessage(error as AxiosError)
         }
