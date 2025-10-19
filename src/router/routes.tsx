@@ -15,6 +15,7 @@ import RegisterPage from "../pages/auth/RegisterPage.tsx";
 import VerifyEmailPage from "../pages/auth/VerifyEmailPage.tsx";
 import ForgotPasswordPage from "../pages/auth/ForgotPasswordPage.tsx";
 import ResetPasswordPage from "../pages/auth/ResetPasswordPage.tsx";
+import CartPage from "../pages/buyer/CartPage.tsx";
 
 export const routes: RouteObject[] = [
     {
@@ -39,6 +40,18 @@ export const routes: RouteObject[] = [
             },
 
         ]
+    },
+    {
+        element: <RequireAuth allowedRoles={[ROLES.BUYER]}/>,
+        children: [{
+            element: <CustomerLayout/>,
+            children: [
+                {
+                    path: '/cart',
+                    element: <CartPage/>
+                }
+            ]
+        }]
     },
     {
         element: <AuthRoute/>,

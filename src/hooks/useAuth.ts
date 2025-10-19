@@ -27,7 +27,6 @@ export const useAuth = () => {
                 payload
             );
             const data = response.data;
-            console.log("response", data);
             dispatch(loginSuccess(data));
             return data;
         } catch (error) {
@@ -57,8 +56,7 @@ export const useAuth = () => {
     const verifyEmail = useCallback(async (params: IVerifyEmailParams): Promise<boolean> => {
         setIsLoading(true);
         try {
-            const res = await instance.get('/api/Auth/verify-email', {params});
-            console.log(res)
+            await instance.get('/api/Auth/verify-email', {params});
             return true;
         } catch (err) {
             getErrorMessage(err as AxiosError);

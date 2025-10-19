@@ -1,8 +1,13 @@
-import {Avatar, Rate} from 'antd';
+import {Avatar, notification, Rate} from 'antd';
 import {FaCartPlus, FaEye, FaHeart} from 'react-icons/fa';
 import {useNavigate} from 'react-router-dom';
 import {formatVND} from '../../utils/helpers';
 import type {IProductSummary} from '../../types/product.type';
+import {useSelector} from "react-redux";
+import {useCart} from "../../hooks/useCart.ts";
+import {isUserAuthenticated} from "../../store/reducers/auth.ts";
+import {getCart} from "../../store/reducers/cart.ts";
+import type {IUpdateCartRequest} from "../../types/cart.type.ts";
 
 interface ProductCardProps {
     product: IProductSummary;
@@ -13,6 +18,37 @@ const ProductCard: React.FC<ProductCardProps> = ({product}) => {
     const discountPercentage = product.originalPrice
         ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
         : 0;
+    const isAuthenticated = useSelector(isUserAuthenticated);
+    const cart = useSelector(getCart)
+    const {addToCart, updateCart} = useCart();
+
+    const handleAddToCart = async () => {
+        if (!isAuthenticated) {
+            navigate('/login');
+            return
+        }
+        if (cart.length === 0)
+            await addToCart({
+                cartItems: [
+                    {productId: product.id, quantity: 1}
+                ]
+            });
+        else {
+            const newCart: IUpdateCartRequest['cartItems'] = cart.some(cart => cart.productId === product.id) ?
+                cart.map(item => {
+                    if (item.productId === product.id)
+                        return {...item, quantity: item.quantity + 1};
+                    else
+                        return item
+                }) : [...cart, {productId: product.id, quantity: 1}];
+            await updateCart({
+                cartItems: [
+                    ...newCart,
+                ]
+            })
+        }
+        notification.success({message: "Đã thêm sản phẩm vào giỏ hàng!"})
+    }
 
     return (
         <div className="w-72 flex-shrink-0 group">
@@ -49,6 +85,7 @@ const ProductCard: React.FC<ProductCardProps> = ({product}) => {
                 </div>
 
                 <button
+                    onClick={handleAddToCart}
                     className="absolute flex items-center justify-center gap-3 bottom-0 w-full bg-black text-white py-2 text-center transform translate-y-full group-hover:translate-y-0 transition-transform duration-300">
                     <FaCartPlus/>
                     Thêm vào giỏ

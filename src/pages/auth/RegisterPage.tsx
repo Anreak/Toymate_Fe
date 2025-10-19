@@ -14,7 +14,6 @@ const RegisterPage: React.FC = () => {
 
     const handleRegister = async (values: IRegisterRequest & { confirmPassword?: string }) => {
         const {confirmPassword, ...payload} = values;
-        console.log(confirmPassword);
         const success = await register(payload);
         if (success) {
             setIsSubmitted(true);

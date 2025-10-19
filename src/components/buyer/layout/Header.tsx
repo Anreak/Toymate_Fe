@@ -1,12 +1,13 @@
 import Button from "../../common/Button.tsx";
 import {Link, NavLink} from "react-router-dom";
-import {useState} from "react";
+import {useEffect, useState} from "react";
 import {useSelector} from "react-redux";
 import {isUserAuthenticated} from "../../../store/reducers/auth.ts";
 import Avatar from "../../common/Avatar.tsx";
 import {FaBars, FaTimes} from "react-icons/fa";
 import Cart from "../../common/Cart.tsx";
 import Logo from "../../common/Logo.tsx";
+import {useCart} from "../../../hooks/useCart.ts";
 
 interface NavItem {
     name: string;
@@ -23,7 +24,11 @@ const navItems: NavItem[] = [
 const Header = () => {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const isAuthenticated = useSelector(isUserAuthenticated);
-
+    const {getCart} = useCart()
+    useEffect(() => {
+        if (!isAuthenticated) return;
+        getCart().then()
+    }, [getCart, isAuthenticated]);
 
     const linkClass = ({isActive}: { isActive: boolean }) =>
         `transition-colors duration-200 !leading-relaxed ${

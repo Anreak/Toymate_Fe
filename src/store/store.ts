@@ -4,20 +4,23 @@ import {combineReducers} from "redux";
 import authReducer, {type IAuthState} from "./reducers/auth.ts";
 import {configureStore} from "@reduxjs/toolkit";
 import localStorage from "redux-persist/lib/storage";
+import cartReducer, {type ICartState} from "./reducers/cart.ts";
 
 export interface IAppState {
     auth: IAuthState;
+    cart: ICartState;
 }
 
 const persistConfig: PersistConfig<IAppState> = {
     key: "root",
     storage: localStorage,
-    blacklist: [],
+    blacklist: ['cart'],
     stateReconciler: autoMergeLevel2,
 };
 
 const rootReducers = combineReducers({
     auth: authReducer.reducer,
+    cart: cartReducer.reducer,
 });
 
 export const store = configureStore({

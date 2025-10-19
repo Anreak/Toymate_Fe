@@ -27,7 +27,6 @@ export const useProducts = () => {
             const response: AxiosResponse<{
                 data: IProductResponse
             }> = await instance.get(`/api/Product/GetById/${id}`);
-            console.log(response.data.data);
             setProduct(response.data.data);
         } catch (err) {
             getErrorMessage(err as AxiosError);
