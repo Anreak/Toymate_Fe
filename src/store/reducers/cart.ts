@@ -22,12 +22,12 @@ const rootState = (state: IAppState) => state.cart;
 
 export const getCartCount = createSelector(
     rootState,
-    (state: ICartState) => state.cartItems.length,
+    (state: ICartState) => state?.cartItems?.length,
 )
 
 export const getCart = createSelector(
     rootState,
-    (state: ICartState) => state.cartItems
+    (state: ICartState) => state?.cartItems
 );
 
 export const {initCart} = cartReducer.actions;

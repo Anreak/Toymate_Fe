@@ -16,6 +16,8 @@ import VerifyEmailPage from "../pages/auth/VerifyEmailPage.tsx";
 import ForgotPasswordPage from "../pages/auth/ForgotPasswordPage.tsx";
 import ResetPasswordPage from "../pages/auth/ResetPasswordPage.tsx";
 import CartPage from "../pages/buyer/CartPage.tsx";
+import SellerLayout from "../components/seller/layout/SellerLayout.tsx";
+import SellerDashboard from "../pages/seller/SellerDashboard.tsx";
 
 export const routes: RouteObject[] = [
     {
@@ -97,6 +99,20 @@ export const routes: RouteObject[] = [
                     {
                         path: "/admin/discounts",
                         element: <DiscountPage/>
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        element: <RequireAuth allowedRoles={[ROLES.SELLER]}/>,
+        children: [
+            {
+                element: <SellerLayout/>,
+                children: [
+                    {
+                        path: "/seller/dashboard",
+                        element: <SellerDashboard/>
                     }
                 ]
             }
