@@ -16,6 +16,8 @@ import VerifyEmailPage from "../pages/auth/VerifyEmailPage.tsx";
 import ForgotPasswordPage from "../pages/auth/ForgotPasswordPage.tsx";
 import ResetPasswordPage from "../pages/auth/ResetPasswordPage.tsx";
 import CartPage from "../pages/buyer/CartPage.tsx";
+import TransactionPage from "../pages/admin/TransactionPage.tsx";
+import BlacklistedentryPage from "../pages/admin/BlacklistedentryPage.tsx";
 import SellerLayout from "../components/seller/layout/SellerLayout.tsx";
 import SellerDashboard from "../pages/seller/SellerDashboard.tsx";
 
@@ -99,6 +101,14 @@ export const routes: RouteObject[] = [
                     {
                         path: "/admin/discounts",
                         element: <DiscountPage/>
+                    },
+                    {
+                        path: "/admin/transactions",
+                        element: <TransactionPage/>
+                    },
+                    {
+                        path: "/admin/blacklistedenty",
+                        element: <BlacklistedentryPage/>
                     }
                 ]
             }
@@ -117,6 +127,7 @@ export const routes: RouteObject[] = [
                 ]
             }
         ]
-    }
+    },
+
 ]
 export const router = createBrowserRouter(routes);

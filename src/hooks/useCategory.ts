@@ -30,6 +30,7 @@ export const useCategory = () => {
     const updateCategory = async (payload: IUpdateCategoryRequest) => {
         try {
             await instance.put("/api/Category", payload)
+            notification.success({message: "Cập nhật danh mục thành công!"});
         } catch (error) {
             getErrorMessage(error as AxiosError)
         }
@@ -38,6 +39,7 @@ export const useCategory = () => {
     const deleteCategory = async (id: number) => {
         try {
             await instance.delete(`/api/Category/${id}`)
+            notification.success({message: "Xoá danh mục thành công!"});
         } catch (error) {
             getErrorMessage(error as AxiosError)
         }
