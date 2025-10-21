@@ -4,7 +4,8 @@ import type { ColumnsType } from "antd/es/table";
 import { useDiscount } from "../../hooks/useDiscount.ts";
 import type { ICreateDiscountRequest, IDiscountResponse, IUpdateDiscountRequest } from "../../types/discount.type.ts";
 import Button from "../../components/common/Button.tsx";
-import dayjs, { Dayjs } from "dayjs";
+import { Dayjs } from "dayjs";
+// import dayjs from "dayjs";
 
 const { Title } = Typography;
 const { TextArea } = Input;
@@ -23,12 +24,12 @@ interface IDiscountFormValues {
     isActive: boolean;
 }
 
-const formatDate = (dateString: string | null | undefined): Dayjs | null => {
-    if (!dateString) {
-        return null;
-    }
-    return dayjs(dateString);
-};
+// const formatDate = (dateString: string | null | undefined): Dayjs | null => {
+//     if (!dateString) {
+//         return null;
+//     }
+//     return dayjs(dateString);
+// };
 
 const DiscountPage: React.FC = () => {
     const {
@@ -109,7 +110,7 @@ const DiscountPage: React.FC = () => {
             width: 200,
             render: (_, record) => (
                 <Space size="middle">
-                    <Button
+                    {/* <Button
                         type="primary"
                         onClick={() => {
                             setSelectedDiscount(record);
@@ -122,7 +123,7 @@ const DiscountPage: React.FC = () => {
                         }}
                     >
                         Sửa
-                    </Button>
+                    </Button> */}
                     <Button
                         type="primary"
                         danger

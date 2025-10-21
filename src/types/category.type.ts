@@ -10,3 +10,12 @@ export interface ICreateCategoryRequest {
 }
 
 export type IUpdateCategoryRequest = ICategoryResponse
+
+export interface ICategoryByIdResponse {
+    result: number,
+    message: string,
+    data: {
+        id: number,
+        name: string,
+    }
+}
