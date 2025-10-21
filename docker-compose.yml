@@ -9,6 +9,20 @@ services:
     networks:
       - shared-network
 
+  certbot:
+    image: certbot/certbot
+    container_name: certbot
+    volumes:
+      - ./nginx/ssl:/etc/letsencrypt
+      - ./nginx/html:/var/www/certbot
+    entrypoint: >
+      sh -c "certbot certonly --webroot
+      --webroot-path=/var/www/certbot
+      -d toymate.vn -d www.toymate.vn
+      --email quocviet.hn98@gmail.com --agree-tos --non-interactive"
+    networks:
+      - shared-network
+
 networks:
   shared-network:
     external: true
