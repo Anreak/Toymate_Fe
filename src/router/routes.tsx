@@ -18,6 +18,7 @@ import ResetPasswordPage from "../pages/auth/ResetPasswordPage.tsx";
 import CartPage from "../pages/buyer/CartPage.tsx";
 import TransactionPage from "../pages/admin/TransactionPage.tsx";
 import BlacklistedentryPage from "../pages/admin/BlacklistedentryPage.tsx";
+import MyAccountPage from "../pages/buyer/MyAccountPage.tsx";
 
 export const routes: RouteObject[] = [
     {
@@ -51,6 +52,14 @@ export const routes: RouteObject[] = [
                 {
                     path: '/cart',
                     element: <CartPage/>
+                },
+                {
+                    path: '/my-account',
+                    element: <MyAccountPage/>
+                },
+                {
+                    path: '/my-account/addresses',
+                    element: <MyAccountPage/>
                 }
             ]
         }]

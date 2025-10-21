@@ -9,6 +9,7 @@ export interface ILoginResponse {
     data: {
         token: string
         role: string
+        userId: string
     }
 }
 
@@ -31,5 +32,10 @@ export interface IForgotPasswordRequest {
 export interface IResetPasswordRequest {
     token: string;
     userId: string;
+    newPassword: string;
+}
+
+export interface IUpdatePasswordRequest {
+    oldPassword: string;
     newPassword: string;
 }
