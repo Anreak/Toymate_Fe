@@ -77,7 +77,7 @@ const CategoryPage: React.FC = () => {
 
     return (
         <div className="p-6 bg-white rounded-xl shadow-md">
-            <Space className="flex justify-between mb-4">
+            <Space className="flex justify-between mb-4" style={{ width: '100%' }}>
                 <Title level={3} className="text-primary">Category Management</Title>
                 <Button type="primary" onClick={() => setIsCreateModalOpen(true)}>
                     + Thêm danh mục

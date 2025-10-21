@@ -11,15 +11,12 @@ const { Item } = Descriptions;
 const { TextArea } = Input;
 const { Option } = Select;
 
-// --- Định nghĩa Kiểu dữ liệu cho Form Tạo mới ---
 interface IBlacklistedEntryFormValues {
-    // Thêm "" cho placeholder
     entryType: "IPAddress" | "Email" | "PhoneNumber" | "AddressLine" | "";
     value: string;
     reason: string;
 }
 
-// --- Constants cho EntryType ---
 const EntryTypes = [
     "IPAddress",
     "Email",
@@ -28,14 +25,12 @@ const EntryTypes = [
 ];
 
 
-// Hàm định dạng ngày tháng hiển thị thân thiện
 const displayDateTime = (dateString: string | undefined | null): string => {
     if (!dateString) return "N/A";
     return dayjs(dateString).format('HH:mm:ss DD/MM/YYYY');
 };
 
 const BlacklistedentryPage: React.FC = () => {
-    // 1. Khởi tạo Hooks và State
     const {
         listBlacklistedentry,
         getListBlacklistedentry,
@@ -50,18 +45,15 @@ const BlacklistedentryPage: React.FC = () => {
     const [createForm] = Form.useForm<IBlacklistedEntryFormValues>();
 
 
-    // 2. Tải dữ liệu khi component được mount
     useEffect(() => {
         getListBlacklistedentry().then();
     }, [getListBlacklistedentry]);
 
-    // --- Logic Xử lý Detail ---
     // const handleViewDetail = (record: IBlacklistedentryResponse) => {
     //     setDetailEntry(record);
     //     setIsDetailModalOpen(true);
     // };
 
-    // --- Logic Xử lý Tạo mới ---
     const handleCreate = async (values: IBlacklistedEntryFormValues) => {
         const payload: IAddEntryRequest = {
             entryType: values.entryType,
@@ -77,13 +69,11 @@ const BlacklistedentryPage: React.FC = () => {
     };
 
 
-    // --- Logic Xử lý Delete ---
     const handleDelete = async (id: number) => {
         await deleteBlacklistedEntry(id);
         await getListBlacklistedentry();
     };
 
-    // --- Định nghĩa Cột Bảng ---
     const columns: ColumnsType<IBlacklistedentryResponse> = [
         { title: "ID", dataIndex: "id", key: "id", width: 80 },
         { title: "Loại Entry", dataIndex: "entryType", key: "entryType", width: 150 },
@@ -117,7 +107,6 @@ const BlacklistedentryPage: React.FC = () => {
         },
     ];
 
-    // --- JSX Render ---
     return (
         <div className="p-6 bg-white rounded-xl shadow-md">
             <Space className="flex justify-between mb-4" style={{ width: '100%' }}>
@@ -135,7 +124,6 @@ const BlacklistedentryPage: React.FC = () => {
                 pagination={{ pageSize: 10 }}
             />
 
-            {/* Modal Xem chi tiết */}
             <Modal
                 title="Chi tiết Entry trong Danh sách Đen"
                 open={isDetailModalOpen}
@@ -161,7 +149,6 @@ const BlacklistedentryPage: React.FC = () => {
                 )}
             </Modal>
 
-            {/* Modal Thêm mới */}
             <Modal
                 title="Thêm Entry mới vào Danh sách Đen"
                 open={isCreateModalOpen}
@@ -178,10 +165,8 @@ const BlacklistedentryPage: React.FC = () => {
                         rules={[{ required: true, message: "Vui lòng chọn loại entry" }]}
                     >
                         <Select placeholder="Chọn loại entry">
-                            {/* Option mặc định/placeholder */}
                             <Option value="" disabled>Chọn loại entry</Option>
 
-                            {/* Map qua mảng EntryTypes cố định */}
                             {EntryTypes.map(type => (
                                 <Option key={type} value={type}>{type}</Option>
                             ))}
