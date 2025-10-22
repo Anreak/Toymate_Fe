@@ -10,7 +10,7 @@ import {ArrowLeftOutlined, ShopOutlined, BankOutlined, IdcardOutlined, UploadOut
 import type {UploadFile} from 'antd';
 
 const SellerShopDetailPage: React.FC = () => {
-  const {seller, getSeller, updateSellerShop, updateSellerInfo, updateShopAddress, sendVerificationRequest} = useSeller();
+  const {seller, getSeller, updateSellerShop, updateSellerInfo, updateShopAddress, sendVerificationRequest, createShopAdress} = useSeller();
   const {uploadFrontVerificationRequestFile, uploadBackVerificationRequestFile, isUploading} = useFile();
   const {address, getProvinces, getDistricts, getWards} = useAddress();
   const [shopForm] = Form.useForm();
@@ -94,10 +94,19 @@ const SellerShopDetailPage: React.FC = () => {
   const handleUpdateShopAddress = async () => {
     try {
       const values = await addressForm.validateFields();
-      await updateShopAddress({
+      const payload = {
         userId: String(userId),
         ...values,
-      });
+      };
+
+      if (seller?.data?.businessAddress) {
+        await updateShopAddress(payload);
+      } else {
+        await createShopAdress(payload);
+      }
+      
+      // Reload dữ liệu sau khi thực hiện
+      await getSeller();
     } catch (e) {
       // no-op
     }

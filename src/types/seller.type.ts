@@ -23,9 +23,9 @@ export interface ISellerData {
 }
 
 export interface ISellerResponse {
-    result: number
-    message: string
-    data: ISellerData | null
+        result: number
+        message: string
+        data: ISellerData | null
 }
 
 export interface ICreateSellerRequest {
@@ -57,16 +57,62 @@ export interface IShopAdressRequest {
         recipientName: string,
         recipientPhoneNumber: string,
         isDefault: boolean
-      }
+}
 
 export interface ICreateProductRequest {
-        sellerId: Number,
-        categoryId: Number,
+        sellerId: number,
+        categoryId: number,
         name: string,
         description: string,
-        price: Number,
-        weight: Number,
+        price: number,
+        weight: number,
         isAvailable: true
 }
+
+export interface IAddressResponse {
+    result: number
+    message: string
+    data: IBusinessAddress | null
+}
+
+export interface IGetAllSellersResponse {
+    result: number
+    message: string
+    data: ISellerData[]
+    totalItems: number
+    totalPages: number
+    currentPage: number
+}
+
+export interface ISellerDetailInfo {
+    id: string
+    userId: string
+    shopName: string
+    description: string
+    receiptEmail: string
+    bankCode: string
+    bankAccountNumber: string
+    citizenIdNumber: string
+    businessAddress?: IBusinessAddress
+}
+
+export interface IVerificationRequestResponse {
+    result: number
+    message: string
+    data: ImageUrl
+}
+
+export interface ImageUrl {
+    citizenIdFrontUrl: string,
+    citizenIdBackUrl: string
+}
+
+export interface ISellerDetailInfoResponse {
+    result: number
+    message: string
+    data: ISellerDetailInfo
+}
+
+
 
 
