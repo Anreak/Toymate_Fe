@@ -1,17 +1,17 @@
 export interface ISellerData {
-    id: string
-    userId: string
-    shopName: string
-    description: string
-    receiptEmail: string
-    isVerified: boolean
-    status: number  // 0: Unverified, 1: Pending, 2: Verified, 3: Rejected, 4: Banned
+        id: string
+        userId: string
+        shopName: string
+        description: string
+        receiptEmail: string
+        isVerified: boolean
+        status: number  // 0: Unverified, 1: Pending, 2: Verified, 3: Rejected, 4: Banned
 }
 
 export interface ISellerResponse {
-    result: number
-    message: string
-    data: ISellerData | null
+        result: number
+        message: string
+        data: ISellerData | null
 }
 
 export interface ICreateSellerRequest {
@@ -43,15 +43,15 @@ export interface IShopAdressRequest {
         recipientName: string,
         recipientPhoneNumber: string,
         isDefault: boolean
-      }
+}
 
 export interface ICreateProductRequest {
-        sellerId: Number,
-        categoryId: Number,
+        sellerId: number,
+        categoryId: number,
         name: string,
         description: string,
-        price: Number,
-        weight: Number,
+        price: number,
+        weight: number,
         isAvailable: true
 }
 
