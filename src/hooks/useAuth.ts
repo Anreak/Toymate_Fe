@@ -7,6 +7,7 @@ import type {
     ILoginResponse,
     IRegisterRequest,
     IResetPasswordRequest,
+    IUpdatePasswordRequest,
     IVerifyEmailParams
 } from "../types/auth.type";
 import {useDispatch} from "react-redux";
@@ -93,5 +94,13 @@ export const useAuth = () => {
         }
     }, [instance]);
 
-    return {login, register, verifyEmail, forgotPassword, resetPassword, isLoading};
+    const updatePassword = useCallback(async (payload: IUpdatePasswordRequest) => {
+        try {
+            await instance.post('/api/User/User_Profile/UpdatePassword', payload);
+        } catch (error) {
+            getErrorMessage(error as AxiosError);
+        }
+    }, [instance])
+
+    return {login, register, verifyEmail, forgotPassword, resetPassword, updatePassword, isLoading};
 };

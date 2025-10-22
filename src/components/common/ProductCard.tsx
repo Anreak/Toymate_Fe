@@ -50,13 +50,15 @@ const ProductCard: React.FC<ProductCardProps> = ({product}) => {
         notification.success({message: "Đã thêm sản phẩm vào giỏ hàng!"})
     }
 
+    const productImage: string | null = product.imageUrl || (product.images.length > 0 ? product.images[0].imageUrl : null);
+
     return (
         <div className="w-72 flex-shrink-0 group">
             <div
                 className="relative bg-gray-100 rounded overflow-hidden mb-4 aspect-square flex items-center justify-center">
                 <Avatar
                     shape="square"
-                    src={product.imageUrl}
+                    src={productImage}
                     style={{fontSize: 14, backgroundColor: '#e5e7eb', color: '#4b5563', width: '100%', height: '100%'}}
                 >
                     {product.name}

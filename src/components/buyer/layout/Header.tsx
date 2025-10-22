@@ -53,7 +53,7 @@ const Header = () => {
             <Logo hasTitle/>
             <nav className="hidden md:flex items-center space-x-8 !leading-relaxed">
                 {navItems.map(navItem =>
-                    <NavLink to={navItem.path} className={linkClass}>{navItem.name}</NavLink>
+                    <NavLink key={navItem.path} to={navItem.path} className={linkClass}>{navItem.name}</NavLink>
                 )}
             </nav>
             {/*<div className="flex items-center space-x-4">*/}
@@ -79,7 +79,7 @@ const Header = () => {
             className={`lg:hidden absolute bg-white w-full bg-red transition-all duration-300 ease-in-out overflow-hidden ${isMobileMenuOpen ? 'max-h-screen py-4' : 'max-h-0'}`}>
             <ul className="flex flex-col items-center space-y-4 ">
                 {navItems.map((navItem) => (
-                    <NavLink to={navItem.path} className={linkClass}>{navItem.name}</NavLink>
+                    <NavLink key={navItem.path} to={navItem.path} className={linkClass}>{navItem.name}</NavLink>
                 ))}
             </ul>
             <div className="mt-6 pt-4 border-t border-gray-700 flex flex-col items-center space-y-4 px-6">

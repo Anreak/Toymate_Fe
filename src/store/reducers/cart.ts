@@ -1,8 +1,10 @@
 import {createSelector, createSlice, type PayloadAction,} from "@reduxjs/toolkit";
 import type {IAppState} from "../store.ts";
-import type {IAddToCartRequest, ICartItem} from "../../types/cart.type.ts";
+import type {ICartItem} from "../../types/cart.type.ts";
 
-export type ICartState = IAddToCartRequest
+export interface ICartState {
+    cartItems: ICartItem[];
+}
 
 const initialState: ICartState = {
     cartItems: []
@@ -22,12 +24,12 @@ const rootState = (state: IAppState) => state.cart;
 
 export const getCartCount = createSelector(
     rootState,
-    (state: ICartState) => state.cartItems.length,
+    (state: ICartState) => state.cartItems?.length,
 )
 
 export const getCart = createSelector(
     rootState,
-    (state: ICartState) => state.cartItems
+    (state: ICartState) => state?.cartItems
 );
 
 export const {initCart} = cartReducer.actions;
