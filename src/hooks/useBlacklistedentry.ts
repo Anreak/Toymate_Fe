@@ -1,6 +1,6 @@
 import { useAxiosInstance } from "./useAxiosInstance.tsx";
 import type { AxiosError, AxiosResponse } from "axios";
-import type { IBlacklistedentryResponse } from "../types/blacklistedentry.type.ts";
+import type { IBlacklistedentryResponse, IAddEntryRequest } from "../types/blacklistedentry.type.ts";
 import { useCallback, useState } from "react";
 import { getErrorMessage } from "../utils/helpers.ts";
 import { notification } from "antd";
@@ -18,7 +18,16 @@ export const useBlacklistedentry = () => {
         }
     }, [instance])
 
-    const deleteCategory = async (id: number) => {
+    const addNewEntry = async (payload: IAddEntryRequest) => {
+        try {
+            await instance.post("/api/Blacklistedentry", payload)
+            notification.success({ message: "Thêm Entry thành công!" });
+        } catch (error) {
+            getErrorMessage(error as AxiosError)
+        }
+    }
+
+    const deleteEntry = async (id: number) => {
         try {
             await instance.delete(`/api/Blacklistedentry/${id}`)
             notification.success({ message: "Xoá entry thành công!" });
@@ -27,5 +36,5 @@ export const useBlacklistedentry = () => {
         }
     }
 
-    return { listBlacklistedentry, getListBlacklistedentry, deleteCategory }
+    return { listBlacklistedentry, getListBlacklistedentry, deleteEntry, addNewEntry }
 }

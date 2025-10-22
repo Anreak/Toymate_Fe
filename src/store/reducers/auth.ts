@@ -6,12 +6,14 @@ export interface IAuthState {
     isUserAuthenticated: boolean;
     accessToken: string;
     roleName: string
+    userId: string
 }
 
 const initialState: IAuthState = {
     isUserAuthenticated: false,
     accessToken: "",
     roleName: "",
+    userId: "",
 };
 
 const authReducer = createSlice({
@@ -23,6 +25,7 @@ const authReducer = createSlice({
             state.isUserAuthenticated = true;
             state.accessToken = data.token
             state.roleName = data.role
+            state.userId = data.userId
         },
         setAccessToken(state: IAuthState, action: PayloadAction<string>) {
             state.accessToken = action.payload;
@@ -47,6 +50,11 @@ export const isUserAuthenticated = createSelector(
     rootState,
     (state: IAuthState) => state.isUserAuthenticated,
 );
+
+export const getUserId = createSelector(
+    rootState,
+    (state: IAuthState) => state.userId,
+)
 export const {logOut, loginSuccess, setAccessToken} = authReducer.actions;
 
 export default authReducer;

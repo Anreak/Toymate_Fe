@@ -5,3 +5,9 @@ export interface IBlacklistedentryResponse {
     reason: string,
     addedAt: string
 }
+
+export interface IAddEntryRequest {
+    entryType: string,
+    value: string,
+    reason: string
+}

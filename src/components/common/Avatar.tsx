@@ -2,13 +2,17 @@ import {Avatar as AntdAvatar, Dropdown, Grid, type MenuProps} from "antd";
 import {logOut} from "../../store/reducers/auth.ts";
 import {useDispatch} from "react-redux";
 import {FaUser} from "react-icons/fa";
+import {Link} from "react-router-dom";
 
 const Avatar = () => {
     const dispatch = useDispatch();
     const screens = Grid.useBreakpoint();
 
     const userMenuItems: MenuProps['items'] = [
-
+        {
+            key: '1',
+            label: <Link to="/my-account">Hồ sơ cá nhân</Link>
+        },
         {
             key: '2',
             label: 'Đăng xuất',

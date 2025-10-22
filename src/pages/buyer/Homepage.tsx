@@ -15,7 +15,7 @@ const HomePage: React.FC = () => {
     return (
         <main className="max-w-screen-xl mx-auto px-4">
             <ProductSection
-                products={products}
+                products={products.slice(0, 3)}
                 loading={productsLoading}
             />
 

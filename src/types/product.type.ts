@@ -11,6 +11,13 @@ export interface IProductSummary {
     quantity: number;
     imageUrl?: string;
     originalPrice?: number;
+    images: IProductImage[]
+}
+
+export interface IProductImage {
+    id: number,
+    imageUrl: string,
+    displayOrder: number
 }
 
 export interface IProductResponse {

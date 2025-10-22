@@ -5,7 +5,7 @@ import { useDiscount } from "../../hooks/useDiscount.ts";
 import type { ICreateDiscountRequest, IDiscountResponse, IUpdateDiscountRequest } from "../../types/discount.type.ts";
 import Button from "../../components/common/Button.tsx";
 import { Dayjs } from "dayjs";
-// import dayjs from "dayjs";
+import dayjs from "dayjs";
 
 const { Title } = Typography;
 const { TextArea } = Input;
@@ -24,12 +24,12 @@ interface IDiscountFormValues {
     isActive: boolean;
 }
 
-// const formatDate = (dateString: string | null | undefined): Dayjs | null => {
-//     if (!dateString) {
-//         return null;
-//     }
-//     return dayjs(dateString);
-// };
+const formatDate = (dateString: string | null | undefined): Dayjs | null => {
+    if (!dateString) {
+        return null;
+    }
+    return dayjs(dateString);
+};
 
 const DiscountPage: React.FC = () => {
     const {
@@ -110,8 +110,9 @@ const DiscountPage: React.FC = () => {
             width: 200,
             render: (_, record) => (
                 <Space size="middle">
-                    {/* <Button
+                    <Button
                         type="primary"
+                        customVariant="white"
                         onClick={() => {
                             setSelectedDiscount(record);
                             updateForm.setFieldsValue({
@@ -123,7 +124,7 @@ const DiscountPage: React.FC = () => {
                         }}
                     >
                         Sửa
-                    </Button> */}
+                    </Button>
                     <Button
                         type="primary"
                         danger
@@ -138,7 +139,7 @@ const DiscountPage: React.FC = () => {
 
     return (
         <div className="p-6 bg-white rounded-xl shadow-md">
-            <Space className="flex justify-between mb-4">
+            <Space className="flex justify-between mb-4" style={{ width: '100%' }}>
                 <Title level={3} className="text-primary">Quản lý Mã Giảm Giá</Title>
                 <Button type="primary" onClick={() => {
                     setIsCreateModalOpen(true);
