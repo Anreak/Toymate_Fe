@@ -24,6 +24,9 @@ import SellerDashboard from "../pages/seller/SellerDashboard.tsx";
 import SellerShopPage from "../pages/seller/SellerShopPage.tsx";
 import SellerShopDetailPage from "../pages/seller/SellerShopDetailPage.tsx";
 import MyAccountPage from "../pages/buyer/MyAccountPage.tsx";
+import StaffSellerPage from "../pages/staff/SellerPage.tsx";
+import StaffLayout from "../components/staff/layout/StaffLayout.tsx";
+import SellerDetailPage from "../pages/staff/SellerDetailPage.tsx";
 import CheckoutPage from "../pages/buyer/CheckoutPage.tsx";
 import ContactPage from "../pages/buyer/ContactPage.tsx";
 
@@ -143,6 +146,24 @@ export const routes: RouteObject[] = [
                     {
                         path: "/admin/orders",
                         element: <OrderPage/>
+                    },
+                ]
+            }
+        ]
+    },
+    {
+        element: <RequireAuth allowedRoles={[ROLES.STAFF]}/>,
+        children: [
+            {
+                element: <StaffLayout/>,
+                children: [
+                    {
+                        path: "/staff/sellers",
+                        element: <StaffSellerPage/>
+                    },
+                    {
+                        path: "/staff/sellers/:id",
+                        element: <SellerDetailPage/>
                     }
                 ]
             }
