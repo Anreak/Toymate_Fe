@@ -3,11 +3,14 @@ import {Button, Card, Empty, notification, Popconfirm, Tag} from 'antd';
 import {useAddress} from "../../hooks/useAddress.ts";
 import type {IUserAddressResponse} from "../../types/address.type.ts";
 import AddressModal from "../../components/buyer/address/AddressModal.tsx";
+import {useSelector} from "react-redux";
+import {getUserId} from "../../store/reducers/auth.ts";
 
 const ManageAddressPage: React.FC = () => {
-    const {userAddresses, getUserAddresses, deleteAddress} = useAddress();
+    const {userAddresses, getUserAddresses, deleteAddress, updateAddress} = useAddress();
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [editingAddress, setEditingAddress] = useState<IUserAddressResponse | null>(null);
+    const userId = useSelector(getUserId)
 
     console.log(editingAddress);
 
@@ -38,7 +41,7 @@ const ManageAddressPage: React.FC = () => {
     const handleSetDefault = async (address: IUserAddressResponse) => {
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
         const {provinceName, districtName, wardName, ...rest} = address
-        await updateAddress({...rest, id: rest.addressId, isDefault: true});
+        await updateAddress({...rest, id: rest.addressId, isDefault: true, userId: userId});
         notification.success({message: 'Đặt làm địa chỉ mặc định thành công!'});
         await getUserAddresses();
     };
