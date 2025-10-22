@@ -43,6 +43,34 @@ const SellerShopDetailPage: React.FC = () => {
     }
   }, [seller, shopForm]);
 
+  // Pre-fill address form với businessAddress
+  useEffect(() => {
+    if (seller?.data?.businessAddress) {
+      const businessAddress = seller.data.businessAddress;
+      addressForm.setFieldsValue({
+        provinceId: businessAddress.provinceId,
+        districtId: businessAddress.districtId,
+        wardId: businessAddress.wardId,
+        addressLine: businessAddress.addressLine,
+        recipientName: businessAddress.recipientName,
+        recipientPhoneNumber: businessAddress.recipientPhoneNumber,
+        isDefault: businessAddress.isDefault,
+      });
+      
+      // Set selected values for cascading selects
+      setSelectedProvince(businessAddress.provinceId);
+      setSelectedDistrict(businessAddress.districtId);
+      
+      // Load districts and wards if needed
+      if (businessAddress.provinceId) {
+        getDistricts(businessAddress.provinceId).then();
+      }
+      if (businessAddress.districtId) {
+        getWards(businessAddress.districtId).then();
+      }
+    }
+  }, [seller, addressForm, getDistricts, getWards]);
+
   const handleUpdateShop = async () => {
     try {
       const values = await shopForm.validateFields();
@@ -236,8 +264,9 @@ const SellerShopDetailPage: React.FC = () => {
         </span>
       ),
       children: (
-        <Card title="Cập nhật địa chỉ Shop" variant="borderless">
-          <Form layout="vertical" form={addressForm}>
+        <div className="space-y-6">      
+          <Card title="Cập nhật địa chỉ Shop" variant="borderless">
+            <Form layout="vertical" form={addressForm}>
             <Row gutter={16}>
               <Col xs={24} md={8}>
                 <Form.Item label="Tỉnh/Thành phố" name="provinceId" rules={[{required: true, message: 'Vui lòng chọn tỉnh/thành phố'}]}>
@@ -313,6 +342,7 @@ const SellerShopDetailPage: React.FC = () => {
             </div>
           </Form>
         </Card>
+        </div>
       ),
     },
     {

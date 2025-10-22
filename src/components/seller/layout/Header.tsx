@@ -1,7 +1,5 @@
 import {Button, Grid, Layout, Space, theme} from "antd"
-import {LogoutOutlined, MenuFoldOutlined, MenuUnfoldOutlined} from "@ant-design/icons"
-import {useDispatch} from "react-redux";
-import {logOut} from "../../../store/reducers/auth.ts";
+import {MenuFoldOutlined, MenuUnfoldOutlined} from "@ant-design/icons"
 import Avatar from "../../common/Avatar.tsx";
 
 interface HeaderProps {
@@ -13,7 +11,6 @@ const {Header: AntHeader} = Layout
 const {useBreakpoint} = Grid
 
 const Header = ({collapsed, setCollapsed}: HeaderProps) => {
-    const dispatch = useDispatch();
     const {
         token: {colorBgContainer},
     } = theme.useToken();

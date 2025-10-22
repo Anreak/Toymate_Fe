@@ -1,11 +1,25 @@
+export interface IBusinessAddress {
+    addressId: number
+    addressLine: string
+    districtId: number
+    districtName: string
+    isDefault: boolean
+    provinceId: number
+    provinceName: string
+    recipientName: string
+    recipientPhoneNumber: string
+    wardId: number
+    wardName: string
+}
+
 export interface ISellerData {
     id: string
     userId: string
     shopName: string
     description: string
     receiptEmail: string
-    isVerified: boolean
-    status: number  // 0: Unverified, 1: Pending, 2: Verified, 3: Rejected, 4: Banned
+    isVerified: number
+    businessAddress: IBusinessAddress | null
 }
 
 export interface ISellerResponse {
