@@ -25,7 +25,7 @@ const Avatar = () => {
     //     menuItems = adminMenuItems;
     // }
 
-    const placement = screens.lg ? "bottomLeft" : "bottomCenter";
+    const placement = screens.lg ? "bottomLeft" : "bottom";
 
     return <Dropdown
         menu={{items: menuItems}}

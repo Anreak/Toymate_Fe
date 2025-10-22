@@ -1,6 +1,6 @@
 import { useAxiosInstance } from "./useAxiosInstance.tsx";
 import { useState, useCallback} from "react";
-import type { ISellerResponse, ICreateSellerRequest, IInfoSellerRequest,IShopAdressRequest} from "../types/seller.type.ts";
+import type { ISellerResponse, ICreateSellerRequest, IInfoSellerRequest,IShopAdressRequest, IUpdateShopInfoRequest} from "../types/seller.type.ts";
 import {getErrorMessage} from '../utils/helpers';
 import type {AxiosError, AxiosResponse} from 'axios';
 import { notification } from "antd";
@@ -21,17 +21,38 @@ export const useSeller = () => {
     }
 
     const getSeller = useCallback(async () => {
+        setLoading(true);
         try {
             const response: AxiosResponse<ISellerResponse> = await instance.get("/api/Seller/shop")
             setSeller(response.data)
         } catch (error) {
             getErrorMessage(error as AxiosError)
+        } finally {
+            setLoading(false);
         }
     }, [instance])
+
+    const updateSellerShop = async (payload: IUpdateShopInfoRequest) => {
+        try{
+            const response: AxiosResponse<ISellerResponse> = await instance.put("/api/Seller/shop/info", payload)
+            setSeller(response.data)
+            notification.success({message: "Cập nhật thông tin seller thành công!"});
+        }
+        
+        catch(error){
+            getErrorMessage(error as AxiosError)
+        }
+    
+    
+    }
     
     const updateSellerInfo = async (payload: IInfoSellerRequest) => {
         try {
             const response: AxiosResponse<ISellerResponse> = await instance.put("/api/Seller/info", payload)
+            if(response.data.message === "Wrong Password"){
+                notification.error({message: response.data.message});
+            return;
+            }
             setSeller(response.data)
             notification.success({message: "Cập nhật thông tin seller thành công!"});
         } catch (error) {
@@ -61,15 +82,24 @@ export const useSeller = () => {
         }
     }
 
+    const sendVerificationRequest = async () => {
+    try {
+      await instance.post("/api/Seller/verification-request");
+      notification.success({message: "Gửi yêu cầu xác minh thành công"});
+    } catch (error) {
+      getErrorMessage(error as AxiosError);
+    }
+  };
 
 
     return {
         seller,
         loading,
         createSeller,
+        updateSellerShop,
         getSeller,
         updateSellerInfo,
         updateShopAddress,
-        createShopAdress
+        sendVerificationRequest
     }
 }
