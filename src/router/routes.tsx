@@ -18,6 +18,7 @@ import ResetPasswordPage from "../pages/auth/ResetPasswordPage.tsx";
 import CartPage from "../pages/buyer/CartPage.tsx";
 import TransactionPage from "../pages/admin/TransactionPage.tsx";
 import BlacklistedentryPage from "../pages/admin/BlacklistedentryPage.tsx";
+import OrderPage from "../pages/admin/OrderPage.tsx";
 
 export const routes: RouteObject[] = [
     {
@@ -107,6 +108,10 @@ export const routes: RouteObject[] = [
                     {
                         path: "/admin/blacklistedenty",
                         element: <BlacklistedentryPage/>
+                    },
+                    {
+                        path: "/admin/orders",
+                        element: <OrderPage/>
                     }
                 ]
             }

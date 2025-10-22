@@ -30,12 +30,18 @@ const adminMenuItems = [
     },
     {
         key: "4",
+        label: "ORDER",
+        path: "/admin/orders",
+        icon: <BiBook size={20}/>
+    },
+    {
+        key: "5",
         label: "TRANSACTION",
         path: "/admin/transactions",
         icon: <BiBook size={20}/>
     },
     {
-        key: "5",
+        key: "6",
         label: "BLACKLIST",
         path: "/admin/blacklistedenty",
         icon: <BiBook size={20}/>
