@@ -1,12 +1,25 @@
-import { useAxiosInstance } from "./useAxiosInstance.tsx";
-import type { AxiosError, AxiosResponse } from "axios";
-import type { IOrderResponse } from "../types/order.type.ts";
-import { useCallback, useState } from "react";
-import { getErrorMessage } from "../utils/helpers.ts";
+import {useAxiosInstance} from "./useAxiosInstance.tsx";
+import type {AxiosError, AxiosResponse} from "axios";
+import type {
+    ICreateOrderRequest,
+    IGetOrderCostRequest,
+    IOrderCostResponse,
+    IOrderResponse,
+    ISellerOrder
+} from "../types/order.type.ts";
+import {useCallback, useState} from "react";
+import {getErrorMessage} from "../utils/helpers.ts";
+import {notification} from "antd";
+
+class ICreateOrderResponse {
+}
 
 export const useOrder = () => {
     const instance = useAxiosInstance()
     const [listOrder, setListOrder] = useState<IOrderResponse[]>([]);
+    const [isLoading, setIsLoading] = useState<boolean>(false);
+    const [orderCost, setOrderCost] = useState<IOrderCostResponse | null>(null);
+    const [sellerOrders, setSellerOrders] = useState<ISellerOrder[]>([]);
 
     const getListOrder = useCallback(async () => {
         try {
@@ -17,5 +30,49 @@ export const useOrder = () => {
         }
     }, [instance])
 
-    return { listOrder, getListOrder }
+    const getOrderCost = useCallback(async (payload: IGetOrderCostRequest) => {
+        setIsLoading(true);
+        try {
+            const response: AxiosResponse<{
+                data: IOrderCostResponse
+            }> = await instance.post('/api/Order/GetCost', payload);
+            setOrderCost(response.data.data);
+            return response.data.data;
+        } catch (error) {
+            getErrorMessage(error as AxiosError);
+            return null;
+        } finally {
+            setIsLoading(false);
+        }
+    }, [instance]);
+
+    const placeOrder = useCallback(async (payload: ICreateOrderRequest) => {
+        setIsLoading(true);
+
+        try {
+            const response: AxiosResponse<ICreateOrderResponse> = await instance.post('/api/Order', payload);
+            notification.success({message: 'Đặt hàng thành công!'});
+            return response.data;
+        } catch (error) {
+            getErrorMessage(error as AxiosError);
+            return null;
+        } finally {
+            setIsLoading(false);
+        }
+    }, [instance]);
+
+    const getOrderHistory = useCallback(async () => {
+        setIsLoading(true);
+        try {
+            const response: AxiosResponse<{ data: ISellerOrder[] }> = await instance.get('/api/Order/user-sellers');
+            setSellerOrders(response.data.data);
+        } catch (error) {
+            getErrorMessage(error as AxiosError);
+            setSellerOrders([]);
+        } finally {
+            setIsLoading(false);
+        }
+    }, [instance]);
+
+    return {listOrder, orderCost, sellerOrders, isLoading, getListOrder, getOrderCost, placeOrder, getOrderHistory}
 }

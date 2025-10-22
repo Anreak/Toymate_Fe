@@ -24,6 +24,8 @@ import SellerDashboard from "../pages/seller/SellerDashboard.tsx";
 import SellerShopPage from "../pages/seller/SellerShopPage.tsx";
 import SellerShopDetailPage from "../pages/seller/SellerShopDetailPage.tsx";
 import MyAccountPage from "../pages/buyer/MyAccountPage.tsx";
+import CheckoutPage from "../pages/buyer/CheckoutPage.tsx";
+import ContactPage from "../pages/buyer/ContactPage.tsx";
 
 export const routes: RouteObject[] = [
     {
@@ -43,7 +45,11 @@ export const routes: RouteObject[] = [
                     {
                         path: "/products/:id",
                         element: <ProductDetailPage/>
-                    }
+                    },
+                    {
+                        path: "/contact",
+                        element: <ContactPage/>
+                    },
                 ]
             },
 
@@ -59,11 +65,23 @@ export const routes: RouteObject[] = [
                     element: <CartPage/>
                 },
                 {
+                    path: '/checkout',
+                    element: <CheckoutPage/>
+                },
+                {
                     path: '/my-account',
                     element: <MyAccountPage/>
                 },
                 {
                     path: '/my-account/addresses',
+                    element: <MyAccountPage/>
+                },
+                {
+                    path: '/my-account/orders',
+                    element: <MyAccountPage/>
+                },
+                {
+                    path: '/my-account/refunds',
                     element: <MyAccountPage/>
                 }
             ]

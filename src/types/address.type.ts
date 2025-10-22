@@ -24,7 +24,7 @@ export interface ICreateAddressRequest {
 }
 
 export interface IUserAddressResponse {
-    id: number
+    addressId: number
     addressLine: string,
     provinceId: number,
     provinceName: string,

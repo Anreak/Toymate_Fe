@@ -35,12 +35,13 @@ const ManageAddressPage: React.FC = () => {
         await getUserAddresses();
     };
 
-    // const handleSetDefault = async (address: IUserAddressResponse) => {
-    //     const {provinceName, districtName, wardName, ...rest} = address
-    //     await updateAddress({...rest, id: rest.id, isDefault: true});
-    //     notification.success({message: 'Đặt làm địa chỉ mặc định thành công!'});
-    //     await getUserAddresses();
-    // };
+    const handleSetDefault = async (address: IUserAddressResponse) => {
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
+        const {provinceName, districtName, wardName, ...rest} = address
+        await updateAddress({...rest, id: rest.addressId, isDefault: true});
+        notification.success({message: 'Đặt làm địa chỉ mặc định thành công!'});
+        await getUserAddresses();
+    };
 
     return (
         <div className="w-full">
@@ -71,18 +72,18 @@ const ManageAddressPage: React.FC = () => {
                                         <Button type="link" onClick={() => handleOpenEditModal(address)}>Sửa</Button>
                                         <Popconfirm
                                             title="Bạn có chắc muốn xóa địa chỉ này?"
-                                            onConfirm={() => handleDelete(address?.id)}
+                                            onConfirm={() => handleDelete(address?.addressId)}
                                             okText="Xóa"
                                             cancelText="Hủy"
                                         >
                                             <Button type="link" danger>Xóa</Button>
                                         </Popconfirm>
                                     </div>
-                                    {/*{!address.isDefault && (*/}
-                                    {/*    <Button onClick={() => handleSetDefault(address)}>*/}
-                                    {/*        Đặt làm mặc định*/}
-                                    {/*    </Button>*/}
-                                    {/*)}*/}
+                                    {!address.isDefault && (
+                                        <Button onClick={() => handleSetDefault(address)}>
+                                            Đặt làm mặc định
+                                        </Button>
+                                    )}
                                 </div>
                             </div>
                         </Card>
@@ -95,7 +96,7 @@ const ManageAddressPage: React.FC = () => {
             <AddressModal
                 isOpen={isModalOpen}
                 onClose={() => setIsModalOpen(false)}
-                initialData={null}
+                initialData={editingAddress}
                 onMutateDone={handleMutateAddressDone}
             />
         </div>
