@@ -3,7 +3,7 @@ import {Card, Button, Form, Input, Row, Col, Tabs, Upload, message, Divider} fro
 import {useSeller} from '../../hooks/useSeller.ts';
 import {useFile} from '../../hooks/useFile.ts';
 import {useNavigate} from 'react-router-dom';
-import {ArrowLeftOutlined, ShopOutlined, BankOutlined, IdcardOutlined, UploadOutlined} from '@ant-design/icons';
+import {ArrowLeftOutlined, ShopOutlined, BankOutlined, IdcardOutlined, UploadOutlined, SendOutlined} from '@ant-design/icons';
 import type {UploadFile} from 'antd';
 
 const SellerShopDetailPage: React.FC = () => {
@@ -285,6 +285,27 @@ const SellerShopDetailPage: React.FC = () => {
         </div>
       ),
     },
+    {
+      key: '4',
+      label: (
+        <span>
+          <SendOutlined />
+          <span className="ml-2">Gửi yêu cầu xác thực</span>
+        </span>
+      ),
+      children: (
+        <div className="text-center py-8">
+          <Button 
+            type="primary" 
+            size="large"
+            icon={<SendOutlined />}
+            onClick={sendVerificationRequest}
+          >
+            Gửi yêu cầu xác thực
+          </Button>
+        </div>
+      ),
+    },
   ];
 
   return (
@@ -305,22 +326,6 @@ const SellerShopDetailPage: React.FC = () => {
             }
           >
             <Tabs defaultActiveKey="1" items={tabItems} size="large" />
-            
-            {/* Nút gửi yêu cầu xác thực */}
-            <Divider />
-            <div className="text-center py-6">
-              <Button 
-                type="primary" 
-                size="large"
-                onClick={sendVerificationRequest}
-                className="bg-blue-600 hover:bg-blue-700"
-              >
-                Gửi yêu cầu xác thực
-              </Button>
-              <p className="text-gray-500 mt-2 text-sm">
-                Sau khi điền đầy đủ thông tin và upload CCCD, nhấn nút này để gửi yêu cầu xác thực
-              </p>
-            </div>
           </Card>
         </Col>
       </Row>
