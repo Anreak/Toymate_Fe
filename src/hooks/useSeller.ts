@@ -100,6 +100,7 @@ export const useSeller = () => {
         getSeller,
         updateSellerInfo,
         updateShopAddress,
-        sendVerificationRequest
+        sendVerificationRequest,
+        createShopAdress
     }
 }

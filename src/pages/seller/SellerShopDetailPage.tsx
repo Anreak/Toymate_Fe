@@ -1,23 +1,36 @@
 import React, {useEffect, useState} from 'react';
-import {Card, Button, Form, Input, Row, Col, Tabs, Upload, message, Divider} from 'antd';
+import {Card, Button, Form, Input, Row, Col, Tabs, Upload, message, Divider, Select, Switch} from 'antd';
 import {useSeller} from '../../hooks/useSeller.ts';
 import {useFile} from '../../hooks/useFile.ts';
+import {useAddress} from '../../hooks/useAddress.ts';
+import {useSelector} from 'react-redux';
+import {getUserId} from '../../store/reducers/auth.ts';
 import {useNavigate} from 'react-router-dom';
 import {ArrowLeftOutlined, ShopOutlined, BankOutlined, IdcardOutlined, UploadOutlined, SendOutlined} from '@ant-design/icons';
 import type {UploadFile} from 'antd';
 
 const SellerShopDetailPage: React.FC = () => {
-  const {seller, getSeller, updateSellerShop, updateSellerInfo, sendVerificationRequest} = useSeller();
+  const {seller, getSeller, updateSellerShop, updateSellerInfo, updateShopAddress, sendVerificationRequest} = useSeller();
   const {uploadFrontVerificationRequestFile, uploadBackVerificationRequestFile, isUploading} = useFile();
+  const {address, getProvinces, getDistricts, getWards} = useAddress();
   const [shopForm] = Form.useForm();
   const [infoForm] = Form.useForm();
+  const [addressForm] = Form.useForm();
   const [fileList, setFileList] = useState<UploadFile[]>([]);
   const [backFileList, setBackFileList] = useState<UploadFile[]>([]);
+  const [selectedProvince, setSelectedProvince] = useState<number | undefined>(undefined);
+  const [selectedDistrict, setSelectedDistrict] = useState<number | undefined>(undefined);
   const navigate = useNavigate();
+  const userId = useSelector(getUserId);
 
   useEffect(() => {
     getSeller().then();
   }, [getSeller]);
+
+  // Load provinces for address selects
+  useEffect(() => {
+    getProvinces().then();
+  }, [getProvinces]);
 
   // Pre-fill form với dữ liệu hiện tại từ seller
   useEffect(() => {
@@ -45,6 +58,18 @@ const SellerShopDetailPage: React.FC = () => {
       const values = await infoForm.validateFields();
       await updateSellerInfo(values);
       infoForm.resetFields();
+    } catch (e) {
+      // no-op
+    }
+  };
+
+  const handleUpdateShopAddress = async () => {
+    try {
+      const values = await addressForm.validateFields();
+      await updateShopAddress({
+        userId: String(userId),
+        ...values,
+      });
     } catch (e) {
       // no-op
     }
@@ -193,7 +218,6 @@ const SellerShopDetailPage: React.FC = () => {
                 </Form.Item>
               </Col>
             </Row>
-            <Divider />
             <div className="flex justify-end">
               <Button type="primary" size="large" onClick={handleUpdateInfo}>
                 Cập nhật thông tin Chi tiết
@@ -205,6 +229,94 @@ const SellerShopDetailPage: React.FC = () => {
     },
     {
       key: '3',
+      label: (
+        <span>
+          <ShopOutlined />
+          <span className="ml-2">Địa chỉ Shop</span>
+        </span>
+      ),
+      children: (
+        <Card title="Cập nhật địa chỉ Shop" variant="borderless">
+          <Form layout="vertical" form={addressForm}>
+            <Row gutter={16}>
+              <Col xs={24} md={8}>
+                <Form.Item label="Tỉnh/Thành phố" name="provinceId" rules={[{required: true, message: 'Vui lòng chọn tỉnh/thành phố'}]}>
+                  <Select
+                    placeholder="Chọn tỉnh/thành phố"
+                    options={address.provinces.map(p => ({value: p.id, label: p.name}))}
+                    value={selectedProvince}
+                    onChange={(value: number) => {
+                      setSelectedProvince(value);
+                      setSelectedDistrict(undefined);
+                      addressForm.setFieldsValue({districtId: undefined, wardId: undefined});
+                      getDistricts(value).then();
+                    }}
+                    showSearch
+                    optionFilterProp="label"
+                  />
+                </Form.Item>
+              </Col>
+              <Col xs={24} md={8}>
+                <Form.Item label="Quận/Huyện" name="districtId" rules={[{required: true, message: 'Vui lòng chọn quận/huyện'}]}>
+                  <Select
+                    placeholder="Chọn quận/huyện"
+                    options={address.districts.map(d => ({value: d.id, label: d.name}))}
+                    value={selectedDistrict}
+                    onChange={(value: number) => {
+                      setSelectedDistrict(value);
+                      addressForm.setFieldsValue({wardId: undefined});
+                      getWards(value).then();
+                    }}
+                    disabled={!selectedProvince}
+                    showSearch
+                    optionFilterProp="label"
+                  />
+                </Form.Item>
+              </Col>
+              <Col xs={24} md={8}>
+                <Form.Item label="Phường/Xã" name="wardId" rules={[{required: true, message: 'Vui lòng chọn phường/xã'}]}>
+                  <Select
+                    placeholder="Chọn phường/xã"
+                    options={address.wards.map(w => ({value: w.id, label: w.name}))}
+                    disabled={!selectedDistrict}
+                    showSearch
+                    optionFilterProp="label"
+                  />
+                </Form.Item>
+              </Col>
+              <Col xs={24} md={12}>
+                <Form.Item label="Địa chỉ chi tiết" name="addressLine" rules={[{required: true, message: 'Vui lòng nhập địa chỉ chi tiết'}]}>
+                  <Input placeholder="Số nhà, đường, thôn/xóm..." size="large" />
+                </Form.Item>
+              </Col>
+              <Col xs={24} md={6}>
+                <Form.Item label="Người nhận" name="recipientName" rules={[{required: true, message: 'Vui lòng nhập người nhận'}]}>
+                  <Input placeholder="Họ và tên" size="large" />
+                </Form.Item>
+              </Col>
+              <Col xs={24} md={6}>
+                <Form.Item label="SĐT nhận" name="recipientPhoneNumber" rules={[{required: true, message: 'Vui lòng nhập số điện thoại'}]}>
+                  <Input placeholder="09xxxxxxxx" size="large" />
+                </Form.Item>
+              </Col>
+              <Col xs={24}>
+                <Form.Item label="Đặt làm địa chỉ mặc định" name="isDefault" valuePropName="checked">
+                  <Switch />
+                </Form.Item>
+              </Col>
+            </Row>
+            <Divider />
+            <div className="flex justify-end">
+              <Button type="primary" size="large" onClick={handleUpdateShopAddress}>
+                Cập nhật địa chỉ Shop
+              </Button>
+            </div>
+          </Form>
+        </Card>
+      ),
+    },
+    {
+      key: '4',
       label: (
         <span>
           <IdcardOutlined />
@@ -286,7 +398,7 @@ const SellerShopDetailPage: React.FC = () => {
       ),
     },
     {
-      key: '4',
+      key: '5',
       label: (
         <span>
           <SendOutlined />

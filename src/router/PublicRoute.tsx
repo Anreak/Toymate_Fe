@@ -10,6 +10,9 @@ const PublicRoute = () => {
     if (roles.includes(ROLES.ADMIN)) {
         children = <Navigate to={"/admin/categories"}/>;
     }
+    if (roles.includes(ROLES.SELLER)) {
+        children = <Navigate to={"/seller/dashboard"}/>;
+    }
     return children
 };
 
