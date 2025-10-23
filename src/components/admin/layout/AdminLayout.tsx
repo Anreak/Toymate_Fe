@@ -43,8 +43,8 @@ const adminMenuItems = [
     },
     {
         key: "6",
-        label: "Verify",
-        path: "/admin/verify-seller",
+        label: "VERIFY SELLER",
+        path: "/admin/sellers",
         icon: <FaUserCheck size={20} />
     },
     {

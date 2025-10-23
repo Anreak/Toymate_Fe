@@ -29,6 +29,8 @@ import StaffLayout from "../components/staff/layout/StaffLayout.tsx";
 import SellerDetailPage from "../pages/staff/SellerDetailPage.tsx";
 import CheckoutPage from "../pages/buyer/CheckoutPage.tsx";
 import ContactPage from "../pages/buyer/ContactPage.tsx";
+import VerifySellerPage from "../pages/admin/VerifySellerPage.tsx";
+import SellerDetailPageOfAdmin from "../pages/admin/SellerDetailPageOfAdmin.tsx";
 
 export const routes: RouteObject[] = [
     {
@@ -148,8 +150,12 @@ export const routes: RouteObject[] = [
                         element: <OrderPage />
                     },
                     {
-                        path: "/admin/verify-seller",
-                        element: <OrderPage />
+                        path: "/admin/sellers",
+                        element: <VerifySellerPage />
+                    },
+                    {
+                        path: "/admin/sellers/:id",
+                        element: <SellerDetailPageOfAdmin />
                     },
                 ]
             }
