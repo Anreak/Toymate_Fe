@@ -3,12 +3,18 @@ import {Link, useLocation} from 'react-router-dom';
 import ManageAddressPage from './ManageAddressPage';
 import clsx from 'clsx';
 import EditProfilePage from "./EditProfilePage.tsx";
+import OrderHistoryPage from "./OrderHistoryPage.tsx";
 
 const MyAccountPage: React.FC = () => {
     const location = useLocation();
 
     const renderContent = () => {
-        if (location.pathname.includes('/addresses')) {
+        const path = location.pathname;
+
+        if (path.includes('/orders')) {
+            return <OrderHistoryPage/>;
+        }
+        if (path.includes('/addresses')) {
             return <ManageAddressPage/>;
         }
         return <EditProfilePage/>;
@@ -17,7 +23,7 @@ const MyAccountPage: React.FC = () => {
     return (
         <main className="container mx-auto px-4 py-8 lg:py-15 lg:px-20">
             <div className="flex flex-col md:flex-row gap-16">
-                <aside className="w-full md:w-1/4">
+                <aside className="w-full md:w-1/4 sticky top-20 self-start">
                     <div className="space-y-4">
                         <div>
                             <h3 className="font-medium mb-2">Quản lý tài khoản</h3>
@@ -30,6 +36,14 @@ const MyAccountPage: React.FC = () => {
                                 </li>
                             </ul>
                         </div>
+                    </div>
+                    <div>
+                        <h3 className="font-medium mb-2">Đơn hàng của tôi</h3>
+                        <ul className="pl-4 space-y-2">
+                            <li className={clsx(location.pathname.includes('/orders') && 'text-red-500')}>
+                                <Link to="/my-account/orders">Lịch sử đơn hàng</Link>
+                            </li>
+                        </ul>
                     </div>
                 </aside>
 

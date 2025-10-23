@@ -1,10 +1,12 @@
-import React, {useEffect} from 'react';
+import React, {useEffect, useMemo} from 'react';
 import {useParams} from 'react-router-dom';
 import {useProducts} from "../../hooks/useProduct.ts";
 import {Breadcrumb, Result, Spin} from 'antd';
 import ProductImageGallery from "../../components/buyer/product/ProductImageGallery.tsx";
 import ProductInfo from "../../components/buyer/product/ProductInfo.tsx";
 import RelatedItems from "../../components/buyer/product/RelatedItems.tsx";
+import {useReview} from "../../hooks/useReview.ts";
+import ProductReviews from "../../components/buyer/product/ProductReviews.tsx";
 
 const ProductDetailPage: React.FC = () => {
     const {id} = useParams<{ id: string }>();
@@ -16,11 +18,21 @@ const ProductDetailPage: React.FC = () => {
         getListProducts
     } = useProducts();
 
+    const {reviews, isLoading: reviewLoading, getReviewsByProductId} = useReview();
+
+    const averageRating = useMemo(() => {
+        if (reviews.length === 0) return 0;
+        const total = reviews.reduce((sum, r) => sum + r.rating, 0);
+        return total / reviews.length;
+    }, [reviews]);
+
     useEffect(() => {
         if (id) {
-            getProductById(Number(id)).then();
+            const productId = Number(id);
+            getProductById(productId).then();
+            getReviewsByProductId(productId).then();
         }
-    }, [id, getProductById]);
+    }, [id, getProductById, getReviewsByProductId]);
 
     useEffect(() => {
         if (product) {
@@ -61,9 +73,14 @@ const ProductDetailPage: React.FC = () => {
 
             <div className="flex flex-col lg:flex-row gap-8 md:gap-16">
                 <ProductImageGallery images={product.productimages as any[]}/>
-                <ProductInfo product={product}/>
+                <ProductInfo product={product} averageRating={averageRating} totalReviews={reviews.length}/>
             </div>
-
+            <ProductReviews
+                onReviewDone={() => getReviewsByProductId(Number(id)).then()}
+                productId={product.id}
+                reviews={reviews}
+                isLoading={reviewLoading}
+            />
             <RelatedItems products={filteredRelatedProducts}/>
         </main>
     );

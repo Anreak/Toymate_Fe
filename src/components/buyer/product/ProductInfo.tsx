@@ -8,9 +8,11 @@ import Button from "../../common/Button.tsx";
 
 interface ProductInfoProps {
     product: IProductResponse;
+    averageRating?: number;
+    totalReviews?: number;
 }
 
-const ProductInfo: React.FC<ProductInfoProps> = ({product}) => {
+const ProductInfo: React.FC<ProductInfoProps> = ({product, averageRating, totalReviews}) => {
     const [quantity, setQuantity] = useState(1);
 
     const handleIncrease = () => {
@@ -39,8 +41,10 @@ const ProductInfo: React.FC<ProductInfoProps> = ({product}) => {
             <h1 className="text-3xl font-semibold tracking-wide">{product.name}</h1>
 
             <div className="flex items-center gap-4 my-4">
-                <Rate disabled defaultValue={4.5} allowHalf/>
-                <span className="text-gray-500">({product.reviews.length} đánh giá)</span>
+                <Rate disabled defaultValue={averageRating} allowHalf/>
+                <span className="text-sm text-gray-600">
+                    {averageRating?.toFixed(1) || 0} / 5 ({totalReviews} đánh giá)
+                </span>
                 <span className="text-gray-300">|</span>
                 <span className={clsx(product.isAvailable ? 'text-green-500' : 'text-red-500')}>
           {product.isAvailable ? 'Còn hàng' : 'Hết hàng'}

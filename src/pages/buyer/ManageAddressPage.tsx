@@ -3,11 +3,14 @@ import {Button, Card, Empty, notification, Popconfirm, Tag} from 'antd';
 import {useAddress} from "../../hooks/useAddress.ts";
 import type {IUserAddressResponse} from "../../types/address.type.ts";
 import AddressModal from "../../components/buyer/address/AddressModal.tsx";
+import {useSelector} from "react-redux";
+import {getUserId} from "../../store/reducers/auth.ts";
 
 const ManageAddressPage: React.FC = () => {
-    const {userAddresses, getUserAddresses, deleteAddress} = useAddress();
+    const {userAddresses, getUserAddresses, deleteAddress, updateAddress} = useAddress();
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [editingAddress, setEditingAddress] = useState<IUserAddressResponse | null>(null);
+    const userId = useSelector(getUserId)
 
     console.log(editingAddress);
 
@@ -35,12 +38,13 @@ const ManageAddressPage: React.FC = () => {
         await getUserAddresses();
     };
 
-    // const handleSetDefault = async (address: IUserAddressResponse) => {
-    //     const {provinceName, districtName, wardName, ...rest} = address
-    //     await updateAddress({...rest, id: rest.id, isDefault: true});
-    //     notification.success({message: 'Đặt làm địa chỉ mặc định thành công!'});
-    //     await getUserAddresses();
-    // };
+    const handleSetDefault = async (address: IUserAddressResponse) => {
+        // eslint-disable-next-line @typescript-eslint/no-unused-vars
+        const {provinceName, districtName, wardName, ...rest} = address
+        await updateAddress({...rest, id: rest.addressId, isDefault: true, userId: userId});
+        notification.success({message: 'Đặt làm địa chỉ mặc định thành công!'});
+        await getUserAddresses();
+    };
 
     return (
         <div className="w-full">
@@ -71,18 +75,18 @@ const ManageAddressPage: React.FC = () => {
                                         <Button type="link" onClick={() => handleOpenEditModal(address)}>Sửa</Button>
                                         <Popconfirm
                                             title="Bạn có chắc muốn xóa địa chỉ này?"
-                                            onConfirm={() => handleDelete(address?.id)}
+                                            onConfirm={() => handleDelete(address?.addressId)}
                                             okText="Xóa"
                                             cancelText="Hủy"
                                         >
                                             <Button type="link" danger>Xóa</Button>
                                         </Popconfirm>
                                     </div>
-                                    {/*{!address.isDefault && (*/}
-                                    {/*    <Button onClick={() => handleSetDefault(address)}>*/}
-                                    {/*        Đặt làm mặc định*/}
-                                    {/*    </Button>*/}
-                                    {/*)}*/}
+                                    {!address.isDefault && (
+                                        <Button onClick={() => handleSetDefault(address)}>
+                                            Đặt làm mặc định
+                                        </Button>
+                                    )}
                                 </div>
                             </div>
                         </Card>
@@ -95,7 +99,7 @@ const ManageAddressPage: React.FC = () => {
             <AddressModal
                 isOpen={isModalOpen}
                 onClose={() => setIsModalOpen(false)}
-                initialData={null}
+                initialData={editingAddress}
                 onMutateDone={handleMutateAddressDone}
             />
         </div>

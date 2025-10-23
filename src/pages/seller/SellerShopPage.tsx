@@ -51,7 +51,7 @@ const SellerShopPage: React.FC = () => {
     }
   };
 
-  const statusInfo = sellerData?.isVerified !== undefined ? getStatusInfo(sellerData.isVerified) : null;
+  const statusInfo = sellerData?.isVerified !== undefined ? getStatusInfo(Number(sellerData.isVerified)) : null;
 
   return (
     <div className="p-6">

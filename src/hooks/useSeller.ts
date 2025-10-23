@@ -43,7 +43,6 @@ export const useSeller = () => {
             getErrorMessage(error as AxiosError)
         }
     
-    
     }
     
     const updateSellerInfo = async (payload: IInfoSellerRequest) => {
@@ -62,8 +61,8 @@ export const useSeller = () => {
 
     const updateShopAddress = async (payload: IShopAdressRequest) => {
         try {
-            const response : AxiosResponse<ISellerResponse> = await instance.put("/api/Seller/shop/address", payload)
-            setSeller(response.data)
+            await instance.put("/api/Seller/shop/address", payload)
+            await getSeller(); 
             notification.success({message: "Cập nhật địa chỉ seller thành công"});
         }
         catch (error){
@@ -73,9 +72,9 @@ export const useSeller = () => {
 
     const createShopAdress = async (payload: IShopAdressRequest) => {
         try {
-            const response : AxiosResponse<ISellerResponse> = await instance.post("/api/Seller/shop/address", payload)
-            setSeller(response.data)
-            notification.success({message: "Cập nhật địa chỉ seller thành công"});
+            await instance.post("/api/Seller/shop/address", payload)
+            await getSeller(); // Reload seller data
+            notification.success({message: "Tạo địa chỉ seller thành công"});
         }
         catch (error){
             getErrorMessage(error as AxiosError)

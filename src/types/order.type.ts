@@ -11,3 +11,65 @@ export interface IOrderResponse {
     discountAmountApplied: number,
     reasonForCancelation: string
 }
+
+export interface IGetOrderCostRequest {
+    shippingAddressId: number;
+    discountCodeApplied?: string | null;
+    orderItems: {
+        productId: number;
+        quantity: number;
+    }[];
+}
+
+export interface IOrderCostResponse {
+    subTotal: number;
+    shippingFee: number;
+    discountAmount: number;
+    totalAmount: number;
+}
+
+interface ISellerOrderItem {
+    productId: number;
+    quantity: number;
+}
+
+export interface IOrderSeller {
+    sellerId: number;
+    sellerName: string;
+    shippingFees: number;
+    price: number;
+    estimatedStartReceiveDate: string;
+    estimatedEndReceiveDate: string;
+    sellerOrderItems: ISellerOrderItem[];
+}
+
+export interface IOrderCostResponse {
+    price: number;
+    shippingFees: number;
+    discountedPrice: number;
+    finalPrice: number;
+    orderSeller: IOrderSeller[];
+}
+
+export type ICreateOrderRequest = IGetOrderCostRequest;
+
+export interface IOrderItem {
+    id: number;
+    productName: string;
+    price: number;
+    quantity: number;
+    totalPrice: number;
+}
+
+export interface ISellerOrder {
+    id: number;
+    sellerId: number;
+    shippingFee: number;
+    sellerOrderStatus: 'Pending' | 'Confirmed' | 'Delivering' | 'Completed' | 'Cancelled';
+    totalSellerAmount: number;
+    createdAt: string;
+    trackingCode: string | null;
+    confirmedAt: string | null;
+    deliveringDate: string | null;
+    orderItems: IOrderItem[];
+}

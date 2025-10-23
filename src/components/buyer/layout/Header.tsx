@@ -17,7 +17,7 @@ interface NavItem {
 const navItems: NavItem[] = [
     {name: "Trang chủ", path: "/"},
     {name: "Sản phẩm", path: "/products"},
-    {name: "Liên hệ", path: "/about-us"},
+    {name: "Liên hệ", path: "/contact"},
 
 ];
 

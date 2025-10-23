@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from 'react';
-import {Button, Checkbox, Form, Input, Modal, notification, Select} from 'antd';
+import {Button, Checkbox, Form, Input, Modal, Select} from 'antd';
 import {useAddress} from "../../../hooks/useAddress.ts";
 import type {ICreateAddressRequest, IUpdateAddressRequest, IUserAddressResponse} from "../../../types/address.type.ts";
 import {useSelector} from 'react-redux';
@@ -10,7 +10,7 @@ const {Option} = Select;
 interface AddressModalProps {
     isOpen: boolean;
     onClose: () => void;
-    initialData?: (IUserAddressResponse & { id: number }) | null;
+    initialData?: IUserAddressResponse | null;
     onMutateDone: () => void;
 }
 
@@ -90,13 +90,12 @@ const AddressModal: React.FC<AddressModalProps> = ({isOpen, onClose, initialData
         try {
             if (initialData) {
                 const payload: IUpdateAddressRequest = {
-                    id: initialData.id,
+                    id: initialData.addressId,
                     userId,
                     ...values,
                     isDefault: values.isDefault || false
                 };
                 await updateAddress(payload);
-                notification.success({message: 'Cập nhật địa chỉ thành công!'});
             } else { // Chế độ thêm mới
                 const payload: ICreateAddressRequest = {
                     userId,
@@ -104,11 +103,12 @@ const AddressModal: React.FC<AddressModalProps> = ({isOpen, onClose, initialData
                     isDefault: values.isDefault || false
                 };
                 await createAddress(payload);
-                notification.success({message: 'Thêm địa chỉ mới thành công!'});
             }
             await getUserAddresses();
             onMutateDone()
             onClose();
+        } catch (e) {
+
         } finally {
             setIsSubmitting(false);
         }
@@ -120,7 +120,6 @@ const AddressModal: React.FC<AddressModalProps> = ({isOpen, onClose, initialData
             open={isOpen}
             onCancel={onClose}
             footer={null}
-            destroyOnClose
         >
             <Form form={form} layout="vertical" onFinish={handleFinish} initialValues={{isDefault: false}}>
                 <Form.Item name="recipientName" label="Họ và Tên"
@@ -132,7 +131,6 @@ const AddressModal: React.FC<AddressModalProps> = ({isOpen, onClose, initialData
                     <Input placeholder="09xxxxxxxx"/>
                 </Form.Item>
 
-                {/* 2. SỬA LẠI CÁCH LẤY DỮ LIỆU CHO DROPDOWN */}
                 <Form.Item name="provinceId" label="Tỉnh/Thành phố"
                            rules={[{required: true, message: 'Vui lòng chọn Tỉnh/Thành phố!'}]}>
                     <Select placeholder="Chọn Tỉnh/Thành phố" onChange={handleProvinceChange} loading={loadingProvinces}

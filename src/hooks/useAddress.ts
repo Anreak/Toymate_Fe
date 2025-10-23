@@ -13,6 +13,7 @@ import type {
 } from "../types/address.type.ts";
 import {useSelector} from "react-redux";
 import {getUserId} from "../store/reducers/auth.ts";
+import {notification} from "antd";
 
 export const useAddress = () => {
     const instance = useAxiosInstance()
@@ -65,6 +66,7 @@ export const useAddress = () => {
     const createAddress = useCallback(async (payload: ICreateAddressRequest) => {
         try {
             await instance.post(`/api/User/addresses`, payload)
+            notification.success({message: 'Thêm địa chỉ mới thành công!'});
         } catch (error) {
             getErrorMessage(error as AxiosError)
         }
@@ -73,6 +75,7 @@ export const useAddress = () => {
     const updateAddress = useCallback(async (payload: IUpdateAddressRequest) => {
         try {
             await instance.put(`/api/User/addresses`, payload)
+            notification.success({message: 'Cập nhật địa chỉ thành công!'});
         } catch (error) {
             getErrorMessage(error as AxiosError)
         }
