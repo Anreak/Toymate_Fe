@@ -64,7 +64,7 @@ const LoginPage = () => {
                         <div className="flex items-center justify-between pt-4">
                             <Button
                                 disabled={isLoading}
-                                customVariant="orange"
+                                customVariant="primary"
                                 htmlType="submit"
                             >
                                 {isLoading ? "Đang đăng nhập..." : "Đăng nhập"}

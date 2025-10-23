@@ -35,7 +35,7 @@ export interface IProductResponse {
     cartitems: unknown[];
     category: unknown | null;
     orderitems: unknown[];
-    productimages: unknown[];
+    images: IProductImage[];
     reviews: unknown[];
     seller: unknown | null;
     collections: unknown[];

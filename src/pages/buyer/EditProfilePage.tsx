@@ -61,7 +61,7 @@ const EditProfilePage: React.FC = () => {
     return (
         <Spin spinning={isProfileLoading} tip="Đang tải dữ liệu...">
             <div className="w-full">
-                <h1 className="text-2xl font-semibold text-red-500 mb-6">Chỉnh Sửa Hồ Sơ</h1>
+                <h1 className="text-2xl font-semibold text-blue mb-6">Chỉnh Sửa Hồ Sơ</h1>
 
                 <Form form={profileForm} layout="vertical" onFinish={onFinishProfile}>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8">
@@ -78,7 +78,7 @@ const EditProfilePage: React.FC = () => {
                         </Form.Item>
                     </div>
                     <Form.Item className="text-right">
-                        <Button type="primary" htmlType="submit" danger loading={isAuthLoading}>
+                        <Button type="primary" htmlType="submit" loading={isAuthLoading}>
                             Lưu Thay Đổi
                         </Button>
                     </Form.Item>
@@ -116,7 +116,7 @@ const EditProfilePage: React.FC = () => {
                         <Input.Password/>
                     </Form.Item>
                     <Form.Item className="text-right">
-                        <Button type="primary" htmlType="submit" danger loading={isAuthLoading}>
+                        <Button type="primary" htmlType="submit" loading={isAuthLoading}>
                             Đổi Mật Khẩu
                         </Button>
                     </Form.Item>

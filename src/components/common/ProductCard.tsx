@@ -65,21 +65,21 @@ const ProductCard: React.FC<ProductCardProps> = ({product}) => {
                 </Avatar>
 
                 {discountPercentage > 0 && (
-                    <span className="absolute top-3 left-3 bg-red-500 text-white text-xs px-3 py-1 rounded">
+                    <span className="absolute top-3 left-3 bg-yellow text-white text-xs px-3 py-1 rounded">
             -{discountPercentage}%
           </span>
                 )}
 
                 <div className="absolute top-3 right-3 flex flex-col gap-2">
                     <button
-                        className="bg-white rounded-full p-2 hover:bg-red-500 hover:text-white transition-colors"
+                        className="bg-white rounded-full p-2 hover:bg-yellow-300 hover:text-white transition-colors"
                         aria-label="Thêm vào yêu thích"
                     >
                         <FaHeart/>
                     </button>
                     <button
                         onClick={() => navigate(`/products/${product.id}`)}
-                        className="bg-white rounded-full p-2 hover:bg-red-500 hover:text-white transition-colors"
+                        className="bg-white rounded-full p-2 hover:bg-yellow-300 hover:text-white transition-colors"
                         aria-label="Xem chi tiết"
                     >
                         <FaEye/>
@@ -88,7 +88,7 @@ const ProductCard: React.FC<ProductCardProps> = ({product}) => {
 
                 <button
                     onClick={handleAddToCart}
-                    className="absolute flex items-center justify-center gap-3 bottom-0 w-full bg-black text-white py-2 text-center transform translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                    className="absolute flex items-center justify-center gap-3 bottom-0 w-full bg-blue text-white py-2 text-center transform translate-y-full group-hover:translate-y-0 transition-transform duration-300">
                     <FaCartPlus/>
                     Thêm vào giỏ
                 </button>
@@ -97,7 +97,7 @@ const ProductCard: React.FC<ProductCardProps> = ({product}) => {
             <div>
                 <h3 className="font-medium truncate">{product.name}</h3>
                 <div className="flex items-center gap-3 mt-2">
-                    <span className="text-red-500 font-medium">{formatVND(product.price)}</span>
+                    <span className="text-blue font-medium">{formatVND(product.price)}</span>
                     {product.originalPrice && product.originalPrice > product.price && (
                         <span className="text-gray-500 line-through">{formatVND(product.originalPrice)}</span>
                     )}

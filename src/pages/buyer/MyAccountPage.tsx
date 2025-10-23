@@ -28,10 +28,10 @@ const MyAccountPage: React.FC = () => {
                         <div>
                             <h3 className="font-medium mb-2">Quản lý tài khoản</h3>
                             <ul className="pl-4 space-y-2">
-                                <li className={clsx(location.pathname === '/my-account' && 'text-red-500')}>
+                                <li className={clsx(location.pathname === '/my-account' && 'text-yellow')}>
                                     <Link to="/my-account">Hồ sơ của tôi</Link>
                                 </li>
-                                <li className={clsx(location.pathname.includes('/addresses') && 'text-red-500')}>
+                                <li className={clsx(location.pathname.includes('/addresses') && 'text-yellow')}>
                                     <Link to="/my-account/addresses">Sổ địa chỉ</Link>
                                 </li>
                             </ul>
@@ -40,7 +40,7 @@ const MyAccountPage: React.FC = () => {
                     <div>
                         <h3 className="font-medium mb-2">Đơn hàng của tôi</h3>
                         <ul className="pl-4 space-y-2">
-                            <li className={clsx(location.pathname.includes('/orders') && 'text-red-500')}>
+                            <li className={clsx(location.pathname.includes('/orders') && 'text-yellow')}>
                                 <Link to="/my-account/orders">Lịch sử đơn hàng</Link>
                             </li>
                         </ul>

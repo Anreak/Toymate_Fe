@@ -47,7 +47,7 @@ const OrderHistoryPage: React.FC = () => {
 
     return (
         <div className="w-full">
-            <h1 className="text-2xl font-semibold text-red-500 mb-6">Đơn Hàng Của Tôi</h1>
+            <h1 className="text-2xl font-semibold text-blue mb-6">Đơn Hàng Của Tôi</h1>
 
             {isLoading && sellerOrders.length === 0 ? (
                 <div className="text-center py-10">

@@ -49,8 +49,8 @@ const ManageAddressPage: React.FC = () => {
     return (
         <div className="w-full">
             <div className="flex justify-between items-center mb-6">
-                <h1 className="text-2xl font-semibold text-red-500">Sổ Địa Chỉ</h1>
-                <Button type="primary" danger onClick={handleOpenAddModal}>
+                <h1 className="text-2xl font-semibold text-blue">Sổ Địa Chỉ</h1>
+                <Button type="primary" onClick={handleOpenAddModal}>
                     Thêm Địa Chỉ Mới
                 </Button>
             </div>

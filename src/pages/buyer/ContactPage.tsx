@@ -39,7 +39,7 @@ const ContactPage: React.FC = () => {
     }
 
     return (
-        <main className="container mx-auto px-4 py-10 lg:px-20">
+        <main className="container mx-auto px-4 py-12 lg:px-20">
             <div className="max-w-2xl mx-auto">
                 <Card>
                     <Title level={2} className="text-center">Liên Hệ Hỗ Trợ</Title>
@@ -63,7 +63,7 @@ const ContactPage: React.FC = () => {
                             <Input.TextArea rows={6} placeholder="Mô tả chi tiết vấn đề của bạn ở đây..."/>
                         </Form.Item>
                         <Form.Item>
-                            <Button type="primary" htmlType="submit" size="large" danger block loading={isCreating}>
+                            <Button type="primary" htmlType="submit" size="large" block loading={isCreating}>
                                 Gửi Yêu Cầu
                             </Button>
                         </Form.Item>

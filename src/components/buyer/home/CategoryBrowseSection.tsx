@@ -16,7 +16,7 @@ const CategoryBrowseSection: React.FC<CategoryBrowseSectionProps> = ({loading}) 
     }, [getListCategories])
     return (
         <section className="container mx-auto mt-20 lg:px-20">
-            <SectionHeader tag="Categories" title="Browse By Category"/>
+            <SectionHeader tag="Danh mục" title="Tìm kiếm theo danh mục"/>
 
             {loading ? (
                 <div className="flex justify-center mt-10"><Spin/></div>
@@ -25,9 +25,9 @@ const CategoryBrowseSection: React.FC<CategoryBrowseSectionProps> = ({loading}) 
                     {listCategories.map((category) => (
                         <div
                             key={category.id}
-                            className="border border-gray-300 rounded p-8 flex flex-col items-center justify-center gap-4 cursor-pointer hover:bg-red-500 hover:text-white transition-colors"
+                            className="border text-blue bg-yellow border-gray-300 rounded p-8 flex flex-col items-center justify-center gap-4 cursor-pointer hover:bg-yellow hover:!text-blue transition-all duration-300 hover:scale-[103%]"
                         >
-                            <span>{category.name}</span>
+                            <span className={'font-bold'}>{category.name}</span>
                         </div>
                     ))}
                 </div>

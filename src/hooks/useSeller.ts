@@ -1,9 +1,15 @@
-import { useAxiosInstance } from "./useAxiosInstance.tsx";
-import { useState, useCallback} from "react";
-import type { ISellerResponse, ICreateSellerRequest, IInfoSellerRequest,IShopAdressRequest, IUpdateShopInfoRequest} from "../types/seller.type.ts";
+import {useAxiosInstance} from "./useAxiosInstance.tsx";
+import {useCallback, useState} from "react";
+import type {
+    ICreateSellerRequest,
+    IInfoSellerRequest,
+    ISellerResponse,
+    IShopAdressRequest,
+    IUpdateShopInfoRequest
+} from "../types/seller.type.ts";
 import {getErrorMessage} from '../utils/helpers';
 import type {AxiosError, AxiosResponse} from 'axios';
-import { notification } from "antd";
+import {notification} from "antd";
 
 export const useSeller = () => {
     const instance = useAxiosInstance();
@@ -32,25 +38,35 @@ export const useSeller = () => {
         }
     }, [instance])
 
+    const getSellerById = useCallback(async (sellerId: number) => {
+        setLoading(true);
+        try {
+            const response: AxiosResponse<ISellerResponse> = await instance.get(`/api/Seller/shop/${sellerId}`)
+            setSeller(response.data)
+        } catch (error) {
+            getErrorMessage(error as AxiosError)
+        } finally {
+            setLoading(false);
+        }
+    }, [instance])
+
     const updateSellerShop = async (payload: IUpdateShopInfoRequest) => {
-        try{
+        try {
             const response: AxiosResponse<ISellerResponse> = await instance.put("/api/Seller/shop/info", payload)
             setSeller(response.data)
             notification.success({message: "Cập nhật thông tin seller thành công!"});
-        }
-        
-        catch(error){
+        } catch (error) {
             getErrorMessage(error as AxiosError)
         }
-    
+
     }
-    
+
     const updateSellerInfo = async (payload: IInfoSellerRequest) => {
         try {
             const response: AxiosResponse<ISellerResponse> = await instance.put("/api/Seller/info", payload)
-            if(response.data.message === "Wrong Password"){
+            if (response.data.message === "Wrong Password") {
                 notification.error({message: response.data.message});
-            return;
+                return;
             }
             setSeller(response.data)
             notification.success({message: "Cập nhật thông tin seller thành công!"});
@@ -62,10 +78,9 @@ export const useSeller = () => {
     const updateShopAddress = async (payload: IShopAdressRequest) => {
         try {
             await instance.put("/api/Seller/shop/address", payload)
-            await getSeller(); 
+            await getSeller();
             notification.success({message: "Cập nhật địa chỉ seller thành công"});
-        }
-        catch (error){
+        } catch (error) {
             getErrorMessage(error as AxiosError)
         }
     }
@@ -75,20 +90,19 @@ export const useSeller = () => {
             await instance.post("/api/Seller/shop/address", payload)
             await getSeller(); // Reload seller data
             notification.success({message: "Tạo địa chỉ seller thành công"});
-        }
-        catch (error){
+        } catch (error) {
             getErrorMessage(error as AxiosError)
         }
     }
 
     const sendVerificationRequest = async () => {
-    try {
-      await instance.post("/api/Seller/verification-request");
-      notification.success({message: "Gửi yêu cầu xác minh thành công"});
-    } catch (error) {
-      getErrorMessage(error as AxiosError);
-    }
-  };
+        try {
+            await instance.post("/api/Seller/verification-request");
+            notification.success({message: "Gửi yêu cầu xác minh thành công"});
+        } catch (error) {
+            getErrorMessage(error as AxiosError);
+        }
+    };
 
 
     return {
@@ -97,6 +111,7 @@ export const useSeller = () => {
         createSeller,
         updateSellerShop,
         getSeller,
+        getSellerById,
         updateSellerInfo,
         updateShopAddress,
         sendVerificationRequest,

@@ -5,7 +5,7 @@ import clsx from "clsx";
 
 interface MyButtonProps extends ButtonProps {
     children?: ReactNode;
-    customVariant?: "orange" | "white";
+    customVariant?: "primary" | "secondary";
     customClass?: string
 }
 
@@ -17,11 +17,11 @@ const Button: React.FC<MyButtonProps> = ({
                                          }) => {
     let bgColor;
     switch (customVariant) {
-        case "orange":
-            bgColor = "bg-primary !text-white";
+        case "primary":
+            bgColor = "!bg-yellow-400 !text-blue-900";
             break;
-        case "white":
-            bgColor = "!bg-transparent !text-black";
+        case "secondary":
+            bgColor = "!bg-blue-900 !text-yellow-400";
             break;
     }
     return (

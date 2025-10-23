@@ -1,7 +1,7 @@
 import React, {useEffect, useMemo, useState} from "react";
 import {useSelector} from "react-redux";
 import {useNavigate} from "react-router-dom";
-import {Avatar, Breadcrumb, Button, Divider, Empty, Input, InputNumber, notification, Spin,} from "antd";
+import {Avatar, Breadcrumb, Button, Divider, Empty, InputNumber, notification, Spin,} from "antd";
 import {CloseOutlined} from "@ant-design/icons";
 import {getCart} from "../../store/reducers/cart.ts";
 import {useCart} from "../../hooks/useCart.ts";
@@ -154,14 +154,7 @@ const CartPage: React.FC = () => {
                     <div className="flex flex-col md:flex-row justify-between items-start mt-8 gap-8">
                         {/* Coupon */}
                         <div className="flex gap-4 w-full md:w-auto">
-                            <Input
-                                placeholder="Mã giảm giá"
-                                size="large"
-                                className="flex-1 md:w-64"
-                            />
-                            <Button type="primary" danger size="large">
-                                Áp dụng
-                            </Button>
+
                         </div>
 
                         {/* Cart Total */}
@@ -186,7 +179,6 @@ const CartPage: React.FC = () => {
 
                             <Button
                                 type="primary"
-                                danger
                                 size="large"
                                 block
                                 className="mt-6"

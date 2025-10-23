@@ -8,6 +8,7 @@ import {notification} from "antd";
 export const useDiscount = () => {
     const instance = useAxiosInstance()
     const [listDiscounts, setListDiscounts] = useState<IDiscountResponse[]>([]);
+    const [discount, setDiscount] = useState<IDiscountResponse | null>(null);
 
     const getListDiscounts = useCallback(async () => {
         try {
@@ -55,5 +56,25 @@ export const useDiscount = () => {
         }
     }, [instance])
 
-    return {listDiscounts, getListDiscounts, createDiscount, updateDiscount, deleteDiscount, getDiscountById}
+    const getDiscountByCode = useCallback(async (code: string): Promise<IDiscountResponse | null> => {
+        try {
+            const response: AxiosResponse<IDiscountResponse> = await instance.get(`/api/Discount/code/${code}`)
+            setDiscount(response.data)
+            return response.data
+        } catch (error) {
+            getErrorMessage(error as AxiosError)
+            return null
+        }
+    }, [instance])
+
+    return {
+        listDiscounts,
+        discount,
+        getListDiscounts,
+        createDiscount,
+        updateDiscount,
+        deleteDiscount,
+        getDiscountById,
+        getDiscountByCode
+    }
 }

@@ -103,7 +103,7 @@ const ProductReviews: React.FC<ProductReviewsProps> = ({productId, reviews, isLo
                         <Input.TextArea rows={4} placeholder="Sản phẩm rất tốt..."/>
                     </Form.Item>
                     <Form.Item>
-                        <Button htmlType="submit" type="primary" danger>
+                        <Button htmlType="submit" type="primary">
                             Gửi đánh giá
                         </Button>
                     </Form.Item>

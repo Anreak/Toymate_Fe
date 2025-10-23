@@ -165,7 +165,7 @@ const AddressModal: React.FC<AddressModalProps> = ({isOpen, onClose, initialData
                 </Form.Item>
                 <Form.Item className="text-right">
                     <Button onClick={onClose} style={{marginRight: 8}}>Hủy</Button>
-                    <Button type="primary" htmlType="submit" loading={isSubmitting} danger>Lưu Thay Đổi</Button>
+                    <Button type="primary" htmlType="submit" loading={isSubmitting}>Lưu Thay Đổi</Button>
                 </Form.Item>
             </Form>
         </Modal>

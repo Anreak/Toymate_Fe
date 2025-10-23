@@ -41,14 +41,14 @@ const Header = () => {
                 Đăng ký
             </Link>
             <Link to="/login">
-                <Button customVariant={'orange'} className="!py-4 !px-4 !font-medium">
-                    Đăng nhập
+                <Button customVariant={'primary'} className="!py-4 !px-4 !font-medium">
+                    <span className={'text-[16px] font-medium'}>Đăng nhập</span>
                 </Button>
             </Link>
         </div>
     );
 
-    return <header className="fixed top-0 z-50 w-full lg:px-20 h-18 flex border-b border-gray-200 bg-white">
+    return <header className="fixed top-0 z-50 w-full lg:px-20 h-20 flex border-b border-gray-200 bg-white">
         <div className="container mx-auto px-6 py-2 flex justify-between items-center">
             <Logo hasTitle/>
             <nav className="hidden md:flex items-center space-x-8 !leading-relaxed">
@@ -92,8 +92,8 @@ const Header = () => {
                             Đăng ký
                         </Link>
                         <Link to="/login" className="w-full" onClick={() => setIsMobileMenuOpen(false)}>
-                            <Button customVariant={'orange'} className="w-full">
-                                Đăng nhập
+                            <Button customVariant={'primary'} className="w-full">
+                                <span className={'text-[16px] font-medium'}>Đăng nhập</span>
                             </Button>
                         </Link>
                     </>

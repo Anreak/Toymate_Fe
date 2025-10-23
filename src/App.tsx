@@ -6,7 +6,7 @@ function App() {
     return <ConfigProvider
         theme={{
             token: {
-                colorPrimary: "#DB4444",
+                colorPrimary: "#fdc700"
             }
         }}>
         <RouterProvider router={router}/>

@@ -50,7 +50,7 @@ const CheckoutPage: React.FC = () => {
             };
             getOrderCost(payload).then();
         }
-    }, [selectedAddressId, cartItems, discountCode, getOrderCost]);
+    }, [selectedAddressId, cartItems, getOrderCost]);
 
     const handlePlaceOrder = async () => {
         if (!selectedAddressId) {
@@ -214,14 +214,22 @@ const CheckoutPage: React.FC = () => {
                                 value={discountCode}
                                 onChange={e => setDiscountCode(e.target.value)}
                             />
-                            <Button onClick={() => { /* Gọi lại getOrderCost với discountCode mới */
+                            <Button onClick={async () => {
+                                if (selectedAddressId)
+                                    await getOrderCost({
+                                        shippingAddressId: selectedAddressId,
+                                        discountCodeApplied: discountCode || null,
+                                        orderItems: cartItems.map(item => ({
+                                            productId: item.productId,
+                                            quantity: item.quantity
+                                        }))
+                                    })
                             }}>Áp dụng</Button>
                         </div>
 
                         {/* Nút đặt hàng */}
                         <Button
                             type="primary"
-                            danger
                             size="large"
                             block
                             onClick={handlePlaceOrder}

@@ -18,6 +18,10 @@ const ProductListingPage: React.FC = () => {
     const {products: apiProducts, loading, getListProducts} = useProducts();
 
     useEffect(() => {
+        window.scrollTo({top: 0, behavior: "instant"});
+    }, []);
+
+    useEffect(() => {
         getListCategories().then();
     }, [getListCategories]);
 

@@ -55,12 +55,20 @@
 }
 
 @layer utilities {
-    .text-primary {
-        color: #DB4444 !important;
+    .text-yellow {
+        color: #fdc700 !important;
     }
 
-    .bg-primary {
-        background-color: #DB4444 !important;
+    .bg-yellow {
+        background-color: #fdc700 !important;
+    }
+
+    .text-blue {
+        color: #193cb8 !important;
+    }
+
+    .bg-blue {
+        background-color: #193cb8 !important;
     }
 }
 

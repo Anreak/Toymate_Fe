@@ -29,7 +29,7 @@ const RegisterPage: React.FC = () => {
                     title="Đăng ký thành công!"
                     subTitle="Vui lòng kiểm tra hộp thư email và nhấn vào liên kết xác minh để kích hoạt tài khoản của bạn."
                     extra={[
-                        <Button key="login" customVariant="orange" href="/login">
+                        <Button key="login" customVariant="primary" href="/login">
                             Đến trang đăng nhập
                         </Button>,
                     ]}
@@ -130,7 +130,7 @@ const RegisterPage: React.FC = () => {
                         <div className="flex items-center justify-between pt-4">
                             <Button
                                 disabled={isLoading}
-                                customVariant="orange"
+                                customVariant="primary"
                                 htmlType="submit"
                             >
                                 {isLoading ? "Đang đăng ký..." : "Đăng ký"}

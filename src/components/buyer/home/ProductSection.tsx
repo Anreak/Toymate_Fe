@@ -3,6 +3,7 @@ import React from 'react';
 import ProductCard from "../../common/ProductCard.tsx";
 import {Empty, Spin} from 'antd';
 import type {IProductSummary} from "../../../types/product.type.ts";
+import {Link} from "react-router-dom";
 
 interface ProductSectionProps {
     products: IProductSummary[];
@@ -30,9 +31,10 @@ const ProductSection: React.FC<ProductSectionProps> = ({products, loading}) => {
             </div>
 
             <div className="text-center mt-12">
-                <button className="bg-red-500 text-white px-12 py-4 rounded hover:bg-red-600">
+                <Link to={"/products"}
+                      className="bg-yellow text-blue font-bold px-12 py-4 rounded transition-all duration-300 hover:!bg-yellow-500 hover:scale-[103%] hover:shadow-xl">
                     View All Products
-                </button>
+                </Link>
             </div>
             <hr className="mt-16"/>
         </section>

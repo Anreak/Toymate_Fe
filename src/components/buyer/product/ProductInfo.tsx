@@ -58,7 +58,7 @@ const ProductInfo: React.FC<ProductInfoProps> = ({product, averageRating, totalR
                 <div className="flex border border-gray-400 rounded">
                     <button
                         onClick={handleDecrease}
-                        className="px-4 py-2 text-2xl hover:bg-red-500 hover:text-white rounded-l"
+                        className="px-4 py-2 text-2xl hover:bg-yellow-500 hover:text-white rounded-l"
                     >
                         -
                     </button>
@@ -74,7 +74,7 @@ const ProductInfo: React.FC<ProductInfoProps> = ({product, averageRating, totalR
                         className={clsx(
                             'px-4 py-2 text-2xl rounded-r transition',
                             quantity < product.quantity
-                                ? 'hover:bg-red-500 hover:text-white'
+                                ? 'hover:bg-yellow-500 hover:text-white'
                                 : 'opacity-50 cursor-not-allowed'
                         )}
                     >
@@ -82,7 +82,7 @@ const ProductInfo: React.FC<ProductInfoProps> = ({product, averageRating, totalR
                     </button>
                 </div>
 
-                <Button type="primary" danger size="large" className="flex-1 !h-full">
+                <Button type="primary" size="large" className="flex-1 !h-full !text-blue-900 !font-bold">
                     Mua ngay
                 </Button>
                 <Button size="large" icon={<FaHeart/>} className="!w-12 !h-12"/>

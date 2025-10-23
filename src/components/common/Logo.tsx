@@ -1,16 +1,17 @@
 import {Link} from "react-router-dom";
 import type {FC} from "react";
 import clsx from "clsx";
+import logo from "../../assets/images/logo.png";
 
 interface LogoProps {
     hasTitle?: boolean;
-    mode?: "light" | "dark";
 }
 
-const Logo: FC<LogoProps> = ({hasTitle, mode = "dark"}) => {
+const Logo: FC<LogoProps> = ({hasTitle}) => {
     return <Link to="/" className="flex items-center gap-2">
+        <img src={logo} className={'w-20'}/>
         {hasTitle && <span
-            className={clsx("text-2xl font-bold tracking-wide relative", mode === "dark" ? "text-primary" : "text-primary")}>ToyMate</span>}
+            className={clsx("text-2xl font-bold tracking-wide relative text-yellow-500")}>ToyMate</span>}
     </Link>
 }
 

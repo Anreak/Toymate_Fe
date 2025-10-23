@@ -1,9 +1,10 @@
 import React, {useEffect, useState} from 'react';
+import {Image} from "antd"
 import clsx from 'clsx';
 
 interface Image {
     id: number;
-    url: string;
+    imageUrl: string;
 }
 
 interface ProductImageGalleryProps {
@@ -15,7 +16,7 @@ const ProductImageGallery: React.FC<ProductImageGalleryProps> = ({images = []}) 
 
     useEffect(() => {
         if (images.length > 0) {
-            setSelectedImage(images[0].url);
+            setSelectedImage(images[0].imageUrl);
         }
     }, [images]);
 
@@ -31,21 +32,22 @@ const ProductImageGallery: React.FC<ProductImageGalleryProps> = ({images = []}) 
                 {images.map((image) => (
                     <div
                         key={image.id}
-                        onClick={() => setSelectedImage(image.url)}
+                        onClick={() => setSelectedImage(image.imageUrl)}
                         className={clsx(
-                            'bg-gray-100 rounded p-2 cursor-pointer flex-shrink-0 w-24 h-24 flex items-center justify-center',
-                            'hover:border-red-500 border-2',
-                            selectedImage === image.url ? 'border-red-500' : 'border-transparent'
+                            'bg-gray-100 rounded cursor-pointer flex-shrink-0 w-24 h-24 flex items-center justify-center overflow-hidden',
+                            'hover:border-yellow-500 border-2',
+                            selectedImage === image.imageUrl ? 'border-blue-500' : 'border-transparent'
                         )}
                     >
-                        <img src={image.url} alt="product thumbnail" className="max-w-full max-h-full object-contain"/>
+                        <img src={image.imageUrl} alt="product thumbnail"
+                             className="object-cover"/>
                     </div>
                 ))}
             </div>
 
             {/* Main Image */}
-            <div className="bg-gray-100 rounded flex-1 flex items-center justify-center p-4 h-[300px] md:h-auto">
-                <img src={selectedImage} alt="main product" className="max-w-full max-h-full object-contain"/>
+            <div className="bg-gray-100 rounded flex-1 flex items-center justify-center h-[300px] md:h-auto">
+                <Image src={selectedImage} alt="main product" className="max-w-full max-h-full object-contain"/>
             </div>
         </div>
     );
