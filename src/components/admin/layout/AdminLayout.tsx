@@ -53,6 +53,12 @@ const adminMenuItems = [
         path: "/admin/blacklistedenty",
         icon: <BiBook size={20} />
     },
+    {
+        key: "8",
+        label: "USER",
+        path: "/admin/users",
+        icon: <BiBook size={20} />
+    },
 ]
 
 const AdminLayout = () => {
