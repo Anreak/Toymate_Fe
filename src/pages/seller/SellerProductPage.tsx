@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { Card, Table, Button, Space, Tag, Row, Col, Modal, Form, Input, InputNumber, Switch, Popconfirm, Select, Image, Spin, Upload, message } from 'antd';
+import { Card, Table, Button, Space, Tag, Row, Col, Modal, Form, Input, InputNumber, Switch, Popconfirm, Select, Image, Spin, Upload, message, Rate, Avatar, List, Divider, Empty, Tooltip } from 'antd';
 import { useStaff } from '../../hooks/useStaff.ts';
 import { useCategory } from '../../hooks/useCategory.ts';
 import { useFile } from '../../hooks/useFile.ts';
-import { EditOutlined, DeleteOutlined, PlusOutlined, CameraOutlined } from '@ant-design/icons';
+import { useReview } from '../../hooks/useReview.ts';
+import { EditOutlined, DeleteOutlined, PlusOutlined, CameraOutlined, StarOutlined } from '@ant-design/icons';
 import type { ColumnsType, TablePaginationConfig } from 'antd/es/table';
 import type { ISellerProductSummary } from '../../types/product.type.ts';
 
@@ -11,10 +12,12 @@ const SellerProductPage: React.FC = () => {
   const { sellerProducts, loading, sellerProductDetail, getSellerProducts, getSellerProductDetail, updateProduct, deleteProduct, createProduct } = useStaff();
   const { listCategories, getListCategories } = useCategory();
   const { uploadProductImage } = useFile();
+  const { reviews, isLoading: reviewsLoading, getReviewsByProductId } = useReview();
   
   const [createModalOpen, setCreateModalOpen] = useState(false);
   const [editModalOpen, setEditModalOpen] = useState(false);
   const [detailModalOpen, setDetailModalOpen] = useState(false);
+  const [reviewModalOpen, setReviewModalOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState<ISellerProductSummary | null>(null);
   const [createForm] = Form.useForm();
   const [editForm] = Form.useForm();
@@ -111,51 +114,61 @@ const SellerProductPage: React.FC = () => {
     }
   };
 
+  // View reviews
+  const handleViewReviews = async (productId: number) => {
+    await getReviewsByProductId(productId);
+    setReviewModalOpen(true);
+  };
+
   // Table columns
   const columns: ColumnsType<ISellerProductSummary> = [
     {
       title: 'ID',
       dataIndex: 'id',
       key: 'id',
-      width: 80,
+      width: 60,
+      align: 'center',
     },
     {
       title: 'Tên Sản Phẩm',
       dataIndex: 'name',
       key: 'name',
-      width: 200,
+      width: 220,
       render: (text) => <strong>{text}</strong>,
     },
     {
       title: 'Danh Mục',
       dataIndex: 'categoryName',
       key: 'categoryName',
-      width: 150,
+      width: 130,
     },
     {
       title: 'Giá',
       dataIndex: 'price',
       key: 'price',
-      width: 120,
+      width: 130,
       render: (price) => <span className="text-green-600 font-semibold">{price.toLocaleString()} đ</span>,
     },
     {
       title: 'Số Lượng',
       dataIndex: 'quantity',
       key: 'quantity',
-      width: 100,
+      width: 90,
+      align: 'center',
     },
     {
       title: 'Đã Bán',
       dataIndex: 'soldItem',
       key: 'soldItem',
-      width: 100,
+      width: 85,
+      align: 'center',
     },
     {
       title: 'Trạng Thái',
       dataIndex: 'isAvailable',
       key: 'isAvailable',
-      width: 120,
+      width: 110,
+      align: 'center',
       render: (isAvailable: boolean) => (
         <Tag color={isAvailable ? 'success' : 'error'}>
           {isAvailable ? 'Còn bán' : 'Ngưng bán'}
@@ -165,37 +178,52 @@ const SellerProductPage: React.FC = () => {
     {
       title: 'Thao Tác',
       key: 'action',
-      width: 200,
+      width: 195,
+      align: 'center',
       render: (_, record) => (
-        <Space>
-          <Button
-            type="primary"
-            className="!bg-gray-300 !text-white hover:bg-blue-600"
-            size="small"
-            icon={<CameraOutlined />}
-            onClick={() => handleViewDetail(record)}
-          >
-            Ảnh
-          </Button>
-          <Button
-            type="primary"
-            className="!bg-blue-500 hover:bg-blue-600"
-            size="small"
-            icon={<EditOutlined />}
-            onClick={() => handleEdit(record)}
-          >
-            Sửa
-          </Button>
+        <Space size="small">
+          <Tooltip title="Quản lý ảnh">
+            <Button
+              type="default"
+              size="small"
+              icon={<CameraOutlined />}
+              onClick={() => handleViewDetail(record)}
+            />
+          </Tooltip>
+          <Tooltip title="Xem đánh giá">
+            <Button
+              type="default"
+              size="small"
+              icon={<StarOutlined style={{ color: '#faad14' }} />}
+              onClick={() => handleViewReviews(record.id)}
+            />
+          </Tooltip>
+          <Tooltip title="Chỉnh sửa">
+            <Button
+              type="primary"
+              size="small"
+              icon={<EditOutlined />}
+              onClick={() => handleEdit(record)}
+            >
+              Sửa
+            </Button>
+          </Tooltip>
           <Popconfirm
-            title="Ngừng bán"
+            title="Ngừng bán sản phẩm"
             description="Bạn chắc chắn muốn ngừng bán sản phẩm này?"
             onConfirm={() => handleDelete(record.id)}
             okText="Xác nhận"
             cancelText="Hủy"
+            placement="topRight"
           >
-            <Button type="primary" danger size="small" icon={<DeleteOutlined />}>
-              Ngừng Bán
-            </Button>
+            <Tooltip title="Ngừng bán">
+              <Button 
+                type="primary" 
+                danger 
+                size="small" 
+                icon={<DeleteOutlined />}
+              />
+            </Tooltip>
           </Popconfirm>
         </Space>
       ),
@@ -436,6 +464,93 @@ const SellerProductPage: React.FC = () => {
               <div className="text-center text-gray-500 py-8">
                 Chưa có ảnh nào
               </div>
+            )}
+          </div>
+        </Spin>
+      </Modal>
+
+      {/* Reviews Modal */}
+      <Modal
+        title={
+          <div className="flex items-center gap-2">
+            <StarOutlined className="text-yellow-500" />
+            <span>Đánh Giá Sản Phẩm</span>
+          </div>
+        }
+        open={reviewModalOpen}
+        onCancel={() => setReviewModalOpen(false)}
+        width={800}
+        footer={[
+          <Button key="close" onClick={() => setReviewModalOpen(false)}>
+            Đóng
+          </Button>,
+        ]}
+      >
+        <Spin spinning={reviewsLoading}>
+          <div className="mt-4">
+            {reviews && reviews.length > 0 ? (
+              <>
+                <div className="mb-4 p-4 bg-gray-50 rounded-lg">
+                  <div className="text-lg font-semibold">
+                    Tổng số đánh giá: <span className="text-blue-600">{reviews.length}</span>
+                  </div>
+                  <div className="text-sm text-gray-600 mt-1">
+                    Đánh giá trung bình: {' '}
+                    <Rate 
+                      disabled 
+                      allowHalf 
+                      value={reviews.reduce((acc, review) => acc + review.rating, 0) / reviews.length} 
+                    />
+                    <span className="ml-2 font-semibold">
+                      {(reviews.reduce((acc, review) => acc + review.rating, 0) / reviews.length).toFixed(1)} / 5
+                    </span>
+                  </div>
+                </div>
+                <Divider />
+                <List
+                  itemLayout="vertical"
+                  dataSource={reviews}
+                  renderItem={(review) => (
+                    <List.Item key={review.id}>
+                      <List.Item.Meta
+                        avatar={
+                          <Avatar 
+                            src={review.avatarUrl} 
+                            size={48}
+                          >
+                            {review.userName?.charAt(0).toUpperCase() || 'U'}
+                          </Avatar>
+                        }
+                        title={
+                          <div className="flex items-center gap-2">
+                            <span className="font-semibold">{review.userName || 'Người dùng'}</span>
+                            <Rate disabled value={review.rating} className="text-sm" />
+                          </div>
+                        }
+                        description={
+                          <span className="text-gray-500 text-xs">
+                            {new Date(review.createdAt).toLocaleDateString('vi-VN', {
+                              year: 'numeric',
+                              month: 'long',
+                              day: 'numeric',
+                              hour: '2-digit',
+                              minute: '2-digit'
+                            })}
+                          </span>
+                        }
+                      />
+                      <div className="mt-2 text-gray-700 ml-16">
+                        {review.comment}
+                      </div>
+                    </List.Item>
+                  )}
+                />
+              </>
+            ) : (
+              <Empty 
+                description="Chưa có đánh giá nào cho sản phẩm này"
+                image={Empty.PRESENTED_IMAGE_SIMPLE}
+              />
             )}
           </div>
         </Spin>

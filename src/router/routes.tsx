@@ -28,6 +28,7 @@ import StaffSellerPage from "../pages/staff/SellerPage.tsx";
 import StaffLayout from "../components/staff/layout/StaffLayout.tsx";
 import SellerDetailPage from "../pages/staff/SellerDetailPage.tsx";
 import SellerProductPage from "../pages/seller/SellerProductPage.tsx";
+import SellerOrderPage from "../pages/seller/SellerOrderPage.tsx";
 import CheckoutPage from "../pages/buyer/CheckoutPage.tsx";
 import ContactPage from "../pages/buyer/ContactPage.tsx";
 import VerifySellerPage from "../pages/admin/VerifySellerPage.tsx";
@@ -210,6 +211,10 @@ export const routes: RouteObject[] = [
                     {
                         path: "/seller/products",
                         element: <SellerProductPage/>
+                    },
+                    {
+                        path: "/seller/orders",
+                        element: <SellerOrderPage/>
                     }
                 ]
             }

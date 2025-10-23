@@ -2,6 +2,7 @@ import { useAxiosInstance } from "./useAxiosInstance.tsx";
 import { useState, useCallback} from "react";
 import type { ISellerResponse, ICreateSellerRequest, IInfoSellerRequest,IShopAdressRequest, IUpdateShopInfoRequest} from "../types/seller.type.ts";
 import {getErrorMessage} from '../utils/helpers';
+import type { ISellerOrderSummary, ISellerOrderDetailResponse } from "../types/order.type.ts";
 import type {AxiosError, AxiosResponse} from 'axios';
 import { notification } from "antd";
 
@@ -9,6 +10,8 @@ export const useSeller = () => {
     const instance = useAxiosInstance();
     const [seller, setSeller] = useState<ISellerResponse | null>(null);
     const [loading, setLoading] = useState<boolean>(false);
+    const [sellerOrders, setSellerOrders] = useState<ISellerOrderSummary | null>(null);
+    const [sellerOrderDetail, setSellerOrderDetail] = useState<ISellerOrderDetailResponse | null>(null);
 
     const createSeller = async (payload: ICreateSellerRequest) => {
         try {
@@ -88,18 +91,75 @@ export const useSeller = () => {
     } catch (error) {
       getErrorMessage(error as AxiosError);
     }
-  };
+    }
+
+    const getSellerOrders = useCallback(async () => {
+        setLoading(true);
+        try{
+            const response: AxiosResponse<ISellerOrderSummary> = await instance.get("/GetOrders")
+            setSellerOrders(response.data)
+        }
+        catch (error){
+            getErrorMessage(error as AxiosError)
+        }
+        finally {
+            setLoading(false);
+        }
+    }, [instance])
+
+    const getDetailSellerOrder = useCallback(async (sellerOrdersId: number) => {
+        setLoading(true);
+        try{
+            const response: AxiosResponse<ISellerOrderDetailResponse> = await instance.get(`/GetOrdersById/${sellerOrdersId}`)
+            setSellerOrderDetail(response.data)
+        }
+        catch (error){
+            getErrorMessage(error as AxiosError)
+        }
+        finally {
+            setLoading(false);
+        }
+    }, [instance])
+
+    const confirmSellerOrder = async (SellerOrderId: number) => {
+        try{
+            await instance.get(`/ConfirmOrder/${SellerOrderId}`)
+            await getSellerOrders();
+            notification.success({message: "Xác nhận đơn hàng thành công"});
+        }
+        catch (error){
+            getErrorMessage(error as AxiosError)
+        }
+    }
+
+    const denySellerOrder = async (SellerOrderId: number) => {
+        try{
+            await instance.get(`/DenyOrder/${SellerOrderId}`)
+            await getSellerOrders();
+            notification.success({message: "Huỷ đơn hàng thành công"});
+        }
+        catch (error){
+            getErrorMessage(error as AxiosError)
+        }
+    }
+
 
 
     return {
         seller,
         loading,
+        sellerOrders,
+        sellerOrderDetail,
         createSeller,
         updateSellerShop,
         getSeller,
         updateSellerInfo,
         updateShopAddress,
         sendVerificationRequest,
-        createShopAdress
+        createShopAdress,
+        getSellerOrders,
+        getDetailSellerOrder,
+        confirmSellerOrder,
+        denySellerOrder
     }
 }
