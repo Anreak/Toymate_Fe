@@ -4,7 +4,6 @@ import {useOrder} from "../../hooks/useOrder.ts";
 import type {ISellerOrder} from "../../types/order.type.ts";
 import {formatVND} from "../../utils/helpers.ts";
 import dayjs from 'dayjs';
-import {useNavigate} from "react-router-dom";
 import RefundRequestModal from "../../components/buyer/order/RefundRequestModal.tsx";
 
 const StatusTag: React.FC<{ status: ISellerOrder['sellerOrderStatus'] }> = ({status}) => {
@@ -21,8 +20,7 @@ const StatusTag: React.FC<{ status: ISellerOrder['sellerOrderStatus'] }> = ({sta
 
 
 const OrderHistoryPage: React.FC = () => {
-    const navigate = useNavigate()
-    const {sellerOrders, order, isLoading, getOrderHistory, getOrderDetail} = useOrder();
+    const {sellerOrders, isLoading, getOrderHistory, getOrderDetail} = useOrder();
     const [currentPage, setCurrentPage] = useState(1);
     const [isRefundModalOpen, setIsRefundModalOpen] = useState(false);
     const [selectedOrderId, setSelectedOrderId] = useState<number | null>(null);
