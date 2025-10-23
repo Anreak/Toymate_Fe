@@ -125,6 +125,10 @@ export const routes: RouteObject[] = [
                     {
                         path: "/admin/orders",
                         element: <OrderPage/>
+                    },
+                    {
+                        path: "/admin/verify-seller",
+                        element: <OrderPage/>
                     }
                 ]
             }
