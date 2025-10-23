@@ -1,6 +1,7 @@
 import { useAxiosInstance } from "./useAxiosInstance.tsx";
 import { useState, useCallback } from "react";
 import type { IGetAllSellersResponse, ISellerData,ISellerDetailInfo, IVerificationRequestResponse,ISellerDetailInfoResponse } from "../types/seller.type.ts";
+import type { ISellerProductResponse, ISellerProductSummary, IProductDetailSummary, IProductDetailSummaryResponse, ICreateProductRequest } from "../types/product.type.ts";
 import { getErrorMessage } from '../utils/helpers';
 import type { AxiosError, AxiosResponse } from 'axios';
 import { notification } from "antd";
@@ -15,6 +16,8 @@ export const useStaff = () => {
     const [totalItems, setTotalItems] = useState<number>(0);
     const [totalPages, setTotalPages] = useState<number>(0);
     const [currentPage, setCurrentPage] = useState<number>(1);
+    const [sellerProducts, setSellerProducts] = useState<ISellerProductSummary[]>([]);
+    const [sellerProductDetail, setSellerProductDetail] = useState<IProductDetailSummary | null>(null);
 
     const getAllSellers = useCallback(
         async (pageNumber: number = 1, pageSize: number = 10, getPendingVerified?: boolean) => {
@@ -128,6 +131,103 @@ export const useStaff = () => {
         },
         [instance]
     );
+
+    const getSellerProducts = useCallback(
+        async () => {
+            setLoading(true);
+            try {
+                console.log('Calling: /api/Seller/products');
+                const response: AxiosResponse<ISellerProductResponse> = await instance.get(`/api/Seller/products`)
+                console.log('Response:', response.data);
+                if (response.data.data) {
+                    console.log('Setting seller products:', response.data.data);
+                    setSellerProducts(response.data.data);
+                }
+            } catch (error) {
+                console.error('Error fetching products:', error);
+                getErrorMessage(error as AxiosError);
+            } finally {
+                setLoading(false);
+            }
+        },
+        [instance]
+    );
+
+    const getSellerProductDetail = useCallback(
+        async (productId: string) => {
+            setLoading(true);
+            try {
+                const response: AxiosResponse<IProductDetailSummaryResponse> = await instance.get(`/api/Product/GetById/${productId}`)
+                if (response.data.data) {
+                    setSellerProductDetail(response.data.data);
+                }
+            } catch (error) {
+                getErrorMessage(error as AxiosError);
+            } finally {
+                setLoading(false);
+            }
+        },
+        [instance]
+    );
+
+    const updateProduct = useCallback(
+        async (productId: string, payload: any) => {
+            setLoading(true);
+            try {
+                const updatePayload = {
+                    id: parseInt(productId),
+                    ...payload
+                };
+                await instance.put(`/api/Product`, updatePayload);
+                notification.success({
+                    message: "Cập nhật sản phẩm thành công!"
+                });
+                await getSellerProducts();
+                return true;
+            } catch (error) {
+                getErrorMessage(error as AxiosError);
+                return false;
+            } finally {
+                setLoading(false);
+            }
+        },
+        [instance, getSellerProducts]
+    );
+
+    const deleteProduct = useCallback(
+        async (productId: string) => {
+            setLoading(true);
+            try {
+                await instance.delete(`/api/Product/${productId}`);
+                notification.success({
+                    message: "Ngưng bán sản phẩm thành công!"
+                });
+                return true;
+            } catch (error) {
+                getErrorMessage(error as AxiosError);
+                return false;
+            } finally {
+                setLoading(false);
+            }
+        },
+        [instance]
+    );
+
+    const createProduct = useCallback(
+        async (payload: ICreateProductRequest) => {
+            setLoading(true);
+            try {
+                await instance.post(`/api/Product`, payload);
+                notification.success({
+                    message: "Tạo sản phẩm thành công!"
+                });
+            } catch (error) {
+                getErrorMessage(error as AxiosError);
+            }
+        },
+        [instance]
+    );
+    
     
 
     return {
@@ -144,5 +244,12 @@ export const useStaff = () => {
         backUrl,
         getVerifyImage,
         updateSellerVerificationRequest,
+        getSellerProducts,
+        sellerProducts,
+        getSellerProductDetail,
+        sellerProductDetail,
+        updateProduct,
+        deleteProduct,
+        createProduct,
     };
 };

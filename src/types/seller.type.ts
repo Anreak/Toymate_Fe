@@ -19,6 +19,9 @@ export interface ISellerData {
     description: string
     receiptEmail: string
     isVerified: number
+    bankCode: string | null,
+    bankAccountNumber: string | null,
+    citizenIdNumber: string | null,
     businessAddress: IBusinessAddress | null
 }
 
