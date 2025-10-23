@@ -1,11 +1,11 @@
-import { createBrowserRouter, type RouteObject } from "react-router-dom";
+import {createBrowserRouter, type RouteObject} from "react-router-dom";
 import PublicRoute from "./PublicRoute.tsx";
 import CustomerLayout from "../components/buyer/layout/CustomerLayout.tsx";
 import AuthRoute from "./AuthRoute.tsx";
 import LoginPage from "../pages/auth/LoginPage.tsx";
 import Homepage from "../pages/buyer/Homepage.tsx";
 import RequireAuth from "./RequireAuth.tsx";
-import { ROLES } from "../constants/role.ts";
+import {ROLES} from "../constants/role.ts";
 import AdminLayout from "../components/admin/layout/AdminLayout.tsx";
 import CategoryPage from "../pages/admin/CategoryPage.tsx";
 import ProductListingPage from "../pages/buyer/ProductListingPage.tsx";
@@ -34,29 +34,30 @@ import ContactPage from "../pages/buyer/ContactPage.tsx";
 import VerifySellerPage from "../pages/admin/VerifySellerPage.tsx";
 import SellerDetailPageOfAdmin from "../pages/admin/SellerDetailPageOfAdmin.tsx";
 import UserPage from "../pages/admin/UserPage.tsx";
+import ChatPage from "../pages/buyer/ChatPage.tsx";
 
 export const routes: RouteObject[] = [
     {
-        element: <PublicRoute />,
+        element: <PublicRoute/>,
         children: [
             {
-                element: <CustomerLayout />,
+                element: <CustomerLayout/>,
                 children: [
                     {
                         path: "/",
-                        element: <Homepage />
+                        element: <Homepage/>
                     },
                     {
                         path: "/products",
-                        element: <ProductListingPage />
+                        element: <ProductListingPage/>
                     },
                     {
                         path: "/products/:id",
-                        element: <ProductDetailPage />
+                        element: <ProductDetailPage/>
                     },
                     {
                         path: "/contact",
-                        element: <ContactPage />
+                        element: <ContactPage/>
                     },
                 ]
             },
@@ -64,62 +65,66 @@ export const routes: RouteObject[] = [
         ]
     },
     {
-        element: <RequireAuth allowedRoles={[ROLES.BUYER]} />,
+        element: <RequireAuth allowedRoles={[ROLES.BUYER]}/>,
         children: [{
-            element: <CustomerLayout />,
+            element: <CustomerLayout/>,
             children: [
                 {
                     path: '/cart',
-                    element: <CartPage />
+                    element: <CartPage/>
                 },
                 {
                     path: '/checkout',
-                    element: <CheckoutPage />
+                    element: <CheckoutPage/>
                 },
                 {
                     path: '/my-account',
-                    element: <MyAccountPage />
+                    element: <MyAccountPage/>
                 },
                 {
                     path: '/my-account/addresses',
-                    element: <MyAccountPage />
+                    element: <MyAccountPage/>
                 },
                 {
                     path: '/my-account/orders',
-                    element: <MyAccountPage />
+                    element: <MyAccountPage/>
                 },
                 {
                     path: '/my-account/refunds',
-                    element: <MyAccountPage />
+                    element: <MyAccountPage/>
+                },
+                {
+                    path: '/chat',
+                    element: <ChatPage/>
                 }
             ]
         }]
     },
     {
-        element: <AuthRoute />,
+        element: <AuthRoute/>,
         children: [
             {
-                element: <CustomerLayout />,
+                element: <CustomerLayout/>,
                 children: [
                     {
                         path: '/login',
-                        element: <LoginPage />
+                        element: <LoginPage/>
                     },
                     {
                         path: '/signup',
-                        element: <RegisterPage />
+                        element: <RegisterPage/>
                     },
                     {
                         path: '/verify-email',
-                        element: <VerifyEmailPage />
+                        element: <VerifyEmailPage/>
                     },
                     {
                         path: '/forgot-password',
-                        element: <ForgotPasswordPage />
+                        element: <ForgotPasswordPage/>
                     },
                     {
                         path: '/reset-password',
-                        element: <ResetPasswordPage />
+                        element: <ResetPasswordPage/>
                     },
                 ]
             }
@@ -127,52 +132,52 @@ export const routes: RouteObject[] = [
         ]
     },
     {
-        element: <RequireAuth allowedRoles={[ROLES.ADMIN]} />,
+        element: <RequireAuth allowedRoles={[ROLES.ADMIN]}/>,
         children: [
             {
-                element: <AdminLayout />,
+                element: <AdminLayout/>,
                 children: [
                     {
                         path: "/admin/categories",
-                        element: <CategoryPage />
+                        element: <CategoryPage/>
                     },
                     {
                         path: "/admin/discounts",
-                        element: <DiscountPage />
+                        element: <DiscountPage/>
                     },
                     {
                         path: "/admin/transactions",
-                        element: <TransactionPage />
+                        element: <TransactionPage/>
                     },
                     {
                         path: "/admin/blacklistedenty",
-                        element: <BlacklistedentryPage />
+                        element: <BlacklistedentryPage/>
                     },
                     {
                         path: "/admin/orders",
-                        element: <OrderPage />
+                        element: <OrderPage/>
                     },
                     {
                         path: "/admin/sellers",
-                        element: <VerifySellerPage />
+                        element: <VerifySellerPage/>
                     },
                     {
                         path: "/admin/sellers/:id",
-                        element: <SellerDetailPageOfAdmin />
+                        element: <SellerDetailPageOfAdmin/>
                     },
                     {
                         path: "/admin/users",
-                        element: <UserPage />
+                        element: <UserPage/>
                     },
                 ]
             }
         ]
     },
     {
-        element: <RequireAuth allowedRoles={[ROLES.STAFF]} />,
+        element: <RequireAuth allowedRoles={[ROLES.STAFF]}/>,
         children: [
             {
-                element: <StaffLayout />,
+                element: <StaffLayout/>,
                 children: [
                     {
                         path: "/staff/dashboard",
@@ -180,33 +185,33 @@ export const routes: RouteObject[] = [
                     },
                     {
                         path: "/staff/sellers",
-                        element: <StaffSellerPage />
+                        element: <StaffSellerPage/>
                     },
                     {
                         path: "/staff/sellers/:id",
-                        element: <SellerDetailPage />
+                        element: <SellerDetailPage/>
                     }
                 ]
             }
         ]
     },
     {
-        element: <RequireAuth allowedRoles={[ROLES.SELLER]} />,
+        element: <RequireAuth allowedRoles={[ROLES.SELLER]}/>,
         children: [
             {
-                element: <SellerLayout />,
+                element: <SellerLayout/>,
                 children: [
                     {
                         path: "/seller/dashboard",
-                        element: <SellerDashboard />
+                        element: <SellerDashboard/>
                     },
                     {
                         path: "/seller/shop",
-                        element: <SellerShopPage />
+                        element: <SellerShopPage/>
                     },
                     {
                         path: "/seller/shop/detail",
-                        element: <SellerShopDetailPage />
+                        element: <SellerShopDetailPage/>
                     },
                     {
                         path: "/seller/products",

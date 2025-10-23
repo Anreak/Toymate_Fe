@@ -1,0 +1,102 @@
+import React, {useCallback, useEffect, useState} from 'react';
+import {useChat} from "../../hooks/useChat.ts";
+import ConversationList from "../../components/common/chat/ConversationList.tsx";
+import ChatWindow from "../../components/common/chat/ChatWindow.tsx";
+
+const POLLING_INTERVAL = 10000;
+
+const ChatPage: React.FC = () => {
+    const [activePartnerId, setActivePartnerId] = useState<string | null>(null);
+    const [isMobile, setIsMobile] = useState<boolean>(false);
+
+    const {
+        conversations, messages, loading,
+        getConversations, getChatMessage, sendMessage
+    } = useChat();
+
+    const fetchConversations = useCallback(async () => {
+        await getConversations();
+    }, [getConversations]);
+
+    useEffect(() => {
+        fetchConversations();
+    }, [fetchConversations]);
+
+    const fetchMessages = useCallback(async (partnerId: string) => {
+        await getChatMessage(partnerId);
+    }, [getChatMessage]);
+
+    useEffect(() => {
+        if (!activePartnerId) return;
+
+        fetchMessages(activePartnerId);
+
+        const intervalId = setInterval(() => {
+            fetchMessages(activePartnerId);
+            fetchConversations();
+        }, POLLING_INTERVAL);
+
+        return () => clearInterval(intervalId);
+    }, [activePartnerId, fetchConversations, fetchMessages]);
+
+    const handleSendMessage = async (messageText: string) => {
+        if (activePartnerId) {
+            await sendMessage(activePartnerId, messageText);
+        }
+    };
+
+    // 👇 Responsive check
+    useEffect(() => {
+        const handleResize = () => {
+            setIsMobile(window.innerWidth < 1024);
+        };
+        handleResize();
+        window.addEventListener('resize', handleResize);
+        return () => window.removeEventListener('resize', handleResize);
+    }, []);
+
+    const handleBackToList = () => {
+        setActivePartnerId(null);
+    };
+
+    return (
+        <main className="container mx-auto p-2 md:p-4 min-h-screen py-10 lg:py-18">
+            <div
+                className="flex flex-col lg:flex-row border border-gray-200 rounded-lg h-full shadow-lg overflow-hidden">
+                {(!isMobile || !activePartnerId) && (
+                    <aside className="w-full lg:w-1/3 border-r border-gray-200 bg-gray-50">
+                        <ConversationList
+                            conversations={conversations}
+                            activePartnerId={activePartnerId}
+                            onSelectPartner={setActivePartnerId}
+                            loading={loading}
+                        />
+                    </aside>
+                )}
+
+                {(activePartnerId || !isMobile) && (
+                    <section className="w-full lg:w-2/3 relative">
+
+                        {activePartnerId ? (
+                            <ChatWindow
+                                activePartnerId={activePartnerId}
+                                messages={messages}
+                                onSendMessage={handleSendMessage}
+                                partnerId={activePartnerId}
+                                onBackToList={handleBackToList}
+                            />
+                        ) : (
+                            !isMobile && (
+                                <div className="flex items-center justify-center h-full bg-gray-50">
+                                    <p className="text-gray-500 text-lg">Chọn một cuộc trò chuyện để bắt đầu</p>
+                                </div>
+                            )
+                        )}
+                    </section>
+                )}
+            </div>
+        </main>
+    );
+};
+
+export default ChatPage;
