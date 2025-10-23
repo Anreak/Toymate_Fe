@@ -71,5 +71,17 @@ export interface ISellerOrder {
     trackingCode: string | null;
     confirmedAt: string | null;
     deliveringDate: string | null;
-    orderItems: IOrderItem[];
+    orderItems: IOrderItem[] | null;
+}
+
+export interface ISellerOrderSummary {
+    result: number;
+    message: string;
+    data: ISellerOrder[];
+}
+
+export interface ISellerOrderDetailResponse {
+    result: number;
+    message: string;
+    data: ISellerOrder;
 }

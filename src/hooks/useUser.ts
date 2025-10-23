@@ -1,15 +1,33 @@
-import {useAxiosInstance} from "./useAxiosInstance.tsx";
-import {useCallback, useState} from "react";
-import type {IUpdateProfileRequest, IUserResponse} from "../types/user.type.ts";
-import {getErrorMessage} from "../utils/helpers.ts";
-import type {AxiosError, AxiosResponse} from "axios";
-import {useSelector} from "react-redux";
-import {getUserId} from "../store/reducers/auth.ts";
+import { useAxiosInstance } from "./useAxiosInstance.tsx";
+import { useCallback, useState } from "react";
+import type { IUpdateProfileRequest, IUserResponse, IUsersListResponse } from "../types/user.type.ts"; 
+import { getErrorMessage } from "../utils/helpers.ts";
+import type { AxiosError, AxiosResponse } from "axios";
+import { useSelector } from "react-redux";
+import { getUserId } from "../store/reducers/auth.ts";
 
 export const useUser = () => {
     const instance = useAxiosInstance()
     const userId = useSelector(getUserId)
     const [userProfile, setUserProfile] = useState<IUserResponse | null>(null)
+    const [listUsers, setListUsers] = useState<IUserResponse[]>([]);
+
+    const getListUsers = useCallback(async () => {
+        try {
+            const response: AxiosResponse<IUsersListResponse> = await instance.get("/api/User/user")
+     
+            const usersData = response.data.data;
+
+            if (Array.isArray(usersData)) {
+                setListUsers(usersData);
+            } else {
+                setListUsers([]);
+            }
+        } catch (error) {
+            getErrorMessage(error as AxiosError)
+            setListUsers([]);
+        }
+    }, [instance])
 
     const getUserProfile = useCallback(async () => {
         try {
@@ -32,5 +50,5 @@ export const useUser = () => {
         }
     }, [getUserProfile, instance])
 
-    return {userProfile, getUserProfile, updateUserProfile}
+    return { userProfile, listUsers, getUserProfile, updateUserProfile, getListUsers }
 }

@@ -52,5 +52,27 @@ export const useFile = () => {
         }
     };
 
-    return {uploadFrontVerificationRequestFile, uploadBackVerificationRequestFile, isUploading};
+    const uploadProductImage = async (file: File, productId: string) => {
+        setIsUploading(true);
+        const formData = new FormData();
+        formData.append('file', file);
+        try {
+            await instance.post(
+                `/api/Product/upload/${productId}`,
+                formData,
+                {
+                    headers: {
+                        'Content-Type': 'multipart/form-data',
+                    },
+                }
+            );
+        } catch (error) {
+            getErrorMessage(error as AxiosError);
+            throw error;
+        } finally {
+            setIsUploading(false);
+        }
+    };
+
+    return {uploadFrontVerificationRequestFile, uploadBackVerificationRequestFile, isUploading, uploadProductImage};
 };

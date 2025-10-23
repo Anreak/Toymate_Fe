@@ -72,7 +72,7 @@ const OrderHistoryPage: React.FC = () => {
                                 </div>
 
                                 <div className="space-y-4">
-                                    {order.orderItems.map(item => (
+                                    {order?.orderItems && order?.orderItems.map(item => (
                                         <div key={item.id} className="flex items-center gap-4">
                                             <Avatar shape="square" size={64}>
                                                 {item.productName.charAt(0)}

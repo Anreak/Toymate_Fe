@@ -43,6 +43,17 @@ const SellerShopDetailPage: React.FC = () => {
     }
   }, [seller, shopForm]);
 
+  // Pre-fill info form với dữ liệu hiện tại từ seller
+  useEffect(() => {
+    if (seller?.data) {
+      infoForm.setFieldsValue({
+        bankCode: seller.data.bankCode,
+        bankAccountNumber: seller.data.bankAccountNumber,
+        citizenIdNumber: seller.data.citizenIdNumber,
+      });
+    }
+  }, [seller, infoForm]);
+
   // Pre-fill address form với businessAddress
   useEffect(() => {
     if (seller?.data?.businessAddress) {
@@ -77,7 +88,6 @@ const SellerShopDetailPage: React.FC = () => {
       await updateSellerShop(values);
       await getSeller();
     } catch (e) {
-      // no-op
     }
   };
 
@@ -85,9 +95,9 @@ const SellerShopDetailPage: React.FC = () => {
     try {
       const values = await infoForm.validateFields();
       await updateSellerInfo(values);
-      infoForm.resetFields();
+      await getSeller();
+      infoForm.setFieldsValue({ password: '' });
     } catch (e) {
-      // no-op
     }
   };
 
@@ -105,10 +115,8 @@ const SellerShopDetailPage: React.FC = () => {
         await createShopAdress(payload);
       }
       
-      // Reload dữ liệu sau khi thực hiện
       await getSeller();
     } catch (e) {
-      // no-op
     }
   };
 
@@ -255,6 +263,7 @@ const SellerShopDetailPage: React.FC = () => {
                 </Form.Item>
               </Col>
             </Row>
+            <Divider />
             <div className="flex justify-end">
               <Button type="primary" size="large" onClick={handleUpdateInfo}>
                 Cập nhật thông tin Chi tiết

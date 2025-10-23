@@ -7,8 +7,6 @@ import {
     DashboardOutlined,
     ShoppingOutlined,
     ShoppingCartOutlined,
-    DollarOutlined,
-    StarOutlined,
     ShopOutlined
 } from "@ant-design/icons"
 
@@ -39,18 +37,6 @@ const sellerMenuItems = [
         label: "ĐƠN HÀNG",
         path: "/seller/orders",
         icon: <ShoppingCartOutlined style={{fontSize: '20px'}}/>
-    },
-    {
-        key: "5",
-        label: "TÀI CHÍNH",
-        path: "/seller/financials",
-        icon: <DollarOutlined style={{fontSize: '20px'}}/>
-    },
-    {
-        key: "6",
-        label: "ĐÁNH GIÁ",
-        path: "/seller/reviews",
-        icon: <StarOutlined style={{fontSize: '20px'}}/>
     }
 ]
 
