@@ -53,6 +53,7 @@ export const useChat = () => {
     return {
         conversations,
         messages,
+        setMessages,
         loading,
         getConversations,
         sendMessage,

@@ -8,6 +8,7 @@ import {FaBars, FaTimes} from "react-icons/fa";
 import Cart from "../../common/Cart.tsx";
 import Logo from "../../common/Logo.tsx";
 import {useCart} from "../../../hooks/useCart.ts";
+import {FaMessage} from "react-icons/fa6";
 
 interface NavItem {
     name: string;
@@ -65,7 +66,14 @@ const Header = () => {
 
             {/*</div>*/}
             <div className="hidden lg:block">
-                {isAuthenticated ? <div className={'flex items-center gap-10'}><Cart/><Avatar/></div> :
+                {isAuthenticated ?
+                    <div className={'flex items-center gap-10'}>
+                        <Cart/>
+                        <Link to={'/chat'}>
+                            <FaMessage className={'size-5'}/>
+                        </Link>
+                        <Avatar/>
+                    </div> :
                     <AuthButtons/>}
             </div>
 
@@ -84,7 +92,13 @@ const Header = () => {
             </ul>
             <div className="mt-6 pt-4 border-t border-gray-700 flex flex-col items-center space-y-4 px-6">
                 {isAuthenticated ? (
-                    <div className={'flex items-center gap-10'}><Cart/><Avatar/></div>
+                    <div className={'flex items-center gap-10'}>
+                        <Cart/>
+                        <Link to={'/chat'}>
+                            <FaMessage className={'size-5'}/>
+                        </Link>
+                        <Avatar/>
+                    </div>
                 ) : (
                     <>
                         <Link to="/signup" className="w-full text-center font-medium "

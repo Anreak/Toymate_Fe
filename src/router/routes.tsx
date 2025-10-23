@@ -220,6 +220,10 @@ export const routes: RouteObject[] = [
                     {
                         path: "/seller/orders",
                         element: <SellerOrderPage/>
+                    },
+                    {
+                        path: "/seller/chat",
+                        element: <ChatPage/>
                     }
                 ]
             }

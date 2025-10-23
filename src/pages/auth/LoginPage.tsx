@@ -67,7 +67,7 @@ const LoginPage = () => {
                                 customVariant="primary"
                                 htmlType="submit"
                             >
-                                {isLoading ? "Đang đăng nhập..." : "Đăng nhập"}
+                                <span className={'font-medium'}>{isLoading ? "Đang đăng nhập..." : "Đăng nhập"}</span>
                             </Button>
 
                             <a

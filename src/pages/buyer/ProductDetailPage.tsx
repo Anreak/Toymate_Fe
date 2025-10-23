@@ -1,5 +1,5 @@
 import React, {useEffect, useMemo} from 'react';
-import {useParams} from 'react-router-dom';
+import {useNavigate, useParams} from 'react-router-dom';
 import {useProducts} from "../../hooks/useProduct.ts";
 import {Breadcrumb, Result, Spin} from 'antd';
 import ProductImageGallery from "../../components/buyer/product/ProductImageGallery.tsx";
@@ -12,6 +12,7 @@ import {FaMapMarkerAlt, FaStore} from 'react-icons/fa';
 
 const ProductDetailPage: React.FC = () => {
     const {id} = useParams<{ id: string }>();
+    const navigate = useNavigate();
     const {
         product,
         products: relatedProducts,
@@ -130,14 +131,18 @@ const ProductDetailPage: React.FC = () => {
 
                     {/* Footer CTA */}
                     <div className="bg-blue-50 px-6 py-4 border-t border-blue-100 flex gap-3">
-                        <button
-                            className="flex-1 bg-yellow-400 hover:bg-yellow-500 text-blue-900 font-bold py-2 px-4 rounded-lg transition-colors duration-200">
+                        <button onClick={() => {
+                            if (product?.sellerId) {
+                                navigate('/chat', {state: {partnerId: String(seller?.data?.userId)}});
+                            }
+                        }}
+                                className="flex-1 bg-yellow-400 hover:bg-yellow-500 text-blue-900 font-bold py-2 px-4 rounded-lg transition-colors duration-200">
                             Liên hệ Shop
                         </button>
-                        <button
-                            className="flex-1 bg-blue-900 hover:bg-blue-800 text-white font-bold py-2 px-4 rounded-lg transition-colors duration-200">
-                            Xem Shop
-                        </button>
+                        {/*<button*/}
+                        {/*    className="flex-1 bg-blue-900 hover:bg-blue-800 text-white font-bold py-2 px-4 rounded-lg transition-colors duration-200">*/}
+                        {/*    Xem Shop*/}
+                        {/*</button>*/}
                     </div>
                 </div>
             )}

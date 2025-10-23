@@ -2,15 +2,17 @@ import React, {useCallback, useEffect, useState} from 'react';
 import {useChat} from "../../hooks/useChat.ts";
 import ConversationList from "../../components/common/chat/ConversationList.tsx";
 import ChatWindow from "../../components/common/chat/ChatWindow.tsx";
+import {useLocation} from 'react-router-dom';
 
 const POLLING_INTERVAL = 10000;
 
 const ChatPage: React.FC = () => {
+    const location = useLocation();
     const [activePartnerId, setActivePartnerId] = useState<string | null>(null);
     const [isMobile, setIsMobile] = useState<boolean>(false);
 
     const {
-        conversations, messages, loading,
+        conversations, messages, setMessages, loading,
         getConversations, getChatMessage, sendMessage
     } = useChat();
 
@@ -19,7 +21,20 @@ const ChatPage: React.FC = () => {
     }, [getConversations]);
 
     useEffect(() => {
-        fetchConversations();
+        window.scrollTo({top: 0, behavior: "instant"});
+    }, []);
+
+    useEffect(() => {
+        const st = location.state as { partnerId?: string } | null;
+        const initialPartner = st?.partnerId;
+        if (initialPartner) {
+            setActivePartnerId(String(initialPartner));
+            getChatMessage(String(initialPartner)).then();
+        }
+    }, [location.state]);
+
+    useEffect(() => {
+        fetchConversations().then();
     }, [fetchConversations]);
 
     const fetchMessages = useCallback(async (partnerId: string) => {
@@ -28,7 +43,7 @@ const ChatPage: React.FC = () => {
 
     useEffect(() => {
         if (!activePartnerId) return;
-
+        setMessages([]);
         fetchMessages(activePartnerId);
 
         const intervalId = setInterval(() => {

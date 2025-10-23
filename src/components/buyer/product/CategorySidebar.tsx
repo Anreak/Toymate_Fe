@@ -33,7 +33,7 @@ const CategorySidebar: React.FC<CategorySidebarProps> = ({categories, loading, a
                             onClick={() => onSelectCategory(category.id)}
                             className={clsx(
                                 'cursor-pointer px-4 py-2 rounded transition-colors',
-                                activeCategoryId === category.id ? 'bg-red-500 text-white' : 'hover:bg-gray-100'
+                                activeCategoryId === category.id ? 'bg-yellow text-white' : 'hover:bg-gray-100'
                             )}
                         >
                             {category.name}

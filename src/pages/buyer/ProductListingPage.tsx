@@ -5,6 +5,7 @@ import CategorySidebar from "../../components/buyer/product/CategorySidebar.tsx"
 import ProductGrid from "../../components/buyer/product/ProductGrid.tsx";
 import ProductToolbar from "../../components/buyer/product/ProductToolbar.tsx";
 import {Pagination} from 'antd';
+import {useLocation, useSearchParams} from 'react-router-dom';
 
 const PAGE_SIZE = 9;
 
@@ -14,12 +15,28 @@ const ProductListingPage: React.FC = () => {
     const [sortOption, setSortOption] = useState('default');
     const [currentPage, setCurrentPage] = useState(1);
 
+    const location = useLocation();
+    const [searchParams] = useSearchParams();
+
     const {listCategories, getListCategories} = useCategory();
     const {products: apiProducts, loading, getListProducts} = useProducts();
 
     useEffect(() => {
         window.scrollTo({top: 0, behavior: "instant"});
     }, []);
+
+    useEffect(() => {
+        const state = location.state as { categoryId?: number } | null;
+        if (state?.categoryId) {
+            setSelectedCategoryId(Number(state.categoryId));
+            return;
+        }
+        const q = searchParams.get('category');
+        if (q) {
+            const cid = Number(q);
+            if (!Number.isNaN(cid)) setSelectedCategoryId(cid);
+        }
+    }, [location.key]);
 
     useEffect(() => {
         getListCategories().then();

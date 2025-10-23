@@ -19,12 +19,22 @@ export const useOrder = () => {
     const [listOrder, setListOrder] = useState<IOrderResponse[]>([]);
     const [isLoading, setIsLoading] = useState<boolean>(false);
     const [orderCost, setOrderCost] = useState<IOrderCostResponse | null>(null);
+    const [order, setOrder] = useState<IOrderResponse | null>(null);
     const [sellerOrders, setSellerOrders] = useState<ISellerOrder[]>([]);
 
     const getListOrder = useCallback(async () => {
         try {
             const response: AxiosResponse<IOrderResponse[]> = await instance.get("/api/Order")
             setListOrder(response.data)
+        } catch (error) {
+            getErrorMessage(error as AxiosError)
+        }
+    }, [instance])
+
+    const getOrderDetail = useCallback(async (id: number) => {
+        try {
+            const response: AxiosResponse<IOrderResponse> = await instance.get(`/api/Order/${id}`)
+            setOrder(response.data)
         } catch (error) {
             getErrorMessage(error as AxiosError)
         }
@@ -74,5 +84,16 @@ export const useOrder = () => {
         }
     }, [instance]);
 
-    return {listOrder, orderCost, sellerOrders, isLoading, getListOrder, getOrderCost, placeOrder, getOrderHistory}
+    return {
+        order,
+        listOrder,
+        orderCost,
+        sellerOrders,
+        isLoading,
+        getListOrder,
+        getOrderDetail,
+        getOrderCost,
+        placeOrder,
+        getOrderHistory
+    }
 }

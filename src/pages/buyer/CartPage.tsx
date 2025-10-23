@@ -62,7 +62,7 @@ const CartPage: React.FC = () => {
     }
 
     return (
-        <main className="container mx-auto px-4 py-10 lg:px-20 font-poppins">
+        <main className="container mx-auto px-4 py-12 lg:px-20 font-poppins">
             <Breadcrumb
                 className="mb-8"
                 items={[{title: "Trang chủ", href: "/"}, {title: "Giỏ hàng"}]}
@@ -70,7 +70,7 @@ const CartPage: React.FC = () => {
 
             {localCartItems.length === 0 ? (
                 <Empty description="Giỏ hàng của bạn đang trống 😢">
-                    <Button type="primary" onClick={() => navigate("/")}>
+                    <Button type="primary" onClick={() => navigate("/products")}>
                         Tiếp tục mua sắm
                     </Button>
                 </Empty>

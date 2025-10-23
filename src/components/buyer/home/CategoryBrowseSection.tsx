@@ -2,13 +2,14 @@ import React, {useEffect} from 'react';
 import SectionHeader from "../../common/SectionHeader.tsx";
 import {Spin} from 'antd';
 import {useCategory} from "../../../hooks/useCategory.ts";
+import {useNavigate} from 'react-router-dom';
 
 interface CategoryBrowseSectionProps {
     loading: boolean;
 }
 
 const CategoryBrowseSection: React.FC<CategoryBrowseSectionProps> = ({loading}) => {
-
+    const navigate = useNavigate();
     const {listCategories, getListCategories} = useCategory()
 
     useEffect(() => {
@@ -25,6 +26,9 @@ const CategoryBrowseSection: React.FC<CategoryBrowseSectionProps> = ({loading}) 
                     {listCategories.map((category) => (
                         <div
                             key={category.id}
+                            onClick={() => {
+                                navigate(`/products?category=${category.id}`);
+                            }}
                             className="border text-blue bg-yellow border-gray-300 rounded p-8 flex flex-col items-center justify-center gap-4 cursor-pointer hover:bg-yellow hover:!text-blue transition-all duration-300 hover:scale-[103%]"
                         >
                             <span className={'font-bold'}>{category.name}</span>

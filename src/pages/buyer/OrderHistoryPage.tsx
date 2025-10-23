@@ -22,7 +22,7 @@ const StatusTag: React.FC<{ status: ISellerOrder['sellerOrderStatus'] }> = ({sta
 
 const OrderHistoryPage: React.FC = () => {
     const navigate = useNavigate()
-    const {sellerOrders, isLoading, getOrderHistory} = useOrder();
+    const {sellerOrders, order, isLoading, getOrderHistory, getOrderDetail} = useOrder();
     const [currentPage, setCurrentPage] = useState(1);
     const [isRefundModalOpen, setIsRefundModalOpen] = useState(false);
     const [selectedOrderId, setSelectedOrderId] = useState<number | null>(null);
@@ -117,7 +117,10 @@ const OrderHistoryPage: React.FC = () => {
                                             {order.sellerOrderStatus === 'Completed' && (
                                                 <Button>Viết đánh giá</Button>
                                             )}
-                                            <Button type="primary" onClick={() => navigate(`/order/${order.id}`)}>
+                                            <Button type="primary" onClick={() => {
+                                                getOrderDetail(order.id);
+                                                // navigate(`/order/${order.id}`)
+                                            }}>
                                                 Xem chi tiết
                                             </Button>
                                         </div>
