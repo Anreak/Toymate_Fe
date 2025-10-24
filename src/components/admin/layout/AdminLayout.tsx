@@ -78,6 +78,12 @@ const adminMenuItems = [
         path: "/admin/support-ticket",
         icon: <LuTicket size={20} />
     },
+    {
+        key: "11",
+        label: "Refund",
+        path: "/admin/refund",
+        icon: <LuTicket size={20} />
+    },
 ]
 
 const AdminLayout = () => {
