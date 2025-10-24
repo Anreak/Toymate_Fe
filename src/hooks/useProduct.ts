@@ -1,19 +1,20 @@
-import {useCallback, useState} from 'react';
-import {useAxiosInstance} from "./useAxiosInstance.tsx";
-import type {IProductResponse, IProductSummary} from "../types/product.type.ts";
-import type {AxiosError, AxiosResponse} from 'axios';
-import {getErrorMessage} from '../utils/helpers';
+import { useCallback, useState } from 'react';
+import { useAxiosInstance } from "./useAxiosInstance.tsx";
+import type { IProductResponse, IProductSummary, IProductDetailSummary, IProductDetailSummaryResponse } from "../types/product.type.ts";
+import type { AxiosError, AxiosResponse } from 'axios';
+import { getErrorMessage } from '../utils/helpers';
 
 export const useProducts = () => {
     const instance = useAxiosInstance();
     const [product, setProduct] = useState<IProductResponse | null>(null);
     const [products, setProducts] = useState<IProductSummary[]>([]);
+    const [allProducts, setAllProducts] = useState<IProductDetailSummary[]>([]);
     const [loading, setLoading] = useState<boolean>(false);
 
     const getListProducts = useCallback(async (payload: { categoryId?: number, collectionId?: number[] }) => {
         setLoading(true);
         try {
-            const response: AxiosResponse<IProductSummary[]> = await instance.get('/api/Product', {params: payload});
+            const response: AxiosResponse<IProductSummary[]> = await instance.get('/api/Product', { params: payload });
             setProducts(response.data);
         } catch (err) {
             getErrorMessage(err as AxiosError);
@@ -34,11 +35,33 @@ export const useProducts = () => {
         }
     }, [instance]);
 
+    const getProductDetailById = useCallback(async (id: number) => {
+        try {
+            const response: AxiosResponse<IProductDetailSummaryResponse> = await instance.get(`/api/Product/GetById/${id}`);
+            return response.data.data;
+        } catch (error) {
+            getErrorMessage(error as AxiosError);
+            return null;
+        }
+    }, [instance]);
+
+    const getAllProdcut = useCallback(async () => {
+        try {
+            const response: AxiosResponse<IProductDetailSummary[]> = await instance.get("/api/Product")
+            setAllProducts(response.data)
+        } catch (error) {
+            getErrorMessage(error as AxiosError)
+        }
+    }, [instance])
+
     return {
         product,
         products,
+        allProducts,
         loading,
         getListProducts,
         getProductById,
+        getAllProdcut,
+        getProductDetailById
     };
 };
