@@ -3,12 +3,15 @@ import {Card, Button, Tag, Space, Modal, Form, Input, Row, Col, Descriptions} fr
 import {useSeller} from '../../hooks/useSeller.ts';
 import {useNavigate} from 'react-router-dom';
 import {ShopOutlined} from '@ant-design/icons';
+import {useDispatch} from 'react-redux';
+import {logOut} from '../../store/reducers/auth.ts';
 
 const SellerShopPage: React.FC = () => {
   const {seller, loading, getSeller, createSeller} = useSeller();
   const [openCreate, setOpenCreate] = useState(false);
   const [createForm] = Form.useForm();
   const navigate = useNavigate();
+  const dispatch = useDispatch();
 
   useEffect(() => {
     getSeller().then();
@@ -24,6 +27,11 @@ const SellerShopPage: React.FC = () => {
       setOpenCreate(false);
       createForm.resetFields();
       await getSeller();
+      
+      setTimeout(() => {
+        dispatch(logOut());
+        navigate('/login');
+      }, 3000);
     } catch (e) {
       // no-op
     }

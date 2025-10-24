@@ -253,7 +253,7 @@ const SellerProductPage: React.FC = () => {
               columns={columns}
               dataSource={sellerProducts.map((product) => ({
                 ...product,
-                key: product.id,
+                key: product.id
               }))}
               pagination={{
                 current: currentPage,
@@ -523,7 +523,7 @@ const SellerProductPage: React.FC = () => {
                         }
                         title={
                           <div className="flex items-center gap-2">
-                            <span className="font-semibold">{review.userName || 'Người dùng'}</span>
+                            <span className="font-semibold">{review.userName || `${review.userId}`}</span>
                             <Rate disabled value={review.rating} className="text-sm" />
                           </div>
                         }

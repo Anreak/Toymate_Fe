@@ -23,7 +23,7 @@ export const useSeller = () => {
         try {
             const response: AxiosResponse<ISellerResponse> = await instance.post("/api/Seller/create", payload)
             setSeller(response.data)
-            notification.success({message: "Tạo Seller thành công!"});
+            notification.success({message: "Tạo Seller thành công, vui lòng đăng nhập lại để sử dụng chức năng!"});
         } catch (error) {
             getErrorMessage(error as AxiosError)
         }

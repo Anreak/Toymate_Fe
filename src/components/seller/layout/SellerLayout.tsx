@@ -3,7 +3,7 @@ import {Grid, Layout, Menu, theme} from "antd"
 import {Outlet, useLocation, useNavigate} from "react-router-dom"
 import Header from "./Header.tsx"
 import Logo from "../../common/Logo.tsx"
-import {DashboardOutlined, ShopOutlined, ShoppingCartOutlined, ShoppingOutlined} from "@ant-design/icons"
+import {ShopOutlined, ShoppingCartOutlined, ShoppingOutlined} from "@ant-design/icons"
 import {BiMessage} from "react-icons/bi";
 
 const {Sider} = Layout
@@ -12,30 +12,24 @@ const {useBreakpoint} = Grid
 const sellerMenuItems = [
     {
         key: "1",
-        label: "TỔNG QUAN",
-        path: "/seller/dashboard",
-        icon: <DashboardOutlined style={{fontSize: '20px'}}/>
-    },
-    {
-        key: "2",
-        label: "Cửa hàng",
+        label: "CỬA HÀNG",
         path: "/seller/shop",
         icon: <ShopOutlined style={{fontSize: '20px'}}/>
     },
     {
-        key: "3",
+        key: "2",
         label: "SẢN PHẨM",
         path: "/seller/products",
         icon: <ShoppingOutlined style={{fontSize: '20px'}}/>
     },
     {
-        key: "4",
+        key: "3",
         label: "ĐƠN HÀNG",
         path: "/seller/orders",
         icon: <ShoppingCartOutlined style={{fontSize: '20px'}}/>
     },
     {
-        key: "5",
+        key: "4",
         label: "TIN NHẮN",
         path: "/seller/chat",
         icon: <BiMessage style={{fontSize: '20px'}}/>

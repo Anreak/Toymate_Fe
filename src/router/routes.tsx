@@ -20,7 +20,7 @@ import TransactionPage from "../pages/admin/TransactionPage.tsx";
 import BlacklistedentryPage from "../pages/admin/BlacklistedentryPage.tsx";
 import OrderPage from "../pages/admin/OrderPage.tsx";
 import SellerLayout from "../components/seller/layout/SellerLayout.tsx";
-import SellerDashboard from "../pages/seller/SellerDashboard.tsx";
+// import SellerDashboard from "../pages/seller/SellerDashboard.tsx";
 import SellerShopPage from "../pages/seller/SellerShopPage.tsx";
 import SellerShopDetailPage from "../pages/seller/SellerShopDetailPage.tsx";
 import MyAccountPage from "../pages/buyer/MyAccountPage.tsx";
@@ -211,10 +211,6 @@ export const routes: RouteObject[] = [
             {
                 element: <SellerLayout/>,
                 children: [
-                    {
-                        path: "/seller/dashboard",
-                        element: <SellerDashboard/>
-                    },
                     {
                         path: "/seller/shop",
                         element: <SellerShopPage/>
