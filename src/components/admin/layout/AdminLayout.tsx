@@ -6,7 +6,7 @@ import Logo from "../../common/Logo.tsx"
 // import { LuLayoutDashboard } from "react-icons/lu";
 import { BiBook } from "react-icons/bi";
 import { FaUserCheck } from "react-icons/fa6";
-import { RiDiscountPercentLine, RiProductHuntLine } from "react-icons/ri";
+import { RiDiscountPercentLine, RiProductHuntLine, RiRefund2Fill } from "react-icons/ri";
 import { MdCategory } from "react-icons/md";
 import { AiOutlineTransaction } from "react-icons/ai";
 import { FaClipboardList, FaRegUser } from "react-icons/fa";
@@ -77,6 +77,12 @@ const adminMenuItems = [
         label: "SUPPORT TICKET",
         path: "/admin/support-ticket",
         icon: <LuTicket size={20} />
+    },
+    {
+        key: "11",
+        label: "Refund",
+        path: "/admin/refund",
+        icon: <RiRefund2Fill size={20} />
     },
 ]
 
