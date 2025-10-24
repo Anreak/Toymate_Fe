@@ -1,7 +1,7 @@
-// export interface ICreateSupportTicketRequest {
-//     subject: string;
-//     description: string;
-// }
+export interface ICreateSupportTicketRequest {
+    subject: string;
+    description: string;
+}
 
 export interface ISupportTicketResponse {
     id: number,

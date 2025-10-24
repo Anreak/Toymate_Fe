@@ -1,8 +1,8 @@
-import {useCallback, useState} from 'react';
-import {useAxiosInstance} from './useAxiosInstance';
-import {getErrorMessage} from '../utils/helpers';
-import type {AxiosError} from 'axios';
-import type {ICreateSupportTicketRequest} from "../types/support-ticket.type.ts";
+import { useCallback, useState } from 'react';
+import { useAxiosInstance } from './useAxiosInstance';
+import { getErrorMessage } from '../utils/helpers';
+import type { AxiosError } from 'axios';
+import type { ICreateSupportTicketRequest } from "../types/support-ticket.type.ts";
 
 export const useSupportTicket = () => {
     const instance = useAxiosInstance();
