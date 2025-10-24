@@ -1,7 +1,7 @@
 import React, {useMemo, useState} from 'react';
 import type {IProductResponse} from '../../../types/product.type';
 import {message, notification, Rate, Tooltip} from 'antd';
-import {FaCartPlus, FaShareAlt, FaShieldAlt, FaStore, FaTag, FaTruck, FaUndo, FaWeightHanging} from 'react-icons/fa';
+import {FaCartPlus, FaShareAlt, FaTruck, FaUndo} from 'react-icons/fa';
 import clsx from 'clsx';
 import {formatVND} from '../../../utils/helpers';
 import Button from "../../common/Button.tsx";
@@ -127,22 +127,22 @@ const ProductInfo: React.FC<ProductInfoProps> = ({product, averageRating = 0, to
 
             {/* Quick meta */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6 text-sm text-gray-700">
-                <div className="flex items-center gap-2">
-                    <FaTag className="opacity-70"/>
-                    <span><strong>Danh mục:</strong> {product.categoryName || '—'}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                    <FaStore className="opacity-70"/>
-                    <span><strong>Shop:</strong> {product.sellerName || '—'}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                    <FaWeightHanging className="opacity-70"/>
-                    <span><strong>Khối lượng:</strong> {product.weight ? `${product.weight} g` : '—'}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                    <FaShieldAlt className="opacity-70"/>
-                    <span><strong>Tình trạng:</strong> {product.isBanned ? 'Bị hạn chế' : 'Bình thường'}</span>
-                </div>
+                {/*<div className="flex items-center gap-2">*/}
+                {/*    <FaTag className="opacity-70"/>*/}
+                {/*    <span><strong>Danh mục:</strong> {product. || '—'}</span>*/}
+                {/*</div>*/}
+                {/*<div className="flex items-center gap-2">*/}
+                {/*    <FaStore className="opacity-70"/>*/}
+                {/*    <span><strong>Shop:</strong> {product.sellerName || '—'}</span>*/}
+                {/*</div>*/}
+                {/*<div className="flex items-center gap-2">*/}
+                {/*    <FaWeightHanging className="opacity-70"/>*/}
+                {/*    <span><strong>Khối lượng:</strong> {product.weight ? `${product.weight} g` : '—'}</span>*/}
+                {/*</div>*/}
+                {/*<div className="flex items-center gap-2">*/}
+                {/*    <FaShieldAlt className="opacity-70"/>*/}
+                {/*    <span><strong>Tình trạng:</strong> {product.isBanned ? 'Bị hạn chế' : 'Bình thường'}</span>*/}
+                {/*</div>*/}
             </div>
 
             {/* Description */}

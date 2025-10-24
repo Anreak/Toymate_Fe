@@ -98,7 +98,7 @@ const OrderHistoryPage: React.FC = () => {
                                                 {order.sellerOrderStatus === 'Completed' && (
                                                     <Button
                                                         size="small"
-                                                        onClick={() => handleOpenReviewModal(item.productId, item.productName)}
+                                                        onClick={() => handleOpenReviewModal(item.id, item.productName)}
                                                     >
                                                         Viết đánh giá
                                                     </Button>

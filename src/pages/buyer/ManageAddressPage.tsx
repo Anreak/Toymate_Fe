@@ -6,7 +6,7 @@ import AddressModal from "../../components/buyer/address/AddressModal.tsx";
 import {useSelector} from "react-redux";
 import {getUserId} from "../../store/reducers/auth.ts";
 
-const {Title, Text} = Typography;
+const {Title} = Typography;
 
 const ManageAddressPage: React.FC = () => {
     const {userAddresses, getUserAddresses, deleteAddress, updateAddress} = useAddress();
