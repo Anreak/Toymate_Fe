@@ -1,7 +1,7 @@
-import React, {useEffect, useState} from 'react';
-import {useSelector} from 'react-redux';
-import {useNavigate} from 'react-router-dom';
-import {Avatar, Breadcrumb, Button, Empty, Input, notification, Radio} from 'antd';
+import React, {useEffect, useState} from "react";
+import {useSelector} from "react-redux";
+import {Link, useNavigate} from "react-router-dom";
+import {Avatar, Breadcrumb, Button, Empty, Input, notification, Radio,} from "antd";
 import {getCart} from "../../store/reducers/cart.ts";
 import {useCart} from "../../hooks/useCart.ts";
 import {useAddress} from "../../hooks/useAddress.ts";
@@ -19,8 +19,8 @@ const CheckoutPage: React.FC = () => {
     const {orderCost, isLoading, getOrderCost, placeOrder} = useOrder();
 
     const [selectedAddressId, setSelectedAddressId] = useState<number | null>(null);
-    const [discountCode, setDiscountCode] = useState('');
-    const [paymentMethod, setPaymentMethod] = useState<'cod' | 'banking'>('cod');
+    const [discountCode, setDiscountCode] = useState("");
+    const [paymentMethod, setPaymentMethod] = useState<"cod" | "banking">("cod");
 
     useEffect(() => {
         fetchCart().then();
@@ -29,12 +29,8 @@ const CheckoutPage: React.FC = () => {
 
     useEffect(() => {
         if (userAddresses.length > 0 && selectedAddressId === null) {
-            const defaultAddress = userAddresses.find(addr => addr.isDefault);
-            if (defaultAddress) {
-                setSelectedAddressId(defaultAddress.addressId);
-            } else {
-                setSelectedAddressId(userAddresses[0].addressId);
-            }
+            const def = userAddresses.find((a) => a.isDefault);
+            setSelectedAddressId(def ? def.addressId : userAddresses[0].addressId);
         }
     }, [userAddresses, selectedAddressId]);
 
@@ -42,44 +38,52 @@ const CheckoutPage: React.FC = () => {
         if (selectedAddressId && cartItems.length > 0) {
             const payload: IGetOrderCostRequest = {
                 shippingAddressId: selectedAddressId,
-                discountCodeApplied: discountCode || null,
-                orderItems: cartItems.map(item => ({
+                discountCodeApplied: null, // chỉ tính theo địa chỉ + giỏ ban đầu
+                orderItems: cartItems.map((item) => ({
                     productId: item.productId,
-                    quantity: item.quantity
-                }))
+                    quantity: item.quantity,
+                })),
             };
             getOrderCost(payload).then();
         }
     }, [selectedAddressId, cartItems, getOrderCost]);
 
-    const handlePlaceOrder = async () => {
-        if (!selectedAddressId) {
-            notification.error({message: 'Vui lòng chọn địa chỉ giao hàng!'});
-            return;
-        }
-
-        const payload: IGetOrderCostRequest = { // Type payload giống nhau
+    const handleApplyDiscount = async () => {
+        if (!selectedAddressId) return;
+        await getOrderCost({
             shippingAddressId: selectedAddressId,
             discountCodeApplied: discountCode || null,
-            orderItems: cartItems.map(item => ({
+            orderItems: cartItems.map((item) => ({
                 productId: item.productId,
-                quantity: item.quantity
-            }))
-        };
+                quantity: item.quantity,
+            })),
+        });
+    };
 
+    const handlePlaceOrder = async () => {
+        if (!selectedAddressId) {
+            notification.error({message: "Vui lòng chọn địa chỉ giao hàng!"});
+            return;
+        }
+        const payload: IGetOrderCostRequest = {
+            shippingAddressId: selectedAddressId,
+            discountCodeApplied: discountCode || null,
+            orderItems: cartItems.map((item) => ({
+                productId: item.productId,
+                quantity: item.quantity,
+            })),
+        };
         const result = await placeOrder(payload);
         if (result) {
-            // Đặt hàng thành công, chuyển hướng đến trang xác nhận hoặc lịch sử đơn hàng
-            // Ví dụ: navigate(`/order-success/${result.orderId}`);
-            navigate('/my-account/orders');
+            navigate("/my-account/orders");
         }
     };
 
     if (cartItems.length === 0) {
         return (
-            <div className="container mx-auto px-4 py-20 text-center">
+            <div className="container mx-auto px-4 py-10 text-center">
                 <Empty description="Giỏ hàng trống, không thể thanh toán"/>
-                <Button type="primary" onClick={() => navigate('/')} className="mt-4">
+                <Button type="primary" onClick={() => navigate("/")} className="mt-4">
                     Về trang chủ
                 </Button>
             </div>
@@ -87,159 +91,213 @@ const CheckoutPage: React.FC = () => {
     }
 
     return (
-        <main className="container mx-auto px-4 py-10 lg:py-15 lg:px-20 font-poppins">
-            <Breadcrumb className="mb-8" items={[{title: "Trang chủ", href: "/"}, {
-                title: "Giỏ hàng",
-                href: "/cart"
-            }, {title: "Thanh toán"}]}/>
+        <main className="container mx-auto px-4 py-10 lg:py-10 lg:px-20 font-poppins">
+            <Breadcrumb
+                className="mb-8"
+                items={[
+                    {title: "Trang chủ", href: "/"},
+                    {title: "Giỏ hàng", href: "/cart"},
+                    {title: "Thanh toán"},
+                ]}
+            />
 
             <h1 className="text-3xl font-medium mb-8">Chi tiết thanh toán</h1>
 
-            <div className="flex flex-col lg:flex-row gap-8 xl:gap-24">
-                <div className="flex-1">
-                    <h2 className="text-xl font-medium mb-4">Địa chỉ giao hàng</h2>
-
-                    {userAddresses.length > 0 ? (
-                        <Radio.Group
-                            onChange={e => setSelectedAddressId(e.target.value)}
-                            value={selectedAddressId}
-                            className="w-full !flex !flex-col !gap-4"
-                        >
-                            {userAddresses.map(addr => (
-                                <Radio.Button
-                                    key={addr.addressId}
-                                    value={addr.addressId}
-                                    className="!h-auto py-4 px-4 border rounded-md flex items-start !text-left w-full"
+            {/* 2 cột: trái (địa chỉ), phải (tóm tắt + thanh toán) */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 xl:gap-12">
+                {/* Left */}
+                <section className="lg:col-span-7">
+                    <div className="rounded-xl border border-gray-200 bg-white p-6">
+                        <div className="flex items-center justify-between mb-4">
+                            <h2 className="text-xl font-medium">Địa chỉ giao hàng</h2>
+                            {userAddresses.length > 0 && (
+                                <Button
+                                    type="link"
+                                    className="p-0"
+                                    onClick={() => navigate("/my-account/addresses")}
                                 >
-                                    <div>
-                                        <p className="font-semibold">{addr.recipientName} <span
-                                            className="font-normal text-gray-500">| {addr.recipientPhoneNumber}</span>
-                                        </p>
-                                        <p className="text-sm text-gray-600 mt-1">
-                                            {addr.addressLine}, {addr.wardName}, {addr.districtName}, {addr.provinceName}
-                                        </p>
-                                        {addr.isDefault && <span
-                                            className="text-xs text-red-500 bg-red-50 px-2 py-1 rounded mt-2 inline-block">Mặc định</span>}
-                                    </div>
-                                </Radio.Button>
-                            ))}
-                        </Radio.Group>
-                    ) : (
-                        <div className="text-center py-8 border border-dashed rounded">
-                            <p className="text-gray-500 mb-4">Bạn chưa có địa chỉ nào.</p>
-                            <Button type="primary" onClick={() => navigate('/my-account/addresses')}>Thêm địa chỉ
-                                mới</Button>
+                                    Quản lý sổ địa chỉ
+                                </Button>
+                            )}
                         </div>
-                    )}
 
-                    {userAddresses.length > 0 && (
-                        <Button type="link" className="mt-4 p-0" onClick={() => navigate('/my-account/addresses')}>
-                            Quản lý sổ địa chỉ
-                        </Button>
-                    )}
-                </div>
-
-                <div className="w-full lg:w-[400px] xl:w-[500px]">
-                    <div className="bg-gray-50 p-6 rounded-lg">
-                        <h2 className="text-xl font-medium mb-6">Đơn hàng của bạn</h2>
-
-                        {/* <<-- THAY ĐỔI: HIỂN THỊ GÓI HÀNG THEO TỪNG NGƯỜI BÁN -->> */}
-                        {orderCost && orderCost.orderSeller.map((sellerPackage, index) => {
-                            // "Join" dữ liệu để lấy thông tin chi tiết sản phẩm từ giỏ hàng
-                            const itemsWithDetails = sellerPackage.sellerOrderItems.map(sellerItem => {
-                                const cartDetail = cartItems.find(ci => ci.productId === sellerItem.productId);
-                                return {...sellerItem, ...cartDetail};
-                            });
-
-                            return (
-                                <div key={sellerPackage.sellerId} className="mb-6 border rounded-md p-4 bg-white">
-                                    <p className="font-semibold">Đơn {index + 1}: Giao
-                                        bởi {sellerPackage.sellerName}</p>
-                                    <p className="text-sm text-gray-500 mb-3">
-                                        Nhận hàng dự
-                                        kiến: {dayjs(sellerPackage.estimatedStartReceiveDate).format('DD/MM')} - {dayjs(sellerPackage.estimatedEndReceiveDate).format('DD/MM/YYYY')}
-                                    </p>
-                                    <div className="space-y-3">
-                                        {itemsWithDetails.map(item => (
-                                            <div key={item.productId} className="flex items-center justify-between">
-                                                <div className="flex items-center gap-3">
-                                                    <Avatar shape="square" src={item.imageUrl} size={40}/>
-                                                    <p className="text-sm line-clamp-1">{item.id} (x{item.quantity})</p>
+                        {userAddresses.length > 0 ? (
+                            <Radio.Group
+                                onChange={(e) => setSelectedAddressId(e.target.value)}
+                                value={selectedAddressId}
+                                className="w-full"
+                            >
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-y-10 gap-x-6 auto-rows-fr">
+                                    {userAddresses.map((addr) => {
+                                        const active = selectedAddressId === addr.addressId;
+                                        return (
+                                            <Radio
+                                                key={addr.addressId}
+                                                value={addr.addressId}
+                                                className="!block !h-full !w-full" // label của AntD thành block + full height
+                                            >
+                                                <div
+                                                    className={`h-full w-full rounded-md p-4 transition border ${
+                                                        active
+                                                            ? 'border-[#4f3f8b] ring-2 ring-[#3ea6c1]/30 bg-white'
+                                                            : 'border-gray-200 hover:bg-gray-50'
+                                                    }`}
+                                                >
+                                                    <p className="font-semibold">
+                                                        {addr.recipientName}{' '}
+                                                        <span
+                                                            className="font-normal text-gray-500">| {addr.recipientPhoneNumber}</span>
+                                                    </p>
+                                                    <p className="text-sm text-gray-600 mt-1">
+                                                        {addr.addressLine}, {addr.wardName}, {addr.districtName}, {addr.provinceName}
+                                                    </p>
+                                                    {addr.isDefault && (
+                                                        <span
+                                                            className="text-xs text-red-500 bg-red-50 px-2 py-1 rounded mt-2 inline-block">
+                Mặc định
+              </span>
+                                                    )}
                                                 </div>
-                                                {/*<span*/}
-                                                {/*    className="text-sm font-medium">{formatVND(item.price * item.quantity)}</span>*/}
-                                            </div>
-                                        ))}
-                                    </div>
+                                            </Radio>
+                                        );
+                                    })}
                                 </div>
-                            );
-                        })}
-
-                        {/* <<-- THAY ĐỔI: CẬP NHẬT PHẦN TÍNH TIỀN -->> */}
-                        <div className="space-y-3 border-t border-b py-4 my-4">
-                            <div className="flex justify-between">
-                                <span>Tạm tính:</span>
-                                <span>{orderCost ? formatVND(orderCost.price) : '---'}</span>
-                            </div>
-                            <div className="flex justify-between">
-                                <span>Phí vận chuyển:</span>
-                                <span>{orderCost ? formatVND(orderCost.shippingFees) : '---'}</span>
-                            </div>
-                            <div className="flex justify-between text-green-600">
-                                <span>Giảm giá:</span>
-                                <span>{orderCost && orderCost.discountedPrice > 0 ? `-${formatVND(orderCost.discountedPrice)}` : '0₫'}</span>
-                            </div>
-                        </div>
-
-                        {/* Tổng cộng */}
-                        <div className="flex justify-between font-semibold text-lg mb-6">
-                            <span>Tổng cộng:</span>
-                            <span className="text-red-500">{orderCost ? formatVND(orderCost.finalPrice) : '---'}</span>
-                        </div>
-
-                        {/* Phương thức thanh toán */}
-                        <div className="mb-6">
-                            <h3 className="font-medium mb-3">Phương thức thanh toán</h3>
-                            <Radio.Group onChange={e => setPaymentMethod(e.target.value)} value={paymentMethod}
-                                         className="flex flex-col gap-2">
-                                <Radio value="banking">Chuyển khoản ngân hàng</Radio>
-                                <Radio value="cod">Thanh toán khi nhận hàng (COD)</Radio>
                             </Radio.Group>
-                        </div>
 
-                        {/* Mã giảm giá */}
-                        <div className="flex gap-2 mb-6">
-                            <Input
-                                placeholder="Mã giảm giá"
-                                value={discountCode}
-                                onChange={e => setDiscountCode(e.target.value)}
-                            />
-                            <Button onClick={async () => {
-                                if (selectedAddressId)
-                                    await getOrderCost({
-                                        shippingAddressId: selectedAddressId,
-                                        discountCodeApplied: discountCode || null,
-                                        orderItems: cartItems.map(item => ({
-                                            productId: item.productId,
-                                            quantity: item.quantity
-                                        }))
-                                    })
-                            }}>Áp dụng</Button>
-                        </div>
-
-                        {/* Nút đặt hàng */}
-                        <Button
-                            type="primary"
-                            size="large"
-                            block
-                            onClick={handlePlaceOrder}
-                            loading={isLoading}
-                            disabled={!selectedAddressId || cartItems.length === 0}
-                        >
-                            Đặt hàng
-                        </Button>
+                        ) : (
+                            <div className="text-center py-10 border border-dashed rounded">
+                                <p className="text-gray-500 mb-4">Bạn chưa có địa chỉ nào.</p>
+                                <Button
+                                    type="primary"
+                                    onClick={() => navigate("/my-account/addresses")}
+                                >
+                                    Thêm địa chỉ mới
+                                </Button>
+                            </div>
+                        )}
                     </div>
-                </div>
+                </section>
+
+                {/* Right (sticky) */}
+                <aside className="lg:col-span-5">
+                    <div className="lg:sticky lg:top-24 space-y-6">
+                        {/* Gói hàng theo người bán */}
+                        <div className="rounded-xl border border-gray-200 bg-white p-6">
+                            <h2 className="text-xl font-medium mb-6">Đơn hàng của bạn</h2>
+
+                            {orderCost && orderCost.orderSeller && orderCost.orderSeller.length > 0 ? (
+                                orderCost.orderSeller.map((sellerPackage, index) => {
+                                    const itemsWithDetails = sellerPackage.sellerOrderItems.map((sItem) => {
+                                        const cartDetail = cartItems.find((ci) => ci.productId === sItem.productId);
+                                        return {...sItem, ...cartDetail};
+                                    });
+
+                                    return (
+                                        <div key={sellerPackage.sellerId} className="mb-6 border rounded-md p-4">
+                                            <p className="font-semibold">
+                                                Đơn {index + 1}: Giao bởi {sellerPackage.sellerName}
+                                            </p>
+                                            <p className="text-sm text-gray-500 mb-3">
+                                                Nhận dự kiến:{" "}
+                                                {dayjs(sellerPackage.estimatedStartReceiveDate).format("DD/MM")} -{" "}
+                                                {dayjs(sellerPackage.estimatedEndReceiveDate).format("DD/MM/YYYY")}
+                                            </p>
+                                            <div className="space-y-3">
+                                                {itemsWithDetails.map((item) => (
+                                                    <div key={item.productId}
+                                                         className="flex items-center justify-between">
+                                                        <div className="flex items-center gap-3 min-w-0">
+                                                            <Avatar shape="square" src={item?.imageUrl} size={40}/>
+                                                            <p className="text-sm line-clamp-1">
+                                                                {item.productName} <span
+                                                                className="text-gray-500">(x{item.quantity})</span>
+                                                            </p>
+                                                        </div>
+                                                        {/* Nếu muốn hiện tổng từng dòng: */}
+                                                        {/* <span className="text-sm font-medium">{formatVND((item.price || 0) * (item.quantity || 0))}</span> */}
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        </div>
+                                    );
+                                })
+                            ) : (
+                                <div className="text-sm text-gray-500">Đang tính phí & gói hàng…</div>
+                            )}
+
+                            {/* Tính tiền */}
+                            <div className="space-y-3 border-t border-b py-4 my-4">
+                                <div className="flex justify-between">
+                                    <span>Tạm tính:</span>
+                                    <span>{orderCost ? formatVND(orderCost.price) : "---"}</span>
+                                </div>
+                                <div className="flex justify-between">
+                                    <span>Phí vận chuyển:</span>
+                                    <span>{orderCost ? formatVND(orderCost.shippingFees) : "---"}</span>
+                                </div>
+                                <div className="flex justify-between text-green-600">
+                                    <span>Giảm giá:</span>
+                                    <span>
+                    {orderCost && orderCost.discountedPrice > 0
+                        ? `-${formatVND(orderCost.discountedPrice)}`
+                        : "0₫"}
+                  </span>
+                                </div>
+                            </div>
+
+                            <div className="flex justify-between font-semibold text-lg mb-2">
+                                <span>Tổng cộng:</span>
+                                <span className="text-red-500">
+                  {orderCost ? formatVND(orderCost.finalPrice) : "---"}
+                </span>
+                            </div>
+                            <p className="text-xs text-gray-500">
+                                Đã bao gồm thuế/VAT (nếu có).
+                            </p>
+                        </div>
+
+                        {/* Thanh toán + Mã giảm giá */}
+                        <div className="rounded-xl border border-gray-200 bg-white p-6">
+                            <div className="mb-6">
+                                <h3 className="font-medium mb-3">Phương thức thanh toán</h3>
+                                <Radio.Group
+                                    onChange={(e) => setPaymentMethod(e.target.value)}
+                                    value={paymentMethod}
+                                    className="flex flex-col gap-2"
+                                >
+                                    <Radio value="banking">Chuyển khoản ngân hàng</Radio>
+                                    <Radio value="cod">Thanh toán khi nhận hàng (COD)</Radio>
+                                </Radio.Group>
+                            </div>
+
+                            <div className="flex gap-2 mb-6">
+                                <Input
+                                    placeholder="Mã giảm giá"
+                                    value={discountCode}
+                                    onChange={(e) => setDiscountCode(e.target.value)}
+                                />
+                                <Button onClick={handleApplyDiscount}>Áp dụng</Button>
+                            </div>
+
+                            <Button
+                                type="primary"
+                                size="large"
+                                block
+                                onClick={handlePlaceOrder}
+                                loading={isLoading}
+                                disabled={!selectedAddressId || cartItems.length === 0}
+                            >
+                                Đặt hàng
+                            </Button>
+
+                            <div className="text-center mt-3">
+                                <Link to="/cart" className="text-sm text-gray-500 hover:underline">
+                                    ← Quay lại giỏ hàng
+                                </Link>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
             </div>
         </main>
     );

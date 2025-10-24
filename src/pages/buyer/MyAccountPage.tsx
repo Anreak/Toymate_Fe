@@ -23,7 +23,7 @@ const MyAccountPage: React.FC = () => {
     return (
         <main className="container mx-auto px-4 py-8 lg:py-15 lg:px-20">
             <div className="flex flex-col md:flex-row gap-16">
-                <aside className="w-full md:w-1/4 sticky top-20 self-start">
+                <aside className="w-full md:w-1/4 sticky top-20 self-start z-0">
                     <div className="space-y-4">
                         <div>
                             <h3 className="font-medium mb-2">Quản lý tài khoản</h3>
@@ -47,7 +47,7 @@ const MyAccountPage: React.FC = () => {
                     </div>
                 </aside>
 
-                <section className="flex-1">
+                <section className="flex-1 bg-white relative z-10">
                     {renderContent()}
                 </section>
             </div>

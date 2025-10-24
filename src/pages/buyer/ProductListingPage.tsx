@@ -97,7 +97,7 @@ const ProductListingPage: React.FC = () => {
 
     // 6. RENDER
     return (
-        <main className="container mx-auto px-4 py-8 lg:py-20 min-h-screen">
+        <main className="container mx-auto px-4 py-8 lg:px-10 lg:py-20 min-h-screen">
             <div className="flex flex-col md:flex-row gap-8">
                 <CategorySidebar
                     categories={listCategories}

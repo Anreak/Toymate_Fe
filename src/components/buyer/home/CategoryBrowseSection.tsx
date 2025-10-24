@@ -36,7 +36,7 @@ const CategoryBrowseSection: React.FC<CategoryBrowseSectionProps> = ({loading}) 
                     ))}
                 </div>
             )}
-            <hr className="mt-16"/>
+            <hr className="mt-16 bg-gray-300"/>
         </section>
     );
 };

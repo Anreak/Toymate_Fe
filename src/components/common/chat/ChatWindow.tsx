@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import {Avatar, Button, Empty, Form, Input} from 'antd';
 import type {IMessageResponse} from "../../../types/chat.type.ts";
 import {useSelector} from 'react-redux';
@@ -26,6 +26,24 @@ const ChatWindow: React.FC<ChatWindowProps> = ({messages, onSendMessage, partner
     const thisUserId = useSelector(getUserId);
     const [isMobile, setIsMobile] = useState<boolean>(false);
 
+    const scrollContainerRef = useRef<HTMLDivElement>(null);
+    const bottomRef = useRef<HTMLDivElement>(null);
+    useEffect(() => {
+        const container = scrollContainerRef.current;
+        if (!container) return;
+
+        const lastMessage = messages.length > 0 ? messages[messages.length - 1] : null;
+        const isMyLastMessage = lastMessage?.senderId === thisUserId;
+
+        const threshold = 100;
+        const isScrolledToBottom = container.scrollHeight - container.clientHeight <= container.scrollTop + threshold;
+
+        if (isMyLastMessage || isScrolledToBottom) {
+            bottomRef.current?.scrollIntoView({behavior: 'smooth'});
+        }
+
+    }, [messages, thisUserId]);
+
     useEffect(() => {
         const handleResize = () => {
             setIsMobile(window.innerWidth < 1024);
@@ -43,7 +61,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({messages, onSendMessage, partner
     };
 
     return (
-        <div className="flex flex-col h-full bg-white">
+        <div className="flex flex-col h-full bg-white min-h-0 overflow-hidden">
             <div className="p-4 border-b border-gray-200 font-semibold flex items-center gap-5">
                 {isMobile && activePartnerId && (
                     <button
@@ -53,7 +71,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({messages, onSendMessage, partner
                     </button>
                 )}<span className={'line-clamp-1'}>User {partnerId}</span>
             </div>
-            <div className="flex-1 p-6 overflow-y-auto bg-gray-50">
+            <div ref={scrollContainerRef} className="flex-1 p-6 overflow-y-auto overscroll-contain bg-gray-50">
                 {messages.length === 0 && <Empty description="Bắt đầu cuộc trò chuyện của bạn."/>}
 
                 <div className="space-y-4">
@@ -73,6 +91,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({messages, onSendMessage, partner
                         );
                     })}
                 </div>
+                <div ref={bottomRef}/>
             </div>
 
             <div className="p-4 border-t border-gray-200">

@@ -75,11 +75,12 @@ const ChatPage: React.FC = () => {
     };
 
     return (
-        <main className="container mx-auto p-2 md:p-4 min-h-screen py-10 lg:py-18">
+        <main className="container mx-auto min-h-[calc(100vh-5rem)]">
             <div
-                className="flex flex-col lg:flex-row border border-gray-200 rounded-lg h-full shadow-lg overflow-hidden">
+                className="flex flex-col lg:flex-row border border-gray-200 rounded-lg h-[calc(100vh-5rem)] shadow-lg overflow-hidden sticky top-20 min-h-0">
                 {(!isMobile || !activePartnerId) && (
-                    <aside className="w-full lg:w-1/3 border-r border-gray-200 bg-gray-50">
+                    <aside
+                        className="w-full lg:w-1/3 border-r border-gray-200 bg-gray-50 h-full min-h-0 overflow-y-auto">
                         <ConversationList
                             conversations={conversations}
                             activePartnerId={activePartnerId}
@@ -90,8 +91,7 @@ const ChatPage: React.FC = () => {
                 )}
 
                 {(activePartnerId || !isMobile) && (
-                    <section className="w-full lg:w-2/3 relative">
-
+                    <section className="w-full lg:w-2/3 relative h-full min-h-0">
                         {activePartnerId ? (
                             <ChatWindow
                                 activePartnerId={activePartnerId}

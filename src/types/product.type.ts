@@ -39,6 +39,7 @@ export interface IProductResponse {
     reviews: unknown[];
     seller: unknown | null;
     collections: unknown[];
+    categoryName: string
 }
 
 export interface ISellerProductSummary {
@@ -86,11 +87,11 @@ export interface IProductDetailSummaryResponse {
 }
 
 export interface ICreateProductRequest {
-        categoryId: number,
-        name: string,
-        description: string,
-        price: number,
-        weight: number,
-        isAvailable: boolean
+    categoryId: number,
+    name: string,
+    description: string,
+    price: number,
+    weight: number,
+    isAvailable: boolean
 }
 

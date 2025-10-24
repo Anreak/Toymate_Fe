@@ -50,8 +50,8 @@ const Header = () => {
     );
 
     return <header className="fixed top-0 z-50 w-full lg:px-20 h-20 flex border-b border-gray-200 bg-white">
-        <div className="container mx-auto px-6 py-2 flex justify-between items-center">
-            <Logo hasTitle/>
+        <div className="container mx-auto py-2 flex justify-between items-center">
+            <Logo/>
             <nav className="hidden md:flex items-center space-x-8 !leading-relaxed">
                 {navItems.map(navItem =>
                     <NavLink key={navItem.path} to={navItem.path} className={linkClass}>{navItem.name}</NavLink>

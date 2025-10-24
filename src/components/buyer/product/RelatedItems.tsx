@@ -1,7 +1,7 @@
 import type React from "react"
 import {FaArrowRight, FaBox} from "react-icons/fa"
 import type {IProductSummary} from "../../../types/product.type"
-import ProductCard from "../../common/ProductCard"
+import ProductCard from "./ProductCard.tsx"
 
 interface RelatedItemsProps {
     products: IProductSummary[]
