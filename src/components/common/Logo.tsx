@@ -7,7 +7,7 @@ interface LogoProps {
     hasTitle?: boolean;
 }
 
-const Logo: FC<LogoProps> = ({hasTitle}) => {
+const Logo: FC<LogoProps> = ({hasTitle = false}) => {
     return <Link to="/" className="flex items-center gap-2">
         <img src={logo} className={'w-20'}/>
         {hasTitle && <span

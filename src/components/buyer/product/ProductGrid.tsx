@@ -1,6 +1,6 @@
 import React from 'react';
 import type {IProductSummary} from "../../../types/product.type.ts";
-import ProductCard from "../../common/ProductCard.tsx";
+import ProductCard from "./ProductCard.tsx";
 import {Alert, Empty, Spin} from 'antd';
 
 interface ProductGridProps {

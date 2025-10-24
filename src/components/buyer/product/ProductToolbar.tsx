@@ -14,21 +14,21 @@ const ProductToolbar: React.FC<ProductToolbarProps> = ({onSearch, onSortChange})
         <div className="flex flex-col md:flex-row justify-between items-center mb-6 gap-4">
             <div className="w-full md:w-1/3">
                 <Search
-                    placeholder="Search product name..."
+                    placeholder="Tìm kiếm theo tên sản phẩm..."
                     onSearch={onSearch}
                     onChange={(e) => onSearch(e.target.value)}
-                    enterButton
+                    enterButton="Tìm"
                     allowClear
                 />
             </div>
             <div className="flex items-center gap-2">
-                <span>Sort By:</span>
-                <Select defaultValue="default" style={{width: 180}} onChange={onSortChange}>
-                    <Option value="default">Default</Option>
-                    <Option value="price-asc">Price: Low to High</Option>
-                    <Option value="price-desc">Price: High to Low</Option>
-                    <Option value="name-asc">Name: A to Z</Option>
-                    <Option value="name-desc">Name: Z to A</Option>
+                <span>Sắp xếp theo:</span>
+                <Select defaultValue="default" style={{width: 200}} onChange={onSortChange}>
+                    <Option value="default">Mặc định</Option>
+                    <Option value="price-asc">Giá: Thấp → Cao</Option>
+                    <Option value="price-desc">Giá: Cao → Thấp</Option>
+                    <Option value="name-asc">Tên: A → Z</Option>
+                    <Option value="name-desc">Tên: Z → A</Option>
                 </Select>
             </div>
         </div>

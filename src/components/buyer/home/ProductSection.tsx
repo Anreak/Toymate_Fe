@@ -1,6 +1,6 @@
 import React from 'react';
 // import SectionHeader from '../common/SectionHeader';
-import ProductCard from "../../common/ProductCard.tsx";
+import ProductCard from "../product/ProductCard.tsx";
 import {Empty, Spin} from 'antd';
 import type {IProductSummary} from "../../../types/product.type.ts";
 import {Link} from "react-router-dom";
@@ -36,7 +36,7 @@ const ProductSection: React.FC<ProductSectionProps> = ({products, loading}) => {
                     View All Products
                 </Link>
             </div>
-            <hr className="mt-16"/>
+            <hr className="mt-16 text-gray-200"/>
         </section>
     );
 };

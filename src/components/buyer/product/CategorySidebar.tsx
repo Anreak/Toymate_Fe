@@ -12,7 +12,7 @@ interface CategorySidebarProps {
 
 const CategorySidebar: React.FC<CategorySidebarProps> = ({categories, loading, activeCategoryId, onSelectCategory}) => {
     return (
-        <div className="md:w-1/4 pr-8">
+        <div className="md:w-1/4 pr-8 sticky top-25 self-start">
             <h2 className="text-xl font-bold mb-4">Categories</h2>
             {loading ? (
                 <Spin/>

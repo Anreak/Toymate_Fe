@@ -5,6 +5,7 @@ import type {ISellerOrder} from "../../types/order.type.ts";
 import {formatVND} from "../../utils/helpers.ts";
 import dayjs from 'dayjs';
 import RefundRequestModal from "../../components/buyer/order/RefundRequestModal.tsx";
+import ReviewModal from "../../components/buyer/order/ReviewModal.tsx";
 
 const StatusTag: React.FC<{ status: ISellerOrder['sellerOrderStatus'] }> = ({status}) => {
     const statusMap = {
@@ -26,6 +27,9 @@ const OrderHistoryPage: React.FC = () => {
     const [selectedOrderId, setSelectedOrderId] = useState<number | null>(null);
     const pageSize = 5;
 
+    const [isReviewModalOpen, setIsReviewModalOpen] = useState(false);
+    const [selectedProduct, setSelectedProduct] = useState<{ id: number; name: string } | null>(null);
+
     useEffect(() => {
         getOrderHistory().then();
     }, [getOrderHistory]);
@@ -33,6 +37,16 @@ const OrderHistoryPage: React.FC = () => {
     const startIndex = (currentPage - 1) * pageSize;
     const endIndex = startIndex + pageSize;
     const paginatedOrders = sellerOrders.slice(startIndex, endIndex);
+
+    const handleOpenReviewModal = (productId: number, productName: string) => {
+        setSelectedProduct({id: productId, name: productName});
+        setIsReviewModalOpen(true);
+    };
+
+    const handleCloseReviewModal = () => {
+        setIsReviewModalOpen(false);
+        setSelectedProduct(null);
+    };
 
     const handlePageChange = (page: number) => {
         setCurrentPage(page);
@@ -81,6 +95,14 @@ const OrderHistoryPage: React.FC = () => {
                                             </div>
                                             <div className="text-right">
                                                 <p className="font-medium">{formatVND(item.price)}</p>
+                                                {order.sellerOrderStatus === 'Completed' && (
+                                                    <Button
+                                                        size="small"
+                                                        onClick={() => handleOpenReviewModal(item.productId, item.productName)}
+                                                    >
+                                                        Viết đánh giá
+                                                    </Button>
+                                                )}
                                             </div>
                                         </div>
                                     ))}
@@ -146,6 +168,12 @@ const OrderHistoryPage: React.FC = () => {
                 status={'pending'}
                 onClose={() => setIsRefundModalOpen(false)}
                 orderId={selectedOrderId}
+            />
+            <ReviewModal
+                isOpen={isReviewModalOpen}
+                onClose={handleCloseReviewModal}
+                productId={selectedProduct?.id || null}
+                productName={selectedProduct?.name || ''}
             />
         </div>
     );

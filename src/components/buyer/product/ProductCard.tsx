@@ -1,13 +1,13 @@
 import {Avatar, notification, Rate} from 'antd';
 import {FaCartPlus, FaEye, FaHeart} from 'react-icons/fa';
 import {useNavigate} from 'react-router-dom';
-import {formatVND} from '../../utils/helpers';
-import type {IProductSummary} from '../../types/product.type';
+import {formatVND} from '../../../utils/helpers.ts';
+import type {IProductSummary} from '../../../types/product.type.ts';
 import {useSelector} from "react-redux";
-import {useCart} from "../../hooks/useCart.ts";
-import {isUserAuthenticated} from "../../store/reducers/auth.ts";
-import {getCart} from "../../store/reducers/cart.ts";
-import type {IUpdateCartRequest} from "../../types/cart.type.ts";
+import {useCart} from "../../../hooks/useCart.ts";
+import {isUserAuthenticated} from "../../../store/reducers/auth.ts";
+import {getCart} from "../../../store/reducers/cart.ts";
+import type {IUpdateCartRequest} from "../../../types/cart.type.ts";
 
 interface ProductCardProps {
     product: IProductSummary;

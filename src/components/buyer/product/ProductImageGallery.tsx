@@ -1,53 +1,72 @@
 import React, {useEffect, useState} from 'react';
-import {Image} from "antd"
+import {Image} from "antd";
 import clsx from 'clsx';
 
-interface Image {
+interface Img {
     id: number;
     imageUrl: string;
+    displayOrder?: number;
 }
 
 interface ProductImageGalleryProps {
-    images: Image[];
+    images: Img[];
 }
 
 const ProductImageGallery: React.FC<ProductImageGalleryProps> = ({images = []}) => {
+    const sorted = [...images].sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0));
     const [selectedImage, setSelectedImage] = useState<string | undefined>(undefined);
 
     useEffect(() => {
-        if (images.length > 0) {
-            setSelectedImage(images[0].imageUrl);
-        }
-    }, [images]);
+        if (sorted.length > 0) setSelectedImage(sorted[0].imageUrl);
+    }, [images]); // intentionally depend on original array
 
-    if (images.length === 0) {
-        return <div className="w-full lg:w-1/2 bg-gray-100 flex items-center justify-center aspect-square rounded"><p>No
-            Image Available</p></div>;
+    if (sorted.length === 0) {
+        return (
+            <div className="w-full lg:w-full bg-gray-100 flex items-center justify-center aspect-square rounded">
+                <p className="text-gray-500">Không có hình ảnh</p>
+            </div>
+        );
     }
 
     return (
-        <div className="w-full lg:w-1/2 flex flex-col-reverse md:flex-row gap-4">
+        <div className="w-full flex flex-col md:flex-row gap-4">
             {/* Thumbnails */}
-            <div className="flex md:flex-col gap-4 overflow-x-auto md:overflow-x-visible">
-                {images.map((image) => (
-                    <div
-                        key={image.id}
-                        onClick={() => setSelectedImage(image.imageUrl)}
-                        className={clsx(
-                            'bg-gray-100 rounded cursor-pointer flex-shrink-0 w-24 h-24 flex items-center justify-center overflow-hidden',
-                            'hover:border-yellow-500 border-2',
-                            selectedImage === image.imageUrl ? 'border-blue-500' : 'border-transparent'
-                        )}
-                    >
-                        <img src={image.imageUrl} alt="product thumbnail"
-                             className="object-cover"/>
-                    </div>
-                ))}
+            <div className="flex md:flex-col gap-3 overflow-x-auto md:overflow-x-visible max-md:pb-1">
+                {sorted.map((image) => {
+                    const active = selectedImage === image.imageUrl;
+                    return (
+                        <button
+                            key={image.id}
+                            onClick={() => setSelectedImage(image.imageUrl)}
+                            className={clsx(
+                                'rounded-lg flex-shrink-0 w-20 h-20 overflow-hidden border transition',
+                                active ? 'border-[#4f3f8b] ring-2 ring-[#3ea6c1]/40' : 'border-gray-200 hover:border-gray-300'
+                            )}
+                            aria-label="Xem ảnh"
+                        >
+                            {/* dùng <img> nhỏ cho thumb để nhanh */}
+                            <img
+                                src={image.imageUrl}
+                                alt="product thumbnail"
+                                className="object-cover w-full h-full"
+                                loading="lazy"
+                            />
+                        </button>
+                    );
+                })}
             </div>
 
-            {/* Main Image */}
-            <div className="bg-gray-100 rounded flex-1 flex items-center justify-center h-[300px] md:h-auto">
-                <Image src={selectedImage} alt="main product" className="max-w-full max-h-full object-contain"/>
+            {/* Main Image (aspect-square, preview on click) */}
+            <div className="bg-gray-50 rounded-xl flex-1 flex items-center justify-center">
+                <div className="w-full aspect-square">
+                    <Image
+                        src={selectedImage}
+                        alt="Ảnh sản phẩm"
+                        className="!object-cover !w-full !h-full !rounded-xl"
+                        preview={{mask: 'Nhấn để phóng to'}}
+                        rootClassName="w-full h-full"
+                    />
+                </div>
             </div>
         </div>
     );

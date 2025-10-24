@@ -10,12 +10,14 @@ import type {
 import {useCallback, useState} from "react";
 import {getErrorMessage} from "../utils/helpers.ts";
 import {notification} from "antd";
+import {useNavigate} from "react-router-dom";
 
 class ICreateOrderResponse {
 }
 
 export const useOrder = () => {
     const instance = useAxiosInstance()
+    const navigate = useNavigate()
     const [listOrder, setListOrder] = useState<IOrderResponse[]>([]);
     const [isLoading, setIsLoading] = useState<boolean>(false);
     const [orderCost, setOrderCost] = useState<IOrderCostResponse | null>(null);
@@ -50,11 +52,11 @@ export const useOrder = () => {
             return response.data.data;
         } catch (error) {
             getErrorMessage(error as AxiosError);
-            return null;
+            navigate("/cart")
         } finally {
             setIsLoading(false);
         }
-    }, [instance]);
+    }, [instance, navigate]);
 
     const placeOrder = useCallback(async (payload: ICreateOrderRequest) => {
         setIsLoading(true);
