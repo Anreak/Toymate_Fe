@@ -4,7 +4,7 @@ import type { ColumnsType } from "antd/es/table";
 import { useProducts } from "../../hooks/useProduct.ts";
 import type { IProductDetailSummary, IProductImage } from "../../types/product.type.ts";
 import Button from "../../components/common/Button.tsx";
-import { SearchOutlined } from "@ant-design/icons";
+import { SearchOutlined, DeleteOutlined } from "@ant-design/icons";
 
 const { Title } = Typography;
 const { Item } = Descriptions;
@@ -20,7 +20,8 @@ const ProductPage: React.FC = () => {
     const {
         allProducts,
         getAllProdcut,
-        getProductDetailById
+        getProductDetailById,
+        deleteProduct // Destructure hàm xóa từ hook
     } = useProducts();
 
     const [isDetailModalOpen, setIsDetailModalOpen] = useState(false);
@@ -52,6 +53,28 @@ const ProductPage: React.FC = () => {
         setIsDetailModalOpen(false);
         setDetailProductData(null);
     };
+
+    // HÀM XỬ LÝ XÓA SẢN PHẨM
+    const handleDelete = (id: number, name: string) => {
+        Modal.confirm({
+            title: 'Xác nhận xóa',
+            content: `Bạn có chắc chắn muốn xóa sản phẩm "${name}" (ID: ${id})?`,
+            okText: 'Xóa',
+            okType: 'danger',
+            cancelText: 'Hủy',
+            onOk: async () => {
+                setLoadingTable(true); // Hiển thị loading khi đang xóa
+                await deleteProduct(id);
+                // Sau khi xóa thành công, tải lại danh sách
+                await getAllProdcut();
+                setLoadingTable(false);
+            },
+            onCancel() {
+                // Hủy không làm gì cả
+            },
+        });
+    };
+
 
     const columns: ColumnsType<IProductDetailSummary> = [
         {
@@ -110,17 +133,29 @@ const ProductPage: React.FC = () => {
         {
             title: "Hành động",
             key: "action",
-            width: 120,
+            width: 180, // Tăng độ rộng cột Hành động
             align: 'center',
             render: (_, record) => (
-                <Button
-                    type="default"
-                    icon={<SearchOutlined />}
-                    onClick={() => handleViewDetail(record.id)}
-                    size="small"
-                >
-                    Chi tiết
-                </Button>
+                <Space size="small">
+                    <Button
+                        type="default"
+                        icon={<SearchOutlined />}
+                        onClick={() => handleViewDetail(record.id)}
+                        size="small"
+                    >
+                        Chi tiết
+                    </Button>
+                    <Button
+                        type="primary"
+                        danger
+                        icon={<DeleteOutlined />}
+                        onClick={() => handleDelete(record.id, record.name)}
+                        size="small"
+                        loading={loadingTable} // Tắt nút khi bảng đang loading
+                    >
+                        Xóa
+                    </Button>
+                </Space>
             ),
         },
     ];

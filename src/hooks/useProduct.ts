@@ -3,6 +3,7 @@ import { useAxiosInstance } from "./useAxiosInstance.tsx";
 import type { IProductResponse, IProductSummary, IProductDetailSummary, IProductDetailSummaryResponse } from "../types/product.type.ts";
 import type { AxiosError, AxiosResponse } from 'axios';
 import { getErrorMessage } from '../utils/helpers';
+import {notification} from "antd";
 
 export const useProducts = () => {
     const instance = useAxiosInstance();
@@ -54,6 +55,15 @@ export const useProducts = () => {
         }
     }, [instance])
 
+    const deleteProduct= async (id: number) => {
+        try {
+            await instance.delete(`/api/Product/${id}`)
+            notification.success({message: "Xoá mã giảm giá thành công!"});
+        } catch (error) {
+            getErrorMessage(error as AxiosError)
+        }
+    }
+
     return {
         product,
         products,
@@ -62,6 +72,7 @@ export const useProducts = () => {
         getListProducts,
         getProductById,
         getAllProdcut,
-        getProductDetailById
+        getProductDetailById,
+        deleteProduct
     };
 };

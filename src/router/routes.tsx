@@ -36,6 +36,7 @@ import SellerDetailPageOfAdmin from "../pages/admin/SellerDetailPageOfAdmin.tsx"
 import UserPage from "../pages/admin/UserPage.tsx";
 import ChatPage from "../pages/buyer/ChatPage.tsx";
 import ProductPage from "../pages/admin/ProductPage.tsx";
+import SupportTicketPage from "../pages/admin/SupportTicketPage.tsx";
 
 export const routes: RouteObject[] = [
     {
@@ -173,6 +174,10 @@ export const routes: RouteObject[] = [
                     {
                         path: "/admin/product",
                         element: <ProductPage/>
+                    },
+                    {
+                        path: "/admin/support-ticket",
+                        element: <SupportTicketPage/>
                     },
                 ]
             }
