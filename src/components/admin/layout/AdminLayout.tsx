@@ -3,31 +3,38 @@ import { Grid, Layout, Menu, theme } from "antd"
 import { Outlet, useLocation, useNavigate } from "react-router-dom"
 import Header from "./Header.jsx"
 import Logo from "../../common/Logo.tsx"
-import { LuLayoutDashboard } from "react-icons/lu";
+// import { LuLayoutDashboard } from "react-icons/lu";
 import { BiBook } from "react-icons/bi";
 import { FaUserCheck } from "react-icons/fa6";
+import { RiDiscountPercentLine, RiProductHuntLine } from "react-icons/ri";
+import { MdCategory } from "react-icons/md";
+import { AiOutlineTransaction } from "react-icons/ai";
+import { FaClipboardList, FaRegUser } from "react-icons/fa";
+import { LuTicket } from "react-icons/lu";
+
+
 
 const { Sider } = Layout
 const { useBreakpoint } = Grid
 
 const adminMenuItems = [
-    {
-        key: "1",
-        label: "DASHBOARD",
-        path: "/admin/dashboard",
-        icon: <LuLayoutDashboard size={20} />
-    },
+    // {
+    //     key: "1",
+    //     label: "DASHBOARD",
+    //     path: "/admin/dashboard",
+    //     icon: <LuLayoutDashboard size={20} />
+    // },
     {
         key: "2",
         label: "CATEGORY",
         path: "/admin/categories",
-        icon: <BiBook size={20} />
+        icon: <MdCategory size={20} />
     },
     {
         key: "3",
         label: "DISCOUNT",
         path: "/admin/discounts",
-        icon: <BiBook size={20} />
+        icon: <RiDiscountPercentLine size={20} />
     },
     {
         key: "4",
@@ -39,7 +46,7 @@ const adminMenuItems = [
         key: "5",
         label: "TRANSACTION",
         path: "/admin/transactions",
-        icon: <BiBook size={20} />
+        icon: <AiOutlineTransaction size={20} />
     },
     {
         key: "6",
@@ -51,25 +58,25 @@ const adminMenuItems = [
         key: "7",
         label: "BLACKLIST",
         path: "/admin/blacklistedenty",
-        icon: <BiBook size={20} />
+        icon: <FaClipboardList size={20} />
     },
     {
         key: "8",
         label: "USER",
         path: "/admin/users",
-        icon: <BiBook size={20} />
+        icon: <FaRegUser size={20} />
     },
     {
         key: "9",
         label: "PRODUCT",
         path: "/admin/product",
-        icon: <BiBook size={20} />
+        icon: <RiProductHuntLine size={20} />
     },
     {
         key: "10",
         label: "SUPPORT TICKET",
         path: "/admin/support-ticket",
-        icon: <BiBook size={20} />
+        icon: <LuTicket size={20} />
     },
 ]
 

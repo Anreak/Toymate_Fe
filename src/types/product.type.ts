@@ -75,6 +75,7 @@ export interface IProductDetailSummary {
     quantity: number;
     weight: number;
     isAvailable: boolean;
+    isBanned: boolean;
     images: IProductImage[];
 }
 

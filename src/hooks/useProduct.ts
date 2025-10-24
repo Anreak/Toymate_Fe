@@ -58,7 +58,7 @@ export const useProducts = () => {
     const deleteProduct= async (id: number) => {
         try {
             await instance.delete(`/api/Product/${id}`)
-            notification.success({message: "Xoá mã giảm giá thành công!"});
+            notification.success({message: "Vô hiệu hoá sản phẩm thành công!"});
         } catch (error) {
             getErrorMessage(error as AxiosError)
         }

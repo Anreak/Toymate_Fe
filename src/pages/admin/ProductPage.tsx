@@ -131,9 +131,21 @@ const ProductPage: React.FC = () => {
             )
         },
         {
+            title: "Cấm",
+            dataIndex: "isBanned",
+            key: "isBanned",
+            width: 120,
+            align: 'center',
+            render: (isBanned: boolean) => (
+                <Tag color={isBanned ? "red" : "green"}>
+                    {isBanned ? "Đã cấm" : "Không"}
+                </Tag>
+            )
+        },
+        {
             title: "Hành động",
             key: "action",
-            width: 180, // Tăng độ rộng cột Hành động
+            width: 180,
             align: 'center',
             render: (_, record) => (
                 <Space size="small">
@@ -205,6 +217,11 @@ const ProductPage: React.FC = () => {
                                 <Item label="Trạng thái" span={2}>
                                     <Tag color={detailProductData.isAvailable ? "green" : "red"}>
                                         {detailProductData.isAvailable ? "Đang bán" : "Ngừng bán"}
+                                    </Tag>
+                                </Item>
+                                <Item label="Cấm" span={2}>
+                                    <Tag color={detailProductData.isBanned ? "red" : "green"}>
+                                        {detailProductData.isBanned ? "Bị cấm" : "Không"}
                                     </Tag>
                                 </Item>
                                 <Item label="Mô tả" span={2}>
