@@ -81,6 +81,7 @@ const ProductDetailPage: React.FC = () => {
                 className="!mb-4"
                 items={[
                     {title: 'Sản phẩm'},
+                    {title: product.categoryName || 'Danh mục'},
                     {title: product.name},
                 ]}
             />
