@@ -20,6 +20,7 @@ const ProductCard: React.FC<ProductCardProps> = ({product}) => {
         : 0;
     const isAuthenticated = useSelector(isUserAuthenticated);
     const cart = useSelector(getCart)
+    console.log(cart)
     const {addToCart, updateCart} = useCart();
 
     const handleAddToCart = async () => {

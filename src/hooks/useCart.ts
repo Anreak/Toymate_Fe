@@ -17,7 +17,7 @@ export const useCart = () => {
         try {
             const response: AxiosResponse<{ data: ICartItem[] }> = await instance.get("/api/Shoppingcart");
             setCart(response.data.data);
-            dispatch(initCart(response.data.data));
+            dispatch(initCart(response.data.data || []));
         } catch (error) {
             getErrorMessage(error as AxiosError);
         } finally {
