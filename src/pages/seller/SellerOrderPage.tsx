@@ -91,14 +91,7 @@ const SellerOrderPage: React.FC = () => {
 
     // Table columns
     const columns: ColumnsType<ISellerOrder> = [
-        {
-            title: 'ID',
-            dataIndex: 'id',
-            key: 'id',
-            width: 70,
-            align: 'center',
-            render: (id) => `${id}`,
-        },
+
         {
             title: 'Mã theo dõi',
             dataIndex: 'trackingCode',

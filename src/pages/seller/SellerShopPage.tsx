@@ -98,9 +98,6 @@ const SellerShopPage: React.FC = () => {
             ) : (
               <div className="space-y-4">
                 <Descriptions bordered column={1}>
-                  <Descriptions.Item label="Seller ID">
-                    {sellerData?.id || 'N/A'}
-                  </Descriptions.Item>
                   <Descriptions.Item label="Tên cửa hàng">
                     <strong>{sellerData?.shopName || 'N/A'}</strong>
                   </Descriptions.Item>

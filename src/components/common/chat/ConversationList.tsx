@@ -37,6 +37,8 @@ const ConversationList: React.FC<ConversationListProps> = ({
               dataSource={conversations}
               renderItem={item => {
                   const partnerId = item.user1Id === thisUserId ? item.user2Id : item.user1Id;
+                  const partnerName = item.user1Id === thisUserId ? item.user2Name : item.user1Name;
+                  const firstLetter = partnerName.charAt(0).toUpperCase();
                   return (
                       <List.Item
                           onClick={() => onSelectPartner(partnerId)}
@@ -46,8 +48,8 @@ const ConversationList: React.FC<ConversationListProps> = ({
                           )}
                       >
                           <List.Item.Meta
-                              avatar={<Avatar size={48}>{`User ${partnerId.substring(0, 4)}`}</Avatar>}
-                              title={<Text strong>{`User ${partnerId}`}</Text>}
+                              avatar={<Avatar size={48}>{firstLetter}</Avatar>}
+                              title={<Text strong>{partnerName}</Text>}
                           />
                           <Text type="secondary"
                                 className="text-xs self-start">{dayjs.utc(item.lastUpdated).tz().fromNow()}

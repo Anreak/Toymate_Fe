@@ -160,7 +160,7 @@ const SellerShopDetailPage: React.FC = () => {
     }
   };
 
-  const tabItems = [
+  const baseTabItems = [
     {
       key: '1',
       label: (
@@ -363,110 +363,119 @@ const SellerShopDetailPage: React.FC = () => {
         </div>
       ),
     },
-    {
-      key: '4',
-      label: (
-        <span>
-          <IdcardOutlined />
-          <span className="ml-2">Căn cước công dân</span>
-        </span>
-      ),
-      children: (
-        <div className="space-y-6">
-          {/* Upload mặt trước CCCD */}
-          <Card title="Upload Mặt trước CCCD" variant="borderless">
-            <div className="space-y-4">
-              <p className="text-gray-600">
-                Vui lòng upload mặt trước căn cước công dân của bạn để xác minh danh tính. 
-                Chấp nhận các định dạng: JPG, PNG
-              </p>
-              <Upload
-                fileList={fileList}
-                onChange={({fileList}) => setFileList(fileList)}
-                beforeUpload={() => false}
-                maxCount={1}
-                accept="image/*"
-                listType="picture-card"
-              >
-                <div className="flex flex-col items-center">
-                  <UploadOutlined style={{fontSize: '32px'}} />
-                  <div className="mt-2">Chọn file mặt trước</div>
-                </div>
-              </Upload>
-              <div className="flex justify-end">
-                <Button 
-                  type="primary" 
-                  size="large" 
-                  icon={<UploadOutlined />}
-                  onClick={handleFrontUpload}
-                  disabled={fileList.length === 0}
-                  loading={isUploading}
-                >
-                  {isUploading ? 'Đang upload...' : 'Upload Mặt trước'}
-                </Button>
-              </div>
-            </div>
-          </Card>
-
-          {/* Upload mặt sau CCCD */}
-          <Card title="Upload Mặt sau CCCD" variant="borderless">
-            <div className="space-y-4">
-              <p className="text-gray-600">
-                Vui lòng upload mặt sau căn cước công dân của bạn để hoàn tất xác minh danh tính. 
-                Chấp nhận các định dạng: JPG, PNG
-              </p>
-              <Upload
-                fileList={backFileList}
-                onChange={({fileList}) => setBackFileList(fileList)}
-                beforeUpload={() => false}
-                maxCount={1}
-                accept="image/*"
-                listType="picture-card"
-              >
-                <div className="flex flex-col items-center">
-                  <UploadOutlined style={{fontSize: '32px'}} />
-                  <div className="mt-2">Chọn file mặt sau</div>
-                </div>
-              </Upload>
-              <div className="flex justify-end">
-                <Button 
-                  type="primary" 
-                  size="large" 
-                  icon={<UploadOutlined />}
-                  onClick={handleBackUpload}
-                  disabled={backFileList.length === 0}
-                  loading={isUploading}
-                >
-                  {isUploading ? 'Đang upload...' : 'Upload Mặt sau'}
-                </Button>
-              </div>
-            </div>
-          </Card>
-        </div>
-      ),
-    },
-    {
-      key: '5',
-      label: (
-        <span>
-          <SendOutlined />
-          <span className="ml-2">Gửi yêu cầu xác thực</span>
-        </span>
-      ),
-      children: (
-        <div className="text-center py-8">
-          <Button 
-            type="primary" 
-            size="large"
-            icon={<SendOutlined />}
-            onClick={sendVerificationRequest}
-          >
-            Gửi yêu cầu xác thực
-          </Button>
-        </div>
-      ),
-    },
   ];
+
+  // Tab "Căn cước công dân" - chỉ hiển thị khi seller chưa xác minh (isVerified === 0)
+  const citizenIdTab = {
+    key: '4',
+    label: (
+      <span>
+        <IdcardOutlined />
+        <span className="ml-2">Căn cước công dân</span>
+      </span>
+    ),
+    children: (
+      <div className="space-y-6">
+        {/* Upload mặt trước CCCD */}
+        <Card title="Upload Mặt trước CCCD" variant="borderless">
+          <div className="space-y-4">
+            <p className="text-gray-600">
+              Vui lòng upload mặt trước căn cước công dân của bạn để xác minh danh tính. 
+              Chấp nhận các định dạng: JPG, PNG
+            </p>
+            <Upload
+              fileList={fileList}
+              onChange={({fileList}) => setFileList(fileList)}
+              beforeUpload={() => false}
+              maxCount={1}
+              accept="image/*"
+              listType="picture-card"
+            >
+              <div className="flex flex-col items-center">
+                <UploadOutlined style={{fontSize: '32px'}} />
+                <div className="mt-2">Chọn file mặt trước</div>
+              </div>
+            </Upload>
+            <div className="flex justify-end">
+              <Button 
+                type="primary" 
+                size="large" 
+                icon={<UploadOutlined />}
+                onClick={handleFrontUpload}
+                disabled={fileList.length === 0}
+                loading={isUploading}
+              >
+                {isUploading ? 'Đang upload...' : 'Upload Mặt trước'}
+              </Button>
+            </div>
+          </div>
+        </Card>
+
+        {/* Upload mặt sau CCCD */}
+        <Card title="Upload Mặt sau CCCD" variant="borderless">
+          <div className="space-y-4">
+            <p className="text-gray-600">
+              Vui lòng upload mặt sau căn cước công dân của bạn để hoàn tất xác minh danh tính. 
+              Chấp nhận các định dạng: JPG, PNG
+            </p>
+            <Upload
+              fileList={backFileList}
+              onChange={({fileList}) => setBackFileList(fileList)}
+              beforeUpload={() => false}
+              maxCount={1}
+              accept="image/*"
+              listType="picture-card"
+            >
+              <div className="flex flex-col items-center">
+                <UploadOutlined style={{fontSize: '32px'}} />
+                <div className="mt-2">Chọn file mặt sau</div>
+              </div>
+            </Upload>
+            <div className="flex justify-end">
+              <Button 
+                type="primary" 
+                size="large" 
+                icon={<UploadOutlined />}
+                onClick={handleBackUpload}
+                disabled={backFileList.length === 0}
+                loading={isUploading}
+              >
+                {isUploading ? 'Đang upload...' : 'Upload Mặt sau'}
+              </Button>
+            </div>
+          </div>
+        </Card>
+      </div>
+    ),
+  };
+
+  // Tab "Gửi yêu cầu xác thực" - chỉ hiển thị khi seller chưa xác minh (isVerified === 0)
+  const verificationTab = {
+    key: '5',
+    label: (
+      <span>
+        <SendOutlined />
+        <span className="ml-2">Gửi yêu cầu xác thực</span>
+      </span>
+    ),
+    children: (
+      <div className="text-center py-8">
+        <Button 
+          type="primary" 
+          size="large"
+          icon={<SendOutlined />}
+          onClick={sendVerificationRequest}
+        >
+          Gửi yêu cầu xác thực
+        </Button>
+      </div>
+    ),
+  };
+
+  // Chỉ hiển thị tab CCCD và tab "Gửi yêu cầu xác thực" khi seller chưa xác minh (isVerified === 0)
+  const tabItems = seller?.data?.isVerified === 0 
+    ? [...baseTabItems, citizenIdTab, verificationTab] 
+    : baseTabItems;
 
   return (
     <div className="p-6">

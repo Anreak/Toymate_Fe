@@ -89,6 +89,7 @@ export interface ICreateProductRequest {
     description: string,
     price: number,
     weight: number,
+    quantity: number,
     isAvailable: boolean
 }
 

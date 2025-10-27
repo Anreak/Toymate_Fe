@@ -44,6 +44,7 @@ const SellerProductPage: React.FC = () => {
         description: values.description || '',
         price: values.price,
         weight: values.weight || 0,
+        quantity: values.quantity || 0,
         isAvailable: values.isAvailable || true,
       });
       setCreateModalOpen(false);
@@ -62,6 +63,7 @@ const SellerProductPage: React.FC = () => {
       price: record.price,
       categoryId: record.categoryId,
       weight: record.weight,
+      quantity: record.quantity,
       isAvailable: record.isAvailable,
     });
     setEditModalOpen(true);
@@ -122,13 +124,6 @@ const SellerProductPage: React.FC = () => {
 
   // Table columns
   const columns: ColumnsType<ISellerProductSummary> = [
-    {
-      title: 'ID',
-      dataIndex: 'id',
-      key: 'id',
-      width: 60,
-      align: 'center',
-    },
     {
       title: 'Tên Sản Phẩm',
       dataIndex: 'name',
@@ -322,15 +317,28 @@ const SellerProductPage: React.FC = () => {
               </Form.Item>
             </Col>
             <Col xs={24} md={12}>
-              <Form.Item label="Cân Nặng (kg)" name="weight">
-                <InputNumber min={0} step={0.1} className="w-full" placeholder="0" />
+              <Form.Item 
+                label="Số Lượng" 
+                name="quantity"
+                rules={[{ required: true, message: 'Vui lòng nhập số lượng' }]}
+              >
+                <InputNumber min={0} className="w-full" placeholder="0" />
               </Form.Item>
             </Col>
           </Row>
 
-          <Form.Item label="Còn Bán" name="isAvailable" valuePropName="checked" initialValue={true}>
-            <Switch />
-          </Form.Item>
+          <Row gutter={16}>
+            <Col xs={24} md={12}>
+              <Form.Item label="Cân Nặng (kg)" name="weight">
+                <InputNumber min={0} step={0.1} className="w-full" placeholder="0" />
+              </Form.Item>
+            </Col>
+            <Col xs={24} md={12}>
+              <Form.Item label="Còn Bán" name="isAvailable" valuePropName="checked" initialValue={true}>
+                <Switch />
+              </Form.Item>
+            </Col>
+          </Row>
         </Form>
       </Modal>
 
@@ -385,15 +393,28 @@ const SellerProductPage: React.FC = () => {
               </Form.Item>
             </Col>
             <Col xs={24} md={12}>
-              <Form.Item label="Cân Nặng (kg)" name="weight">
-                <InputNumber min={0} step={0.1} className="w-full" placeholder="0" />
+              <Form.Item 
+                label="Số Lượng" 
+                name="quantity"
+                rules={[{ required: true, message: 'Vui lòng nhập số lượng' }]}
+              >
+                <InputNumber min={0} className="w-full" placeholder="0" />
               </Form.Item>
             </Col>
           </Row>
 
-          <Form.Item label="Còn Bán" name="isAvailable" valuePropName="checked">
-            <Switch />
-          </Form.Item>
+          <Row gutter={16}>
+            <Col xs={24} md={12}>
+              <Form.Item label="Cân Nặng (kg)" name="weight">
+                <InputNumber min={0} step={0.1} className="w-full" placeholder="0" />
+              </Form.Item>
+            </Col>
+            <Col xs={24} md={12}>
+              <Form.Item label="Còn Bán" name="isAvailable" valuePropName="checked">
+                <Switch />
+              </Form.Item>
+            </Col>
+          </Row>
         </Form>
       </Modal>
 
