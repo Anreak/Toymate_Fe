@@ -3,7 +3,6 @@ import { useAxiosInstance } from "./useAxiosInstance.tsx";
 import type { IProductResponse, IProductSummary, IProductDetailSummary, IProductDetailSummaryResponse } from "../types/product.type.ts";
 import type { AxiosError, AxiosResponse } from 'axios';
 import { getErrorMessage } from '../utils/helpers';
-import {notification} from "antd";
 
 export const useProducts = () => {
     const instance = useAxiosInstance();
