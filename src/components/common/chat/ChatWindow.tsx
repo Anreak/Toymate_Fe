@@ -1,6 +1,6 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {Avatar, Button, Empty, Form, Input} from 'antd';
-import type {IMessageResponse} from "../../../types/chat.type.ts";
+import type {IMessageResponse, IConversation} from "../../../types/chat.type.ts";
 import {useSelector} from 'react-redux';
 import {getUserId} from "../../../store/reducers/auth.ts";
 import clsx from 'clsx';
@@ -19,12 +19,21 @@ interface ChatWindowProps {
     partnerId: string | null;
     activePartnerId: string | null;
     onBackToList: () => void
+    conversations: IConversation[];
 }
 
-const ChatWindow: React.FC<ChatWindowProps> = ({messages, onSendMessage, partnerId, activePartnerId, onBackToList}) => {
+const ChatWindow: React.FC<ChatWindowProps> = ({messages, onSendMessage, partnerId, activePartnerId, onBackToList, conversations}) => {
     const [form] = Form.useForm();
     const thisUserId = useSelector(getUserId);
     const [isMobile, setIsMobile] = useState<boolean>(false);
+    
+    // Get partner name from conversations
+    const conversation = conversations.find(
+        conv => conv.user1Id === partnerId || conv.user2Id === partnerId
+    );
+    const partnerName = conversation 
+        ? (conversation.user1Id === partnerId ? conversation.user1Name : conversation.user2Name)
+        : null;
 
     const scrollContainerRef = useRef<HTMLDivElement>(null);
     const bottomRef = useRef<HTMLDivElement>(null);
@@ -69,7 +78,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({messages, onSendMessage, partner
                     >
                         <IoMdArrowBack/>
                     </button>
-                )}<span className={'line-clamp-1'}>User {partnerId}</span>
+                )}<span className={'line-clamp-1'}>{partnerName || `User ${partnerId}`}</span>
             </div>
             <div ref={scrollContainerRef} className="flex-1 p-6 overflow-y-auto overscroll-contain bg-gray-50">
                 {messages.length === 0 && <Empty description="Bắt đầu cuộc trò chuyện của bạn."/>}

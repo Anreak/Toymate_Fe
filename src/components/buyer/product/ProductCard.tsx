@@ -1,5 +1,5 @@
 import {Avatar, notification, Rate} from 'antd';
-import {FaCartPlus, FaEye, FaHeart} from 'react-icons/fa';
+import {FaCartPlus, FaEye} from 'react-icons/fa';
 import {useNavigate} from 'react-router-dom';
 import {formatVND} from '../../../utils/helpers.ts';
 import type {IProductSummary} from '../../../types/product.type.ts';
@@ -20,6 +20,7 @@ const ProductCard: React.FC<ProductCardProps> = ({product}) => {
         : 0;
     const isAuthenticated = useSelector(isUserAuthenticated);
     const cart = useSelector(getCart)
+    console.log(cart)
     const {addToCart, updateCart} = useCart();
 
     const handleAddToCart = async () => {
@@ -57,6 +58,7 @@ const ProductCard: React.FC<ProductCardProps> = ({product}) => {
             <div
                 className="relative bg-gray-100 rounded overflow-hidden mb-4 aspect-square flex items-center justify-center">
                 <Avatar
+                    onClick={() => navigate(`/products/${product.id}`)}
                     shape="square"
                     src={productImage}
                     style={{fontSize: 14, backgroundColor: '#e5e7eb', color: '#4b5563', width: '100%', height: '100%'}}
@@ -71,12 +73,7 @@ const ProductCard: React.FC<ProductCardProps> = ({product}) => {
                 )}
 
                 <div className="absolute top-3 right-3 flex flex-col gap-2">
-                    <button
-                        className="bg-white rounded-full p-2 hover:bg-yellow-300 hover:text-white transition-colors"
-                        aria-label="Thêm vào yêu thích"
-                    >
-                        <FaHeart/>
-                    </button>
+
                     <button
                         onClick={() => navigate(`/products/${product.id}`)}
                         className="bg-white rounded-full p-2 hover:bg-yellow-300 hover:text-white transition-colors"

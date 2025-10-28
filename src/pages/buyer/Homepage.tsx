@@ -2,6 +2,9 @@ import React, {useEffect} from 'react';
 import {useProducts} from "../../hooks/useProduct.ts";
 import ProductSection from "../../components/buyer/home/ProductSection.tsx";
 import CategoryBrowseSection from "../../components/buyer/home/CategoryBrowseSection.tsx";
+import BannerCarousel from "../../components/buyer/home/BannerCarousel.tsx";
+import TestimonialSection from "../../components/buyer/home/TestimonialSection.tsx";
+import ProductSlider from "../../components/buyer/home/ProductSlider.tsx";
 // import Services from '../components/home/Services';
 
 const HomePage: React.FC = () => {
@@ -13,18 +16,30 @@ const HomePage: React.FC = () => {
     }, []);
 
     return (
-        <main className="max-w-screen-xl mx-auto px-4">
-            <ProductSection
-                products={products.slice(0, 3)}
+        <>
+            <BannerCarousel />
+            
+
+            
+            <main className="max-w-screen-xl mx-auto px-4">
+                <ProductSection
+                    products={products.slice(0, 3)}
+                    loading={productsLoading}
+                />
+                <TestimonialSection />
+                
+            <ProductSlider 
+                products={products}
                 loading={productsLoading}
+                title="SẢN PHẨM NỔI BẬT"
+                subtitle=""
             />
+                <CategoryBrowseSection
+                    loading={false}
+                />
 
-            <CategoryBrowseSection
-                loading={false}
-            />
-
-            {/*<Services/>*/}
-        </main>
+            </main>
+        </>
     );
 };
 

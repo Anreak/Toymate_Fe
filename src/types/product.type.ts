@@ -23,7 +23,9 @@ export interface IProductImage {
 export interface IProductResponse {
     id: number;
     sellerId: number;
+    sellerName: string
     categoryId: number;
+    categoryName: string
     name: string;
     description: string;
     weight: number;
@@ -32,14 +34,9 @@ export interface IProductResponse {
     quantity: number;
     createdAt: string;
     isAvailable: boolean;
-    cartitems: unknown[];
-    category: unknown | null;
-    orderitems: unknown[];
     images: IProductImage[];
-    reviews: unknown[];
-    seller: unknown | null;
+    isBanned: boolean
     collections: unknown[];
-    categoryName: string
 }
 
 export interface ISellerProductSummary {
@@ -92,6 +89,7 @@ export interface ICreateProductRequest {
     description: string,
     price: number,
     weight: number,
+    quantity: number,
     isAvailable: boolean
 }
 

@@ -99,6 +99,7 @@ const ChatPage: React.FC = () => {
                                 onSendMessage={handleSendMessage}
                                 partnerId={activePartnerId}
                                 onBackToList={handleBackToList}
+                                conversations={conversations}
                             />
                         ) : (
                             !isMobile && (
