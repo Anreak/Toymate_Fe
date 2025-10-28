@@ -38,65 +38,71 @@ const ResetPasswordPage: React.FC = () => {
         }
     };
 
+    // Trường hợp link không hợp lệ hoặc đã hết hạn
     if (!token || !userId) {
         return (
             <div className="flex justify-center items-center min-h-screen bg-gray-100">
                 <Result
                     status="error"
-                    title="Invalid Link"
-                    subTitle="The password reset link is invalid or has expired."
-                    extra={<Button type="primary" onClick={() => navigate("/forgot-password")}>Request a new
-                        link</Button>}
+                    title="Liên kết không hợp lệ"
+                    subTitle="Liên kết đặt lại mật khẩu của bạn không hợp lệ hoặc đã hết hạn."
+                    extra={
+                        <Button type="primary" onClick={() => navigate("/forgot-password")}>
+                            Gửi yêu cầu mới
+                        </Button>
+                    }
                 />
             </div>
         );
     }
 
+    // Khi đổi mật khẩu thành công
     if (isSuccess) {
         return (
             <div className="flex justify-center items-center min-h-screen bg-gray-100">
                 <Result
                     status="success"
-                    title="Password Reset Successfully!"
-                    subTitle="You will be redirected to the login page shortly."
+                    title="Đặt lại mật khẩu thành công!"
+                    subTitle="Bạn sẽ được chuyển hướng đến trang đăng nhập trong giây lát."
                 />
             </div>
         );
     }
 
+    // Giao diện nhập mật khẩu mới
     return (
         <div className="flex justify-center items-center min-h-screen bg-gray-100">
             <Card className="w-full max-w-md shadow-lg">
-                <Title level={2} className="text-center">Reset Your Password</Title>
+                <Title level={2} className="text-center">Đặt lại mật khẩu</Title>
                 <Form name="reset_password" onFinish={onFinish}>
                     <Form.Item
                         name="newPassword"
-                        rules={[{required: true, message: 'Please input your new password!'}]}
+                        rules={[{required: true, message: 'Vui lòng nhập mật khẩu mới!'}]}
                         hasFeedback
                     >
-                        <Input.Password prefix={<LockOutlined/>} placeholder="New Password"/>
+                        <Input.Password prefix={<LockOutlined/>} placeholder="Mật khẩu mới"/>
                     </Form.Item>
                     <Form.Item
                         name="confirm"
                         dependencies={['newPassword']}
                         hasFeedback
                         rules={[
-                            {required: true, message: 'Please confirm your new password!'},
+                            {required: true, message: 'Vui lòng xác nhận mật khẩu mới!'},
                             ({getFieldValue}) => ({
                                 validator(_, value) {
                                     if (!value || getFieldValue('newPassword') === value) {
                                         return Promise.resolve();
                                     }
-                                    return Promise.reject(new Error('The two passwords that you entered do not match!'));
+                                    return Promise.reject(new Error('Hai mật khẩu bạn nhập không trùng khớp!'));
                                 },
                             }),
                         ]}
                     >
-                        <Input.Password prefix={<LockOutlined/>} placeholder="Confirm New Password"/>
+                        <Input.Password prefix={<LockOutlined/>} placeholder="Xác nhận mật khẩu mới"/>
                     </Form.Item>
                     <Form.Item>
                         <Button type="primary" htmlType="submit" loading={isLoading} className="w-full">
-                            Reset Password
+                            Xác nhận đặt lại mật khẩu
                         </Button>
                     </Form.Item>
                 </Form>
