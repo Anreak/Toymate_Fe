@@ -3,6 +3,7 @@ import Button from "../../components/common/Button.tsx";
 import Input from "../../components/common/Input.tsx";
 import {Form} from "antd";
 import {useAuth} from "../../hooks/useAuth.ts";
+import {Link} from "react-router-dom";
 
 const LoginPage = () => {
     const [form] = Form.useForm();
@@ -70,12 +71,12 @@ const LoginPage = () => {
                                 <span className={'font-medium'}>{isLoading ? "Đang đăng nhập..." : "Đăng nhập"}</span>
                             </Button>
 
-                            <a
-                                href="#"
+                            <Link
+                                to={'/forgot-password'}
                                 className="text-sm text-secondary hover:underline hover:text-primary"
                             >
                                 Quên mật khẩu?
-                            </a>
+                            </Link>
                         </div>
                     </Form>
                 </div>
