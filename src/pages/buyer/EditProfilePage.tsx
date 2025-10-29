@@ -34,12 +34,12 @@ const EditProfilePage: React.FC = () => {
     }, [getUserProfile, profileForm]);
 
     const onFinishProfile = async (values: {
-        username: string,
+        userName: string,
         email: string,
         phoneNumber: string
     }) => {
         const payload: IUpdateProfileRequest = {
-            username: values.username,
+            username: values.userName,
             email: values.email,
             phoneNumber: values.phoneNumber,
         };
