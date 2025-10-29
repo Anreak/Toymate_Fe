@@ -25,18 +25,6 @@ export const useCart = () => {
         }
     }, [dispatch, instance]);
 
-    const addToCart = useCallback(async (payload: IAddToCartRequest) => {
-        setIsLoading(true);
-        try {
-            await instance.post("/api/Shoppingcart", payload);
-            await getCart();
-        } catch (error) {
-            getErrorMessage(error as AxiosError);
-        } finally {
-            setIsLoading(false);
-        }
-    }, [getCart, instance]);
-
     const updateCart = useCallback(async (payload: IUpdateCartRequest) => {
         setIsLoading(true);
         try {
@@ -48,6 +36,20 @@ export const useCart = () => {
             setIsLoading(false);
         }
     }, [getCart, instance]);
+
+    const addToCart = useCallback(async (payload: IAddToCartRequest) => {
+        setIsLoading(true);
+        try {
+            await instance.post("/api/Shoppingcart", payload);
+            await getCart();
+        } catch (error) {
+            console.log(error);
+            await updateCart(payload);
+        } finally {
+            setIsLoading(false);
+        }
+    }, [getCart, instance, updateCart]);
+
 
     return {cart, isLoading, getCart, addToCart, updateCart};
 };

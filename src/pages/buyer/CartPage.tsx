@@ -24,19 +24,20 @@ const CartPage: React.FC = () => {
     }, [cartItems]);
 
     const handleQuantityChange = (productId: number, newQuantity: number) => {
-        setLocalCartItems((currentItems) =>
-            currentItems.map((item) =>
-                item.productId === productId
-                    ? {...item, quantity: Math.max(1, newQuantity)}
-                    : item
-            )
+        const updatedItems = localCartItems.map((item) =>
+            item.productId === productId
+                ? {...item, quantity: Math.max(1, newQuantity)}
+                : item
         );
+        setLocalCartItems(updatedItems);
     };
 
-    const handleRemoveItem = (productId: number) => {
-        setLocalCartItems((currentItems) =>
-            currentItems.filter((item) => item.productId !== productId)
-        );
+    const handleRemoveItem = async (productId: number) => {
+        const updatedItems = localCartItems.filter((item) => item.productId !== productId);
+        setLocalCartItems(updatedItems);
+
+        await updateCart({cartItems: updatedItems});
+        notification.success({message: "Đã xóa sản phẩm khỏi giỏ hàng!"});
     };
 
     const handleUpdateCart = async () => {

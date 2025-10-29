@@ -59,6 +59,7 @@ export interface IOrderItem {
     price: number;
     quantity: number;
     totalPrice: number;
+    imageUrl: string;
 }
 
 export interface ISellerOrder {

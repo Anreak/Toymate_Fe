@@ -6,6 +6,7 @@ import {formatVND} from "../../utils/helpers.ts";
 import dayjs from 'dayjs';
 import RefundRequestModal from "../../components/buyer/order/RefundRequestModal.tsx";
 import ReviewModal from "../../components/buyer/order/ReviewModal.tsx";
+import OrderDetailModal from "../../components/buyer/order/OrderDetailModal.tsx";
 
 const StatusTag: React.FC<{ status: ISellerOrder['sellerOrderStatus'] }> = ({status}) => {
     const statusMap = {
@@ -21,7 +22,7 @@ const StatusTag: React.FC<{ status: ISellerOrder['sellerOrderStatus'] }> = ({sta
 
 
 const OrderHistoryPage: React.FC = () => {
-    const {sellerOrders, isLoading, getOrderHistory, getOrderDetail} = useOrder();
+    const {sellerOrders, isLoading, getOrderHistory} = useOrder();
     const [currentPage, setCurrentPage] = useState(1);
     const [isRefundModalOpen, setIsRefundModalOpen] = useState(false);
     const [selectedOrderId, setSelectedOrderId] = useState<number | null>(null);
@@ -29,6 +30,8 @@ const OrderHistoryPage: React.FC = () => {
 
     const [isReviewModalOpen, setIsReviewModalOpen] = useState(false);
     const [selectedProduct, setSelectedProduct] = useState<{ id: number; name: string } | null>(null);
+    const [isDetailModalOpen, setIsDetailModalOpen] = useState(false);
+    const [selectedOrder, setSelectedOrder] = useState<ISellerOrder | null>(null);
 
     useEffect(() => {
         getOrderHistory().then();
@@ -37,6 +40,11 @@ const OrderHistoryPage: React.FC = () => {
     const startIndex = (currentPage - 1) * pageSize;
     const endIndex = startIndex + pageSize;
     const paginatedOrders = sellerOrders.slice(startIndex, endIndex);
+
+    const handleOpenDetailModal = (order: ISellerOrder) => {
+        setSelectedOrder(order);
+        setIsDetailModalOpen(true);
+    };
 
     const handleOpenReviewModal = (productId: number, productName: string) => {
         setSelectedProduct({id: productId, name: productName});
@@ -86,7 +94,7 @@ const OrderHistoryPage: React.FC = () => {
                                 <div className="space-y-4">
                                     {order?.orderItems && order?.orderItems.map(item => (
                                         <div key={item.id} className="flex items-center gap-4">
-                                            <Avatar shape="square" size={64}>
+                                            <Avatar shape="square" size={64} src={item.imageUrl}>
                                                 {item.productName.charAt(0)}
                                             </Avatar>
                                             <div className="flex-1">
@@ -137,10 +145,7 @@ const OrderHistoryPage: React.FC = () => {
                                             {order.sellerOrderStatus === 'Completed' && (
                                                 <Button>Viết đánh giá</Button>
                                             )}
-                                            <Button type="primary" onClick={() => {
-                                                getOrderDetail(order.id);
-                                                // navigate(`/order/${order.id}`)
-                                            }}>
+                                            <Button type="primary" onClick={() => handleOpenDetailModal(order)}>
                                                 Xem chi tiết
                                             </Button>
                                         </div>
@@ -174,6 +179,11 @@ const OrderHistoryPage: React.FC = () => {
                 onClose={handleCloseReviewModal}
                 productId={selectedProduct?.id || null}
                 productName={selectedProduct?.name || ''}
+            />
+            <OrderDetailModal
+                isOpen={isDetailModalOpen}
+                onClose={() => setIsDetailModalOpen(false)}
+                order={selectedOrder}
             />
         </div>
     );

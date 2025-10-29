@@ -208,7 +208,7 @@ const ProductInfo: React.FC<ProductInfoProps> = ({product, averageRating = 0, to
                 <div className="p-4 flex items-center gap-4 border-b sm:border-b-0 sm:border-r">
                     <FaTruck className="text-2xl"/>
                     <div>
-                        <p className="font-medium">Giao hàng</p>
+                        <p className="font-medium">Mua ngay</p>
                         <p className="text-xs text-gray-500">Phí ship tính theo địa chỉ và khối lượng</p>
                     </div>
                 </div>
