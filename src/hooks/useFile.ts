@@ -74,5 +74,14 @@ export const useFile = () => {
         }
     };
 
-    return {uploadFrontVerificationRequestFile, uploadBackVerificationRequestFile, isUploading, uploadProductImage};
+    const deleteProductImage = async(id: number) =>{
+        try {
+            await instance.delete(`/api/Product/upload/${id}`);
+        } catch (error) {
+            getErrorMessage(error as AxiosError);
+            throw error;
+        }
+    }
+
+    return {uploadFrontVerificationRequestFile, uploadBackVerificationRequestFile, isUploading, uploadProductImage, deleteProductImage};
 };
