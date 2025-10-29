@@ -8,11 +8,15 @@ import type { ISellerData } from '../../types/seller.type.ts';
 const VerifySellerPage: React.FC = () => {
     const { sellers, loading, totalItems, currentPage, getAllSellers } = useVerifySeller();
     const navigate = useNavigate();
+
     const [pageSize, setPageSize] = useState<number>(10);
 
     useEffect(() => {
-        getAllSellers(1, pageSize, undefined);
-    }, [pageSize, getAllSellers]);
+        if (sellers.length === 0 && !loading) {
+            getAllSellers(1, pageSize, undefined);
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
 
     const getStatusInfo = (status: number) => {
         switch (status) {
@@ -29,6 +33,17 @@ const VerifySellerPage: React.FC = () => {
             default:
                 return { text: "Không xác định", color: "default" };
         }
+    };
+
+    const handleTableChange = (pagination: TablePaginationConfig) => {
+        const pageNum = pagination.current || 1;
+        const size = pagination.pageSize || 10;
+
+        if (size !== pageSize) {
+            setPageSize(size);
+        }
+
+        getAllSellers(pageNum, size, undefined);
     };
 
     const columns: ColumnsType<ISellerData> = [
@@ -69,7 +84,11 @@ const VerifySellerPage: React.FC = () => {
             fixed: 'right',
             render: (_, record) => (
                 <Space>
-                    <Button type="primary" size="small" onClick={() => navigate(`/admin/sellers/${record.id}`)}>
+                    <Button
+                        type="primary"
+                        size="small"
+                        onClick={() => navigate(`/admin/sellers/${record.id}`)}
+                    >
                         Chi tiết
                     </Button>
                 </Space>
@@ -77,22 +96,11 @@ const VerifySellerPage: React.FC = () => {
         },
     ];
 
-    const handleTableChange = (pagination: TablePaginationConfig) => {
-        const pageNum = pagination.current || 1;
-        const size = pagination.pageSize || 10;
-        setPageSize(size);
-
-        if (pageNum !== currentPage) {
-            getAllSellers(pageNum, size, undefined);
-        }
-    };
-
     return (
         <div className="p-6">
             <Row gutter={[16, 16]}>
                 <Col xs={24}>
                     <Card title="Quản lý Seller" loading={loading}>
-
                         <Spin spinning={loading}>
                             <Table
                                 columns={columns}
