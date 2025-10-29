@@ -15,31 +15,31 @@ const TestimonialSection: React.FC = () => {
       id: 1,
       name: 'Nguyễn Thị Hương',
       location: 'Hà Nội',
-      comment: 'Con tôi rất thích bộ đồ chơi xếp hình! Màu sắc tươi sáng và chất lượng tuyệt vời. Bé học được nhiều điều qua việc chơi.'
+      comment: 'Bộ mô hình lắp ráp sưu tầm cực kỳ tinh xảo, chi tiết sắc nét. Trải nghiệm lắp ráp thú vị và trưng bày rất nổi bật.'
     },
     {
       id: 2,
       name: 'Trần Văn Minh',
       location: 'Hồ Chí Minh',
-      comment: 'Sản phẩm chất lượng cao, an toàn cho trẻ em. Bộ đồ chơi giáo dục giúp bé phát triển tư duy sáng tạo rất tốt.'
+      comment: 'Khớp nối khít, chi tiết đúc sắc sảo, lắp ráp mượt. Rất phù hợp cho người chơi có đam mê và  nhà sưu tầm nghiêm túc.'
     },
     {
       id: 3,
       name: 'Phạm Thị Lan',
       location: 'Đà Nẵng',
-      comment: 'Tôi rất hài lòng với dịch vụ và sản phẩm. Con tôi chơi mỗi ngày và không bao giờ thấy chán. Đáng đồng tiền bát gạo!'
+      comment: 'Phiên bản giới hạn đáng giá. Hướng dẫn rõ ràng, ngàm fit tốt, phụ kiện đầy đủ — lắp xong trưng bày cực kỳ đẹp.'
     },
     {
       id: 4,
       name: 'Lê Hoàng Nam',
       location: 'Cần Thơ',
-      comment: 'Đồ chơi thiết kế thông minh, phù hợp với lứa tuổi của bé. Chất liệu an toàn, không độc hại. Rất đáng mua!'
+      comment: 'Thiết kế tỉ mỉ, tỷ lệ chuẩn, cảm giác “premium”. Sau lắp, khối đứng vững và pose rất đẹp trong tủ trưng bày.'
     },
     {
       id: 5,
       name: 'Hoàng Thị Mai',
       location: 'Hải Phòng',
-      comment: 'Bộ sưu tập đồ chơi đa dạng và phong phú. Con tôi học được cả chữ và số thông qua các trò chơi vui nhộn.'
+      comment: 'Danh mục kit lắp ráp phong phú, nhiều dòng độc quyền/hiếm. Rất lý tưởng cho người sưu tầm muốn nâng tầm bộ sưu tập.'
     }
   ];
 
