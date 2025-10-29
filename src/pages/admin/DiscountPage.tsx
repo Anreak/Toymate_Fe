@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
-// Thêm Select vào import
-import { DatePicker, Form, Input, InputNumber, message, Modal, Space, Switch, Table, Typography, Select } from "antd"; 
+import { DatePicker, Form, Input, InputNumber, message, Modal, Space, Switch, Table, Typography, Select } from "antd";
 import type { ColumnsType } from "antd/es/table";
 import { useDiscount } from "../../hooks/useDiscount.ts";
 import type { ICreateDiscountRequest, IDiscountResponse, IUpdateDiscountRequest } from "../../types/discount.type.ts";
@@ -9,7 +8,7 @@ import dayjs, { Dayjs } from "dayjs";
 
 const { Title } = Typography;
 const { TextArea } = Input;
-const { Option } = Select; // Thêm Option để định nghĩa các lựa chọn
+const { Option } = Select;
 
 interface IDiscountFormValues {
     id: number;
@@ -25,19 +24,34 @@ interface IDiscountFormValues {
     isActive: boolean;
 }
 
-// Sửa đổi hàm formatDate để xử lý thêm 7 giờ cho ngày kết thúc
-const formatDate = (dateString: string | null | undefined, isEndDate: boolean = false): Dayjs | null => {
+// Hàm format đã được sửa để có tham số isEndDate, ta sẽ tái sử dụng nó.
+const formatDate = (dateString: string | null | undefined, addHours: boolean = false): Dayjs | null => {
     if (!dateString) {
         return null;
     }
     let date = dayjs(dateString);
 
-    // Nếu là ngày kết thúc, cộng thêm 7 giờ
-    if (isEndDate) {
+    // Sử dụng tham số chung (addHours) cho cả startDate và endDate
+    if (addHours) {
         date = date.add(7, 'hour');
     }
     return date;
 };
+
+const displayDiscountType = (type: string): string => {
+    switch (type) {
+        case 'Percentage':
+            return 'Phần trăm (%)';
+        case 'FixedAmount':
+            return 'Số tiền cố định';
+        case 'FreeShipping':
+            return 'Miễn phí vận chuyển';
+        default:
+            return type;
+    }
+};
+
+// -----------------------------------------------------------------------------------
 
 const DiscountPage: React.FC = () => {
     const {
@@ -102,7 +116,13 @@ const DiscountPage: React.FC = () => {
     const columns: ColumnsType<IDiscountResponse> = [
         { title: "ID", dataIndex: "id", key: "id", width: 80 },
         { title: "Mã", dataIndex: "code", key: "code", width: 120 },
-        { title: "Loại", dataIndex: "discountType", key: "discountType", width: 120 },
+        {
+            title: "Loại",
+            dataIndex: "discountType",
+            key: "discountType",
+            width: 120,
+            render: (type: string) => <strong>{displayDiscountType(type)}</strong>
+        },
         { title: "Giá trị", dataIndex: "value", key: "value", width: 100 },
         {
             title: "Trạng thái", dataIndex: "isActive", key: "isActive", width: 100,
@@ -125,13 +145,14 @@ const DiscountPage: React.FC = () => {
                             setSelectedDiscount(record);
                             updateForm.setFieldsValue({
                                 ...record,
-                                startDate: formatDate(record.startDate),
-                                endDate: formatDate(record.endDate, true), // Áp dụng thêm 7 giờ
+                                // ÁP DỤNG THÊM 7 GIỜ CHO CẢ startDate VÀ endDate
+                                startDate: formatDate(record.startDate, true), 
+                                endDate: formatDate(record.endDate, true),
                             } as unknown as IDiscountFormValues);
                             setIsUpdateModalOpen(true);
                         }}
                     >
-                        Sửa
+                        Sửa/Chi tiết
                     </Button>
                     <Button
                         type="primary"
@@ -152,6 +173,10 @@ const DiscountPage: React.FC = () => {
                 <Button type="primary" onClick={() => {
                     setIsCreateModalOpen(true);
                     createForm.resetFields();
+                    
+                    // LOGIC CỘNG 7 TIẾNG CHO NGÀY BẮT ĐẦU KHI TẠO MỚI
+                    const currentDateTimePlus7Hours = dayjs().add(7, 'hour');
+                    createForm.setFieldsValue({ startDate: currentDateTimePlus7Hours });
                 }}>
                     + Thêm mã giảm giá
                 </Button>
@@ -179,7 +204,6 @@ const DiscountPage: React.FC = () => {
                 destroyOnClose
             >
                 <Form form={createForm} layout="vertical" onFinish={handleCreate}>
-                    {/* ... các trường khác ... */}
                     <Form.Item label="Mã Giảm Giá (Code)" name="code"
                         rules={[{ required: true, message: "Vui lòng nhập mã giảm giá" }]}>
                         <Input placeholder="Ví dụ: SUMMER20" />
@@ -189,7 +213,6 @@ const DiscountPage: React.FC = () => {
                         <InputNumber min={0} style={{ width: '100%' }} placeholder="Ví dụ: 20000 hoặc 0.1 (10%)" />
                     </Form.Item>
                     
-                    {/* THAY THẾ INPUT BẰNG SELECT */}
                     <Form.Item label="Loại Giảm Giá" name="discountType"
                         rules={[{ required: true, message: "Vui lòng chọn loại giảm giá" }]}>
                         <Select placeholder="Chọn loại giảm giá">
@@ -250,8 +273,7 @@ const DiscountPage: React.FC = () => {
                         rules={[{ required: true, message: "Vui lòng nhập giá trị" }]}>
                         <InputNumber min={0} style={{ width: '100%' }} placeholder="Ví dụ: 20000 hoặc 0.1 (10%)" />
                     </Form.Item>
-                    
-                    {/* THAY THẾ INPUT BẰNG SELECT */}
+
                     <Form.Item label="Loại Giảm Giá" name="discountType"
                         rules={[{ required: true, message: "Vui lòng chọn loại giảm giá" }]}>
                          <Select placeholder="Chọn loại giảm giá">
