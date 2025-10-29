@@ -11,7 +11,7 @@ import type { ISellerProductSummary } from '../../types/product.type.ts';
 const SellerProductPage: React.FC = () => {
   const { sellerProducts, loading, sellerProductDetail, getSellerProducts, getSellerProductDetail, updateProduct, deleteProduct, createProduct } = useStaff();
   const { listCategories, getListCategories } = useCategory();
-  const { uploadProductImage } = useFile();
+  const { uploadProductImage, deleteProductImage } = useFile();
   const { reviews, isLoading: reviewsLoading, getReviewsByProductId } = useReview();
   
   const [createModalOpen, setCreateModalOpen] = useState(false);
@@ -113,6 +113,17 @@ const SellerProductPage: React.FC = () => {
       message.error('Upload ảnh thất bại!');
     } finally {
       setUploadLoading(false);
+    }
+  };
+
+  const handleDeleteImage = async (imageId: number) => {
+    if (!editingProduct) return;
+    try {
+      await deleteProductImage(imageId);
+      message.success('Đã xóa ảnh');
+      await getSellerProductDetail(String(editingProduct.id));
+    } catch (error) {
+      message.error('Xóa ảnh thất bại');
     }
   };
 
@@ -459,7 +470,7 @@ const SellerProductPage: React.FC = () => {
                 {sellerProductDetail.images.map((img) => (
                   <div 
                     key={img.id} 
-                    className="border rounded-lg overflow-hidden bg-gray-100"
+                    className="relative border rounded-lg overflow-hidden bg-gray-100"
                     style={{
                       width: '200px',
                       height: '200px',
@@ -468,6 +479,13 @@ const SellerProductPage: React.FC = () => {
                       justifyContent: 'center'
                     }}
                   >
+                    <Button 
+                      size="small" 
+                      danger 
+                      className="!absolute top-2 right-2 z-10"
+                      icon={<DeleteOutlined />}
+                      onClick={() => handleDeleteImage(img.id)}
+                    />
                     <Image
                       src={img.imageUrl}
                       alt={`Product image ${img.displayOrder}`}
