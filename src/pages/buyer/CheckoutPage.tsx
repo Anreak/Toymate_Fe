@@ -20,7 +20,7 @@ const CheckoutPage: React.FC = () => {
 
     const [selectedAddressId, setSelectedAddressId] = useState<number | null>(null);
     const [discountCode, setDiscountCode] = useState("");
-    const [paymentMethod, setPaymentMethod] = useState<"cod" | "banking">("cod");
+    // const [paymentMethod, setPaymentMethod] = useState<"cod" | "banking">("cod");
 
     useEffect(() => {
         fetchCart().then();
@@ -258,17 +258,17 @@ const CheckoutPage: React.FC = () => {
 
                         {/* Thanh toán + Mã giảm giá */}
                         <div className="rounded-xl border border-gray-200 bg-white p-6">
-                            <div className="mb-6">
-                                <h3 className="font-medium mb-3">Phương thức thanh toán</h3>
-                                <Radio.Group
-                                    onChange={(e) => setPaymentMethod(e.target.value)}
-                                    value={paymentMethod}
-                                    className="flex flex-col gap-2"
-                                >
-                                    <Radio value="banking">Chuyển khoản ngân hàng</Radio>
-                                    <Radio value="cod">Thanh toán khi nhận hàng (COD)</Radio>
-                                </Radio.Group>
-                            </div>
+                            {/*<div className="mb-6">*/}
+                            {/*    <h3 className="font-medium mb-3">Phương thức thanh toán</h3>*/}
+                            {/*    <Radio.Group*/}
+                            {/*        onChange={(e) => setPaymentMethod(e.target.value)}*/}
+                            {/*        value={paymentMethod}*/}
+                            {/*        className="flex flex-col gap-2"*/}
+                            {/*    >*/}
+                            {/*        <Radio value="banking">Chuyển khoản ngân hàng</Radio>*/}
+                            {/*        <Radio value="cod">Thanh toán khi nhận hàng (COD)</Radio>*/}
+                            {/*    </Radio.Group>*/}
+                            {/*</div>*/}
 
                             <div className="flex gap-2 mb-6">
                                 <Input
