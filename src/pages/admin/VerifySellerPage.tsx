@@ -1,21 +1,15 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { Card, Table, Button, Space, Tag, Row, Col, Spin } from 'antd';
 import { useVerifySeller } from '../../hooks/useVerifySeller.ts';
 import { useNavigate } from 'react-router-dom';
-import type { ColumnsType, TablePaginationConfig } from 'antd/es/table';
+import type { ColumnsType } from 'antd/es/table';
 import type { ISellerData } from '../../types/seller.type.ts';
 
 const VerifySellerPage: React.FC = () => {
-    const { sellers, loading, totalItems, currentPage, getAllSellers } = useVerifySeller();
+    const { sellers, loading, getAllSellers } = useVerifySeller();
     const navigate = useNavigate();
-
-    const [pageSize, setPageSize] = useState<number>(10);
-
     useEffect(() => {
-        if (sellers.length === 0 && !loading) {
-            getAllSellers(1, pageSize, undefined);
-        }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
+        getAllSellers(1, 9999, undefined);
     }, []);
 
     const getStatusInfo = (status: number) => {
@@ -33,17 +27,6 @@ const VerifySellerPage: React.FC = () => {
             default:
                 return { text: "Không xác định", color: "default" };
         }
-    };
-
-    const handleTableChange = (pagination: TablePaginationConfig) => {
-        const pageNum = pagination.current || 1;
-        const size = pagination.pageSize || 10;
-
-        if (size !== pageSize) {
-            setPageSize(size);
-        }
-
-        getAllSellers(pageNum, size, undefined);
     };
 
     const columns: ColumnsType<ISellerData> = [
@@ -106,15 +89,8 @@ const VerifySellerPage: React.FC = () => {
                                 columns={columns}
                                 dataSource={sellers.map((seller) => ({ ...seller, key: seller.id }))}
                                 pagination={{
-                                    current: currentPage,
-                                    pageSize: pageSize,
-                                    total: totalItems,
-                                    showSizeChanger: true,
-                                    showTotal: (total, range) =>
-                                        `${range[0]}-${range[1]} của ${total} items`,
-                                    pageSizeOptions: ['10', '20', '50', '100'],
+                                    pageSize: 10,
                                 }}
-                                onChange={handleTableChange}
                                 scroll={{ x: 1000 }}
                             />
                         </Spin>
