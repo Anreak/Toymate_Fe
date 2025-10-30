@@ -26,10 +26,10 @@ const CategoryBrowseSection: React.FC = () => {
                             <div
                                 key={category.id}
                                 onClick={() => navigate(`/products?category=${category.id}`)}
-                                className="group flex items-center justify-center text-center p-4 h-24 bg-white border border-gray-200 rounded-lg cursor-pointer transition-all duration-300 hover:border-yellow-500 hover:shadow-lg hover:-translate-y-1"
+                                className="group flex items-center justify-center text-center p-4 h-24 bg-yellow border border-gray-200 rounded-xs cursor-pointer transition-all duration-300 hover:border-yellow-500 hover:shadow-lg hover:-translate-y-1"
                             >
                                 <span
-                                    className='text-base font-bold text-gray-800 group-hover:text-yellow-500 transition-colors'>
+                                    className='text-base font-bold text-blue group-hover:text-yellow-500 transition-colors'>
                                     {category.name}
                                 </span>
                             </div>

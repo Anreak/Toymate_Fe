@@ -21,14 +21,18 @@ const ProductListingPage: React.FC = () => {
     const {listCategories, getListCategories} = useCategory();
     const {products: apiProducts, loading, getListProducts} = useProducts();
 
+    // 1️⃣ Load data ban đầu
     useEffect(() => {
         window.scrollTo({top: 0, behavior: "instant"});
-    }, []);
+        getListCategories().then();
+        getListProducts({}).then();
+    }, [getListCategories, getListProducts]);
 
+    // 2️⃣ Đọc categoryId từ URL hoặc state
     useEffect(() => {
         const state = location.state as { categoryId?: number } | null;
         if (state?.categoryId) {
-            setSelectedCategoryId(Number(state.categoryId));
+            setSelectedCategoryId(state.categoryId);
             return;
         }
         const q = searchParams.get('category');
@@ -36,26 +40,25 @@ const ProductListingPage: React.FC = () => {
             const cid = Number(q);
             if (!Number.isNaN(cid)) setSelectedCategoryId(cid);
         }
-    }, [location.key]);
+    }, [location.key, location.state, searchParams]);
 
-    useEffect(() => {
-        getListCategories().then();
-    }, [getListCategories]);
-
-    useEffect(() => {
-        getListProducts({categoryId: selectedCategoryId})
-            .then(() => setCurrentPage(1));
-    }, [selectedCategoryId, getListProducts]);
-
+    // 3️⃣ Xử lý lọc, tìm kiếm, sắp xếp (ở FE)
     const processedProducts = useMemo(() => {
         let filtered = [...apiProducts];
 
+        // lọc theo danh mục
+        if (selectedCategoryId) {
+            filtered = filtered.filter(p => p.categoryId === selectedCategoryId);
+        }
+
+        // lọc theo từ khóa
         if (searchTerm) {
             filtered = filtered.filter(product =>
                 product.name.toLowerCase().includes(searchTerm.toLowerCase())
             );
         }
 
+        // sắp xếp
         switch (sortOption) {
             case 'price-asc':
                 filtered.sort((a, b) => a.price - b.price);
@@ -74,15 +77,18 @@ const ProductListingPage: React.FC = () => {
         }
 
         return filtered;
-    }, [apiProducts, searchTerm, sortOption]);
+    }, [apiProducts, selectedCategoryId, searchTerm, sortOption]);
 
+    // 4️⃣ Phân trang FE
     const paginatedProducts = useMemo(() => {
         const startIndex = (currentPage - 1) * PAGE_SIZE;
         return processedProducts.slice(startIndex, startIndex + PAGE_SIZE);
     }, [processedProducts, currentPage]);
 
+    // 5️⃣ Handlers
     const handleCategorySelect = (id: number | null) => {
         setSelectedCategoryId(id === null ? undefined : id);
+        setCurrentPage(1);
     };
 
     const handleSearch = (value: string) => {
@@ -95,7 +101,7 @@ const ProductListingPage: React.FC = () => {
         setCurrentPage(1);
     };
 
-    // 6. RENDER
+    // 6️⃣ Render
     return (
         <main className="container mx-auto px-4 py-8 lg:px-10 lg:py-20 min-h-screen">
             <div className="flex flex-col md:flex-row gap-8">

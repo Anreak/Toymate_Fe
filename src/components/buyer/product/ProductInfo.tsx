@@ -137,7 +137,7 @@ const ProductInfo: React.FC<ProductInfoProps> = ({product, averageRating = 0, to
                 </div>
                 <div className="flex items-center gap-2">
                     <FaWeightHanging className="opacity-70"/>
-                    <span><strong>Khối lượng:</strong> {product.weight ? `${product.weight} g` : '—'}</span>
+                    <span><strong>Khối lượng:</strong> {product.weight !== null ? `${product.weight} kg` : '—'}</span>
                 </div>
                 <div className="flex items-center gap-2">
                     <FaShieldAlt className="opacity-70"/>
