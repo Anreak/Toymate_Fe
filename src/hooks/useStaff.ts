@@ -214,15 +214,18 @@ export const useStaff = () => {
     );
 
     const createProduct = useCallback(
-        async (payload: ICreateProductRequest) => {
+        async (payload: ICreateProductRequest): Promise<number | null> => {
             setLoading(true);
             try {
-                await instance.post(`/api/Product`, payload);
-                notification.success({
-                    message: "Tạo sản phẩm thành công!"
-                });
+                const response = await instance.post(`/api/Product`, payload);
+                // API returns: { result, message, data: number }
+                const createdId = typeof response?.data?.data === 'number' ? response.data.data : null;
+                return createdId;
             } catch (error) {
                 getErrorMessage(error as AxiosError);
+                return null;
+            } finally {
+                setLoading(false);
             }
         },
         [instance]
