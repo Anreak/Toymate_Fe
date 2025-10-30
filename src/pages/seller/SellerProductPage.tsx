@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Card, Table, Button, Space, Tag, Row, Col, Modal, Form, Input, InputNumber, Switch, Popconfirm, Select, Image, Spin, Upload, message, Rate, Avatar, List, Divider, Empty, Tooltip } from 'antd';
+import type { UploadFile } from 'antd/es/upload/interface';
 import { useStaff } from '../../hooks/useStaff.ts';
 import { useCategory } from '../../hooks/useCategory.ts';
 import { useFile } from '../../hooks/useFile.ts';
@@ -24,6 +25,8 @@ const SellerProductPage: React.FC = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(10);
   const [uploadLoading, setUploadLoading] = useState(false);
+  const [createFileList, setCreateFileList] = useState<UploadFile[]>([]);
+  const [createModalLoading, setCreateModalLoading] = useState(false);
 
   useEffect(() => {
     getListCategories();
@@ -32,26 +35,56 @@ const SellerProductPage: React.FC = () => {
 
   const handleCreateProduct = () => {
     createForm.resetFields();
+    setCreateFileList([]);
     setCreateModalOpen(true);
   };
 
   const handleSaveCreate = async () => {
+    setCreateModalLoading(true);
     try {
       const values = await createForm.validateFields();
-      await createProduct({
-        categoryId: values.categoryId,
-        name: values.name,
-        description: values.description || '',
-        price: values.price,
-        weight: values.weight || 0,
-        quantity: values.quantity || 0,
-        isAvailable: values.isAvailable || true,
-      });
+      let productId = null;
+      try {
+        productId = await createProduct({
+          categoryId: values.categoryId,
+          name: values.name,
+          description: values.description || '',
+          price: values.price,
+          weight: values.weight || 0,
+          quantity: values.quantity || 0,
+          isAvailable: values.isAvailable ?? true,
+        });
+      } catch (err) {
+        message.error('Tạo sản phẩm thất bại, vui lòng thử lại.');
+        setCreateModalLoading(false);
+        return;
+      }
+      // Images upload (if productId exists and have image)
+      if (productId && createFileList.length > 0) {
+        try {
+          for (const file of createFileList) {
+            if (file.originFileObj) {
+              await uploadProductImage(file.originFileObj as File, String(productId));
+            }
+          }
+        } catch (err) {
+          message.error('Upload ảnh thất bại, sản phẩm đã tạo thành công. Bạn có thể thêm ảnh sau!');
+          setCreateModalLoading(false);
+          // Do NOT close modal so user can retry upload if needed
+          return;
+        }
+      }
+      // Both create and upload OK
+      message.success('Tạo sản phẩm và upload ảnh thành công!');
       setCreateModalOpen(false);
       createForm.resetFields();
+      setCreateFileList([]);
       await getSellerProducts();
     } catch (error) {
+      // validation error etc.
       console.error('Form validation failed:', error);
+    } finally {
+      setCreateModalLoading(false);
     }
   };
 
@@ -285,11 +318,14 @@ const SellerProductPage: React.FC = () => {
         onCancel={() => {
           setCreateModalOpen(false);
           createForm.resetFields();
+          setCreateFileList([]);
         }}
         width={600}
         okText="Tạo"
         cancelText="Hủy"
+        confirmLoading={createModalLoading}
       >
+        <Spin spinning={createModalLoading} tip="Đang xử lý...">
         <Form form={createForm} layout="vertical" autoComplete="off">
           <Form.Item
             label="Tên Sản Phẩm"
@@ -350,7 +386,25 @@ const SellerProductPage: React.FC = () => {
               </Form.Item>
             </Col>
           </Row>
+
+          <Form.Item label="Ảnh sản phẩm">
+            <Upload
+              multiple
+              listType="picture"
+              fileList={createFileList}
+              accept="image/*"
+              beforeUpload={() => false}
+              onChange={({ fileList }) => setCreateFileList(fileList)}
+              onRemove={(file) => {
+                setCreateFileList((prev) => prev.filter((f) => f.uid !== file.uid));
+                return true;
+              }}
+            >
+              <Button type="dashed" icon={<PlusOutlined />}>Chọn ảnh</Button>
+            </Upload>
+          </Form.Item>
         </Form>
+        </Spin>
       </Modal>
 
       {/* Edit Modal */}
