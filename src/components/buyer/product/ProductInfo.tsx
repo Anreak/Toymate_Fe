@@ -12,14 +12,17 @@ import {isUserAuthenticated} from '../../../store/reducers/auth';
 import {getCart} from '../../../store/reducers/cart';
 import {useCart} from '../../../hooks/useCart';
 import type {IUpdateCartRequest} from '../../../types/cart.type';
+import SellerChip from "./SellerInfo.tsx";
+import type {ISellerResponse} from "../../../types/seller.type.ts";
 
 interface ProductInfoProps {
     product: IProductResponse;
+    seller: ISellerResponse | null;
     averageRating?: number;
     totalReviews?: number;
 }
 
-const ProductInfo: React.FC<ProductInfoProps> = ({product, averageRating = 0, totalReviews = 0}) => {
+const ProductInfo: React.FC<ProductInfoProps> = ({product, seller, averageRating = 0, totalReviews = 0}) => {
     const [quantity, setQuantity] = useState(1);
     const inStock = product.isAvailable && product.quantity > 0;
 
@@ -204,7 +207,14 @@ const ProductInfo: React.FC<ProductInfoProps> = ({product, averageRating = 0, to
             </div>
 
             {/* Service info */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 border rounded-lg">
+            {seller?.data?.shopName && (
+                <SellerChip
+                    shopName={seller.data.shopName}
+                    userId={seller.data.userId}
+                    shopId={seller.data.id}
+                />
+            )}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 border rounded-lg mt-5">
                 <div className="p-4 flex items-center gap-4 border-b sm:border-b-0 sm:border-r">
                     <FaTruck className="text-2xl"/>
                     <div>

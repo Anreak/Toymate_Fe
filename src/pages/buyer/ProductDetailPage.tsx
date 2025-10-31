@@ -8,7 +8,6 @@ import RelatedItems from "../../components/buyer/product/RelatedItems.tsx";
 import {useReview} from "../../hooks/useReview.ts";
 import ProductReviews from "../../components/buyer/product/ProductReviews.tsx";
 import {useSeller} from "../../hooks/useSeller.ts";
-import SellerInfo from "../../components/buyer/product/SellerInfo.tsx";
 
 const ProductDetailPage: React.FC = () => {
     const {id} = useParams<{ id: string }>();
@@ -89,17 +88,14 @@ const ProductDetailPage: React.FC = () => {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12">
                 <ProductImageGallery images={product.images || []}/>
                 <ProductInfo
+                    seller={seller}
                     product={product}
                     averageRating={averageRating}
                     totalReviews={reviews.length}
                 />
+
             </div>
 
-            {!seller ? (
-                <div className="text-center mt-12"><Spin/></div>
-            ) : seller?.data && (
-                <SellerInfo seller={seller.data}/>
-            )}
 
             <ProductReviews
                 onReviewDone={() => getReviewsByProductId(Number(id)).then()}
