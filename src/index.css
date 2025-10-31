@@ -1,6 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
-
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap');
 @import "tailwindcss";
+@import "swiper/css";
+@import "swiper/css/grid";
+@import "swiper/css/navigation";
+@import "swiper/css/pagination";
 
 @layer base {
     html {
@@ -14,7 +17,7 @@
     }
 
     body {
-        font-family: 'Poppins', sans-serif;
+        font-family: 'Montserrat', sans-serif;
         margin: 0;
         padding: 0;
     }
@@ -70,6 +73,10 @@
     .bg-blue {
         background-color: #193cb8 !important;
     }
+}
+
+.swiper-button-prev .swiper-button-next {
+    margin-top: -100px !important;
 }
 
 /*input:-internal-autofill-selected {*/
