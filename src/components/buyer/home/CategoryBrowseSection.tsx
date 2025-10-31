@@ -1,15 +1,31 @@
-import {Spin} from 'antd';
+import {Spin} from "antd";
 import {useCategory} from "../../../hooks/useCategory.ts";
-import {useNavigate} from 'react-router-dom';
-import {useEffect} from "react";
+import {useNavigate} from "react-router-dom";
+import {useEffect, useMemo} from "react";
+import {Swiper, SwiperSlide} from "swiper/react";
+import {Autoplay, Grid, Pagination} from "swiper/modules";
+import logo from "../../../assets/images/logo.png";
 
-const CategoryBrowseSection: React.FC = () => {
+type Cat = {
+    id: string | number;
+    name: string;
+    imageUrl?: string;
+};
+
+export default function CategoryBrowseSection() {
     const navigate = useNavigate();
     const {listCategories, getListCategories} = useCategory();
 
     useEffect(() => {
         getListCategories();
     }, [getListCategories]);
+
+    const cats = useMemo(() => {
+        if (!listCategories) return [];
+        return listCategories.map((c: Cat) => ({
+            ...c,
+        }));
+    }, [listCategories]);
 
     return (
         <section className="bg-gray-50 py-12">
@@ -21,24 +37,80 @@ const CategoryBrowseSection: React.FC = () => {
                 {!listCategories ? (
                     <div className="flex justify-center"><Spin/></div>
                 ) : (
-                    <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 gap-4">
-                        {listCategories.map((category) => (
-                            <div
-                                key={category.id}
-                                onClick={() => navigate(`/products?category=${category.id}`)}
-                                className="group flex items-center justify-center text-center p-4 h-24 bg-yellow border border-gray-200 rounded-xs cursor-pointer transition-all duration-300 hover:border-yellow-500 hover:shadow-lg hover:-translate-y-1"
-                            >
-                                <span
-                                    className='text-base font-bold text-blue group-hover:text-yellow-500 transition-colors'>
-                                    {category.name}
-                                </span>
-                            </div>
+                    <Swiper
+                        modules={[Grid, Pagination, Autoplay]}
+                        // 2 hàng
+                        grid={{rows: 2, fill: "row"}}
+                        // số cột tuỳ breakpoint
+                        slidesPerView={2}
+                        spaceBetween={16}
+                        breakpoints={{
+                            640: {slidesPerView: 3, spaceBetween: 16},
+                            768: {slidesPerView: 4, spaceBetween: 20},
+                            1024: {slidesPerView: 5, spaceBetween: 24},
+                            // 1280: {slidesPerView: 6, spaceBetween: 24},
+                        }}
+                        pagination={{clickable: true}}
+                        autoplay={{delay: 3500, disableOnInteraction: false}}
+                        className="!pb-10"
+                    >
+                        {cats.map((c: any) => (
+                            <SwiperSlide key={c.id}>
+                                <CategoryCard
+                                    name={c.name}
+                                    imageUrl={c.imageUrl}
+                                    onClick={() => navigate(`/products?category=${c.id}`)}
+                                />
+                            </SwiperSlide>
                         ))}
-                    </div>
+                    </Swiper>
                 )}
             </div>
         </section>
     );
-};
+}
 
-export default CategoryBrowseSection;
+function CategoryCard({
+                          name,
+                          imageUrl,
+                          onClick,
+                      }: {
+    name: string;
+    imageUrl?: string;
+    onClick: () => void;
+}) {
+    return (
+        <button
+            onClick={onClick}
+            className="group bg-yellow-300 relative w-full rounded-md shadow-sm ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg focus:outline-none"
+        >
+            {/* khung tỉ lệ giống hình mẫu */}
+            <div className="aspect-[4/3] w-full rounded-md overflow-hidden">
+                <div className="absolute inset-0 flex items-center p-4 md:p-6">
+                    {imageUrl ? (
+                        <img
+                            loading="lazy"
+                            src={imageUrl}
+                            alt={name}
+                            className="max-h-full max-w-full w-full h-full object-cover drop-shadow-sm transition-transform duration-300 rounded-md"
+                        />
+                    ) : (
+                        <img
+                            loading="lazy"
+                            src={logo}
+                            alt={name}
+                            className="max-h-full max-w-full object-cover drop-shadow-sm transition-transform duration-300 rounded-md"
+                        />
+                    )}
+                </div>
+
+                {/* nhãn nhỏ góc trái dưới */}
+                <div
+                    className="absolute text-left left-3 bottom-0.5 text-[9px] md:text-[11px] uppercase text-blue z-10">
+                    {name}
+                </div>
+
+            </div>
+        </button>
+    );
+}
