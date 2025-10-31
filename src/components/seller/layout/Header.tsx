@@ -1,5 +1,6 @@
 import {Button, Grid, Layout, Space, theme} from "antd"
-import {MenuFoldOutlined, MenuUnfoldOutlined} from "@ant-design/icons"
+import {MenuFoldOutlined, MenuUnfoldOutlined, HomeOutlined} from "@ant-design/icons"
+import {useNavigate} from "react-router-dom";
 import Avatar from "../../common/Avatar.tsx";
 
 interface HeaderProps {
@@ -15,6 +16,7 @@ const Header = ({collapsed, setCollapsed}: HeaderProps) => {
         token: {colorBgContainer},
     } = theme.useToken();
     const screens = useBreakpoint();
+    const navigate = useNavigate();
 
     const user = {
         name: "Seller",
@@ -46,6 +48,14 @@ const Header = ({collapsed, setCollapsed}: HeaderProps) => {
             />
 
             <div className="flex gap-4 items-center ">
+                <Button
+                    type="default"
+                    icon={<HomeOutlined />}
+                    onClick={() => navigate('/')}
+                    className="!flex items-center gap-2"
+                >
+                    Trở về trang chủ
+                </Button>
                 <Space>
                     <Avatar/>
                     {!screens.xs && <span className="font-medium">{user.name}</span>}

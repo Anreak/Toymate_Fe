@@ -1,38 +1,38 @@
-import {Suspense, useState} from "react"
-import {Grid, Layout, Menu, theme} from "antd"
-import {Outlet, useLocation, useNavigate} from "react-router-dom"
+import { Suspense, useState } from "react"
+import { Grid, Layout, Menu, theme } from "antd"
+import { Outlet, useLocation, useNavigate } from "react-router-dom"
 import Header from "./Header.tsx"
 import Logo from "../../common/Logo.tsx"
-import {ShopOutlined, ShoppingCartOutlined, ShoppingOutlined} from "@ant-design/icons"
-import {BiMessage} from "react-icons/bi";
+import { ShopOutlined, ShoppingCartOutlined, ShoppingOutlined } from "@ant-design/icons"
+import { BiMessage } from "react-icons/bi";
 
-const {Sider} = Layout
-const {useBreakpoint} = Grid
+const { Sider } = Layout
+const { useBreakpoint } = Grid
 
 const sellerMenuItems = [
     {
         key: "1",
         label: "CỬA HÀNG",
         path: "/seller/shop",
-        icon: <ShopOutlined style={{fontSize: '20px'}}/>
+        icon: <ShopOutlined style={{ fontSize: '20px' }} />
     },
     {
         key: "2",
         label: "SẢN PHẨM",
         path: "/seller/products",
-        icon: <ShoppingOutlined style={{fontSize: '20px'}}/>
+        icon: <ShoppingOutlined style={{ fontSize: '20px' }} />
     },
     {
         key: "3",
         label: "ĐƠN HÀNG",
         path: "/seller/orders",
-        icon: <ShoppingCartOutlined style={{fontSize: '20px'}}/>
+        icon: <ShoppingCartOutlined style={{ fontSize: '20px' }} />
     },
     {
         key: "4",
         label: "TIN NHẮN",
         path: "/seller/chat",
-        icon: <BiMessage style={{fontSize: '20px'}}/>
+        icon: <BiMessage style={{ fontSize: '20px' }} />
     }
 ]
 
@@ -41,7 +41,7 @@ const SellerLayout = () => {
     const navigate = useNavigate()
     const location = useLocation()
     const {
-        token: {colorBgContainer},
+        token: { colorBgContainer },
     } = theme.useToken()
 
     const screens = useBreakpoint()
@@ -68,13 +68,13 @@ const SellerLayout = () => {
                     transition: "left 0.3s ease",
                 }}>
                 <div className="flex justify-center my-5">
-                    <Logo/>
+                    <Logo />
                 </div>
                 <Menu
                     theme="light"
                     mode="inline"
                     selectedKeys={[selectedKey]}
-                    onClick={({key}) => {
+                    onClick={({ key }) => {
                         const target = sellerMenuItems.find(item => item.key === key)
                         if (target && target.path) navigate(target.path)
                         if (screens.xs) setCollapsed(true)
@@ -84,9 +84,9 @@ const SellerLayout = () => {
             </Sider>
 
             <Layout className="overflow-y-auto">
-                <Header collapsed={collapsed} setCollapsed={setCollapsed}/>
+                <Header collapsed={collapsed} setCollapsed={setCollapsed} />
                 <Suspense fallback={<div>Loading...</div>}>
-                    <Outlet/>
+                    <Outlet />
                 </Suspense>
             </Layout>
         </Layout>

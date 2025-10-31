@@ -1,8 +1,8 @@
-import {useEffect} from "react";
-import {useDispatch, useSelector} from "react-redux";
-import {getAccessToken, logOut} from "../store/reducers/auth";
-import {instance} from "../config/axiosInstance";
-import type {AxiosError} from "axios";
+import { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { getAccessToken } from "../store/reducers/auth";
+import { instance } from "../config/axiosInstance";
+import type { AxiosError } from "axios";
 
 export const useAxiosInstance = () => {
     const dispatch = useDispatch();
@@ -21,13 +21,6 @@ export const useAxiosInstance = () => {
         const resInterceptor = instance.interceptors.response.use(
             (response) => response,
             async (error: AxiosError) => {
-                const {response} = error;
-                const status = response?.status;
-                console.log(error)
-                if ((status === undefined)) {
-                    dispatch(logOut())
-                    window.location.href = "/login";
-                }
                 return Promise.reject(error);
             }
         );

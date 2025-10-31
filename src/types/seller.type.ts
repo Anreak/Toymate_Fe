@@ -116,6 +116,24 @@ export interface ISellerDetailInfoResponse {
     data: ISellerDetailInfo
 }
 
+export interface IUserCreateSellerRequest {
+    shopName: string
+    description: string
+    receiptEmail: string
+    createdAt: string
+}
+
+export interface IUserCreateSellerResponse {
+    result: number
+    message: string | null
+    data: {
+        token: string
+        role: string
+        isSellerVerified: number
+        userId: string
+    }
+}
+
 
 
 
