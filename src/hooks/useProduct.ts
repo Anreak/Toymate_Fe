@@ -1,8 +1,13 @@
-import { useCallback, useState } from 'react';
-import { useAxiosInstance } from "./useAxiosInstance.tsx";
-import type { IProductResponse, IProductSummary, IProductDetailSummary, IProductDetailSummaryResponse } from "../types/product.type.ts";
-import type { AxiosError, AxiosResponse } from 'axios';
-import { getErrorMessage } from '../utils/helpers';
+import {useCallback, useState} from 'react';
+import {useAxiosInstance} from "./useAxiosInstance.tsx";
+import type {
+    IProductDetailSummary,
+    IProductDetailSummaryResponse,
+    IProductResponse,
+    IProductSummary
+} from "../types/product.type.ts";
+import type {AxiosError, AxiosResponse} from 'axios';
+import {getErrorMessage} from '../utils/helpers';
 
 export const useProducts = () => {
     const instance = useAxiosInstance();
@@ -11,10 +16,14 @@ export const useProducts = () => {
     const [allProducts, setAllProducts] = useState<IProductDetailSummary[]>([]);
     const [loading, setLoading] = useState<boolean>(false);
 
-    const getListProducts = useCallback(async (payload: { categoryId?: number, collectionId?: number[] }) => {
+    const getListProducts = useCallback(async (payload: {
+        categoryId?: number,
+        collectionId?: number[],
+        sellerId?: number
+    }) => {
         setLoading(true);
         try {
-            const response: AxiosResponse<IProductSummary[]> = await instance.get('/api/Product', { params: payload });
+            const response: AxiosResponse<IProductSummary[]> = await instance.get('/api/Product', {params: payload});
             setProducts(response.data);
         } catch (err) {
             getErrorMessage(err as AxiosError);
@@ -54,7 +63,7 @@ export const useProducts = () => {
         }
     }, [instance])
 
-    const deleteProduct= async (id: number) => {
+    const deleteProduct = async (id: number) => {
         try {
             await instance.delete(`/api/Product/${id}`)
             // notification.success({message: "Vô hiệu hoá sản phẩm thành công!"});

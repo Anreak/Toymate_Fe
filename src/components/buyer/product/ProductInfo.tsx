@@ -5,14 +5,13 @@ import {FaCartPlus, FaShareAlt, FaShieldAlt, FaStore, FaTag, FaTruck, FaUndo, Fa
 import clsx from 'clsx';
 import {formatVND} from '../../../utils/helpers';
 import Button from "../../common/Button.tsx";
-
 import {useNavigate} from 'react-router-dom';
 import {useSelector} from 'react-redux';
 import {isUserAuthenticated} from '../../../store/reducers/auth';
 import {getCart} from '../../../store/reducers/cart';
 import {useCart} from '../../../hooks/useCart';
 import type {IUpdateCartRequest} from '../../../types/cart.type';
-import SellerChip from "./SellerInfo.tsx";
+import SellerInfo from "./SellerInfo.tsx";
 import type {ISellerResponse} from "../../../types/seller.type.ts";
 
 interface ProductInfoProps {
@@ -208,7 +207,7 @@ const ProductInfo: React.FC<ProductInfoProps> = ({product, seller, averageRating
 
             {/* Service info */}
             {seller?.data?.shopName && (
-                <SellerChip
+                <SellerInfo
                     shopName={seller.data.shopName}
                     userId={seller.data.userId}
                     shopId={seller.data.id}

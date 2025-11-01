@@ -39,6 +39,7 @@ import ProductPage from "../pages/admin/ProductPage.tsx";
 import SupportTicketPage from "../pages/admin/SupportTicketPage.tsx";
 import RefundPage from "../pages/admin/RefundPage.tsx";
 import RegisterSellerPage from "../pages/buyer/RegisterSellerPage.tsx";
+import ShopPage from "../pages/buyer/ShopPage.tsx";
 
 export const routes: RouteObject[] = [
     {
@@ -66,6 +67,10 @@ export const routes: RouteObject[] = [
                     {
                         path: '/register-seller',
                         element: <RegisterSellerPage/>
+                    },
+                    {
+                        path: '/shop/:id',
+                        element: <ShopPage/>
                     }
                 ]
             },
