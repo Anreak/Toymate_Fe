@@ -57,7 +57,7 @@ const ProductImageGallery: React.FC<ProductImageGalleryProps> = ({images = []}) 
             </div>
 
             {/* Main Image (aspect-square, preview on click) */}
-            <div className="bg-gray-50 rounded-xl flex-1 flex items-center justify-center">
+            <div className="rounded-xl">
                 <div className="w-full aspect-square">
                     <Image
                         src={selectedImage}

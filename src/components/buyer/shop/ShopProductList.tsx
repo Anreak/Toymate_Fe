@@ -82,7 +82,7 @@ const ShopProductList: React.FC<ShopProductListProps> = ({sellerId}) => {
     return (
         <div className="mt-8">
             <div className="flex gap-8 relative">
-                {shopCategories.length > 1 && (
+                {shopCategories.length > 0 && (
                     <aside className="hidden lg:block w-1/5 sticky top-24">
                         <h3 className="font-semibold mb-3">Danh mục</h3>
                         <ul className="space-y-1">
