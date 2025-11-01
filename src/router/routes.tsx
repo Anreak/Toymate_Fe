@@ -78,7 +78,7 @@ export const routes: RouteObject[] = [
         ]
     },
     {
-        element: <RequireAuth allowedRoles={[ROLES.BUYER]}/>,
+        element: <RequireAuth allowedRoles={[ROLES.BUYER, ROLES.SELLER]}/>,
         children: [{
             element: <CustomerLayout/>,
             children: [
@@ -103,15 +103,6 @@ export const routes: RouteObject[] = [
                     path: '/my-account/refunds',
                     element: <MyAccountPage/>
                 },
-
-            ]
-        }]
-    },
-    {
-        element: <RequireAuth allowedRoles={[ROLES.BUYER, ROLES.SELLER]}/>,
-        children: [{
-            element: <CustomerLayout/>,
-            children: [
                 {
                     path: '/cart',
                     element: <CartPage/>
