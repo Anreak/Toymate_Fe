@@ -23,53 +23,54 @@ export interface ISellerData {
     bankAccountNumber: string | null,
     citizenIdNumber: string | null,
     businessAddress: IBusinessAddress | null
+    createdAt: Date
 }
 
 export interface ISellerResponse {
-        result: number
-        message: string
-        data: ISellerData | null
+    result: number
+    message: string
+    data: ISellerData | null
 }
 
 export interface ICreateSellerRequest {
-        shopName: string,
-        description: string,
-        receiptEmail: string,
-        createdAt: Date
+    shopName: string,
+    description: string,
+    receiptEmail: string,
+    createdAt: Date
 }
 
 export interface IUpdateShopInfoRequest {
-        shopName: string,
-        description: string,
-        receiptEmail: string,
+    shopName: string,
+    description: string,
+    receiptEmail: string,
 }
 
 export interface IInfoSellerRequest {
-        bankCode: string,
-        bankAccountNumber: string,
-        citizenIdNumber: string,
-        password: string
+    bankCode: string,
+    bankAccountNumber: string,
+    citizenIdNumber: string,
+    password: string
 }
 
 export interface IShopAdressRequest {
-        userId: string,
-        addressLine: string,
-        provinceId: number,
-        districtId: number,
-        wardId: number,
-        recipientName: string,
-        recipientPhoneNumber: string,
-        isDefault: boolean
+    userId: string,
+    addressLine: string,
+    provinceId: number,
+    districtId: number,
+    wardId: number,
+    recipientName: string,
+    recipientPhoneNumber: string,
+    isDefault: boolean
 }
 
 export interface ICreateProductRequest {
-        sellerId: number,
-        categoryId: number,
-        name: string,
-        description: string,
-        price: number,
-        weight: number,
-        isAvailable: true
+    sellerId: number,
+    categoryId: number,
+    name: string,
+    description: string,
+    price: number,
+    weight: number,
+    isAvailable: true
 }
 
 export interface IAddressResponse {

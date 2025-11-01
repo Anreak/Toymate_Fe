@@ -11,8 +11,8 @@ import {isUserAuthenticated} from '../../../store/reducers/auth';
 import {getCart} from '../../../store/reducers/cart';
 import {useCart} from '../../../hooks/useCart';
 import type {IUpdateCartRequest} from '../../../types/cart.type';
-import SellerInfo from "./SellerInfo.tsx";
 import type {ISellerResponse} from "../../../types/seller.type.ts";
+import SellerChip from "./SellerChip.tsx";
 
 interface ProductInfoProps {
     product: IProductResponse;
@@ -207,7 +207,7 @@ const ProductInfo: React.FC<ProductInfoProps> = ({product, seller, averageRating
 
             {/* Service info */}
             {seller?.data?.shopName && (
-                <SellerInfo
+                <SellerChip
                     shopName={seller.data.shopName}
                     userId={seller.data.userId}
                     shopId={seller.data.id}

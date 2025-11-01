@@ -39,15 +39,11 @@ const ShopPage: React.FC = () => {
                 ]}
             />
 
-            {/* Truyền thêm totalProducts vào SellerInfo */}
             <SellerInfo
-                shopName={seller.data.shopName}
-                userId={seller.data.userId}
-                shopId={seller.data.id}
-                totalProducts={products.length} // Lấy từ useProducts hook
+                seller={seller.data}
+                totalProducts={products.length}
             />
 
-            {/* Component này giờ đã có sẵn các tính năng mới */}
             <ShopProductList sellerId={Number(sellerId)}/>
         </main>
     );
