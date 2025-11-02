@@ -82,7 +82,7 @@ function CategoryCard({
     return (
         <button
             onClick={onClick}
-            className="group bg-yellow-300 relative w-full rounded-md shadow-sm ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg focus:outline-none"
+            className="group bg-yellow-300/50 relative w-full rounded-md shadow-sm ring-1 ring-black/5 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg focus:outline-none"
         >
             {/* khung tỉ lệ giống hình mẫu */}
             <div className="aspect-[4/3] w-full rounded-md overflow-hidden">
@@ -106,7 +106,7 @@ function CategoryCard({
 
                 {/* nhãn nhỏ góc trái dưới */}
                 <div
-                    className="absolute text-left left-3 bottom-0.5 text-[9px] md:text-[11px] uppercase text-blue z-10">
+                    className="absolute text-left left-3 bottom-0.5 text-[9px] md:text-[11px] uppercase text-blue font-bold z-10">
                     {name}
                 </div>
 
