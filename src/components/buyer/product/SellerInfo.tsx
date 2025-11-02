@@ -37,7 +37,12 @@ const SellerInfo: React.FC<Props> = ({seller, totalProducts, className}) => {
                         <div className="flex gap-2 mt-3">
                             <Button
                                 icon={<FaComments/>}
-                                onClick={() => navigate("/chat", {state: {partnerId: String(seller.userId)}})}
+                                onClick={() => navigate("/chat", {
+                                    state: {
+                                        partnerId: String(seller.userId),
+                                        partnerName: seller.shopName,
+                                    }
+                                })}
                             >
                                 Chat Ngay
                             </Button>

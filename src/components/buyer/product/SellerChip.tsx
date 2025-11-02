@@ -50,7 +50,7 @@ const SellerChip: React.FC<Props> = ({shopName, userId, shopId, totalProducts, c
                     <Button
                         size="middle"
                         icon={<FaComments/>}
-                        onClick={() => navigate("/chat", {state: {partnerId: String(userId)}})}
+                        onClick={() => navigate("/chat", {state: {partnerId: String(userId), partnerName: shopName,}})}
                     >
                         Chat
                     </Button>

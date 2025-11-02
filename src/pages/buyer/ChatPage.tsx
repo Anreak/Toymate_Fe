@@ -9,6 +9,8 @@ const POLLING_INTERVAL = 10000;
 const ChatPage: React.FC = () => {
     const location = useLocation();
     const [activePartnerId, setActivePartnerId] = useState<string | null>(null);
+    const [fallbackPartnerName, setFallbackPartnerName] = useState<string | null>(null);
+
     const [isMobile, setIsMobile] = useState<boolean>(false);
 
     const {
@@ -25,10 +27,11 @@ const ChatPage: React.FC = () => {
     }, []);
 
     useEffect(() => {
-        const st = location.state as { partnerId?: string } | null;
+        const st = location.state as { partnerId?: string; partnerName?: string } | null;
         const initialPartner = st?.partnerId;
         if (initialPartner) {
             setActivePartnerId(String(initialPartner));
+            setFallbackPartnerName(st?.partnerName ?? null);
             getChatMessage(String(initialPartner)).then();
         }
     }, [location.state]);
@@ -84,7 +87,10 @@ const ChatPage: React.FC = () => {
                         <ConversationList
                             conversations={conversations}
                             activePartnerId={activePartnerId}
-                            onSelectPartner={setActivePartnerId}
+                            onSelectPartner={(id) => {
+                                setActivePartnerId(id);
+                                setFallbackPartnerName(null);
+                            }}
                             loading={loading}
                         />
                     </aside>
@@ -95,11 +101,12 @@ const ChatPage: React.FC = () => {
                         {activePartnerId ? (
                             <ChatWindow
                                 activePartnerId={activePartnerId}
+                                partnerId={activePartnerId}
                                 messages={messages}
                                 onSendMessage={handleSendMessage}
-                                partnerId={activePartnerId}
                                 onBackToList={handleBackToList}
                                 conversations={conversations}
+                                fallbackPartnerName={fallbackPartnerName ?? undefined}
                             />
                         ) : (
                             !isMobile && (

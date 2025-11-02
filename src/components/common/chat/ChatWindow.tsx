@@ -1,6 +1,6 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {Avatar, Button, Empty, Form, Input} from 'antd';
-import type {IMessageResponse, IConversation} from "../../../types/chat.type.ts";
+import type {IConversation, IMessageResponse} from "../../../types/chat.type.ts";
 import {useSelector} from 'react-redux';
 import {getUserId} from "../../../store/reducers/auth.ts";
 import clsx from 'clsx';
@@ -18,22 +18,35 @@ interface ChatWindowProps {
     onSendMessage: (text: string) => void;
     partnerId: string | null;
     activePartnerId: string | null;
-    onBackToList: () => void
+    onBackToList: () => void;
     conversations: IConversation[];
+    fallbackPartnerName?: string;
 }
 
-const ChatWindow: React.FC<ChatWindowProps> = ({messages, onSendMessage, partnerId, activePartnerId, onBackToList, conversations}) => {
+const ChatWindow: React.FC<ChatWindowProps> = ({
+                                                   messages,
+                                                   onSendMessage,
+                                                   partnerId,
+                                                   activePartnerId,
+                                                   onBackToList,
+                                                   conversations,
+                                                   fallbackPartnerName,
+                                               }) => {
     const [form] = Form.useForm();
     const thisUserId = useSelector(getUserId);
     const [isMobile, setIsMobile] = useState<boolean>(false);
-    
-    // Get partner name from conversations
+
+    const sameId = (a?: string | number | null, b?: string | number | null) =>
+        a != null && b != null && String(a) === String(b);
+
     const conversation = conversations.find(
-        conv => conv.user1Id === partnerId || conv.user2Id === partnerId
+        (conv) => sameId(conv.user1Id, partnerId) || sameId(conv.user2Id, partnerId)
     );
-    const partnerName = conversation 
-        ? (conversation.user1Id === partnerId ? conversation.user1Name : conversation.user2Name)
-        : null;
+
+    const partnerName =
+        conversation
+            ? (sameId(conversation.user1Id, partnerId) ? conversation.user1Name : conversation.user2Name)
+            : (fallbackPartnerName ?? null);
 
     const scrollContainerRef = useRef<HTMLDivElement>(null);
     const bottomRef = useRef<HTMLDivElement>(null);
