@@ -71,7 +71,10 @@ export interface ISellerOrder {
     createdAt: string;
     trackingCode: string | null;
     confirmedAt: string | null;
-    deliveringDate: string | null;
+    delveringDate: string | null;
+    // Optional fields that may be returned as human-friendly text (e.g., "Sáng 2025-11-04")
+    deliveringAt?: string | null;
+    pickingDate?: string | null;
     orderItems: IOrderItem[] | null;
 }
 

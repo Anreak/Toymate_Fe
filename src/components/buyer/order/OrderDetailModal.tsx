@@ -1,10 +1,10 @@
 import React from 'react';
-import {Avatar, Button, Divider, Modal, Steps} from 'antd';
-import type {ISellerOrder} from "../../../types/order.type.ts";
-import {formatVND} from "../../../utils/helpers.ts";
+import { Avatar, Button, Divider, Modal, Steps } from 'antd';
+import type { ISellerOrder } from "../../../types/order.type.ts";
+import { formatVND } from "../../../utils/helpers.ts";
 import dayjs from 'dayjs';
 
-const {Step} = Steps;
+const { Step } = Steps;
 
 interface OrderDetailModalProps {
     isOpen: boolean;
@@ -30,7 +30,7 @@ const getCurrentStep = (status: ISellerOrder['sellerOrderStatus']) => {
     }
 };
 
-const OrderDetailModal: React.FC<OrderDetailModalProps> = ({isOpen, onClose, order}) => {
+const OrderDetailModal: React.FC<OrderDetailModalProps> = ({ isOpen, onClose, order }) => {
     if (!order) return null;
 
     const currentStep = getCurrentStep(order.sellerOrderStatus);
@@ -49,12 +49,12 @@ const OrderDetailModal: React.FC<OrderDetailModalProps> = ({isOpen, onClose, ord
                 <div className="bg-gray-50 p-4 rounded-lg">
                     <h3 className="font-semibold mb-4">Trạng thái đơn hàng</h3>
                     <Steps current={currentStep} status={isCancelled ? 'error' : 'process'}>
-                        <Step title="Chờ xác nhận" description={dayjs(order.createdAt).format('DD/MM/YYYY')}/>
+                        <Step title="Chờ xác nhận" description={dayjs(order.createdAt).format('DD/MM/YYYY')} />
                         <Step title="Đã xác nhận"
-                              description={order.confirmedAt ? dayjs(order.confirmedAt).format('DD/MM/YYYY') : ''}/>
+                            description={order.confirmedAt ? dayjs(order.confirmedAt).format('DD/MM/YYYY') : ''} />
                         <Step title="Đang giao"
-                              description={order.deliveringDate ? dayjs(order.deliveringDate).format('DD/MM/YYYY') : ''}/>
-                        <Step title="Hoàn thành"/>
+                            description={order.deliveringAt ? dayjs(order.deliveringAt).format('DD/MM/YYYY') : ''} />
+                        <Step title="Hoàn thành" />
                     </Steps>
                     {isCancelled && <p className="text-red-500 mt-2 text-center">Đơn hàng đã bị hủy.</p>}
                 </div>
@@ -67,9 +67,18 @@ const OrderDetailModal: React.FC<OrderDetailModalProps> = ({isOpen, onClose, ord
                     ) : (
                         <p className="text-gray-500">Chưa có mã vận đơn.</p>
                     )}
+                    <p>
+                        Ngày xác nhận: <span className="font-medium">{order.confirmedAt ? order.confirmedAt : <span className="text-gray-500">Chưa xác nhận</span>}</span>
+                    </p>
+                    <p>
+                        Ngày lấy hàng: <span className="font-medium">{order.pickingDate} </span>
+                    </p>
+                    <p>
+                        Ngày giao hàng: <span className="font-medium">{order.delveringDate} </span>
+                    </p>
                 </div>
 
-                <Divider/>
+                <Divider />
 
                 {/* Danh sách sản phẩm */}
                 <div>
@@ -78,7 +87,7 @@ const OrderDetailModal: React.FC<OrderDetailModalProps> = ({isOpen, onClose, ord
                         {order?.orderItems && order?.orderItems.map(item => (
                             <div key={item.id} className="flex items-center gap-4">
                                 <Avatar shape="square" size={64}
-                                        src={item.imageUrl}>{item.productName.charAt(0)}</Avatar>
+                                    src={item.imageUrl}>{item.productName.charAt(0)}</Avatar>
                                 <div className="flex-1">
                                     <p className="font-medium">{item.productName}</p>
                                     <p className="text-sm text-gray-500">Số lượng: x{item.quantity}</p>
@@ -91,7 +100,7 @@ const OrderDetailModal: React.FC<OrderDetailModalProps> = ({isOpen, onClose, ord
                     </div>
                 </div>
 
-                <Divider/>
+                <Divider />
 
                 {/* Tổng kết chi phí */}
                 <div className="space-y-2 text-left">

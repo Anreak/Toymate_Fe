@@ -14,7 +14,7 @@ const SellerProductPage: React.FC = () => {
   const { listCategories, getListCategories } = useCategory();
   const { uploadProductImage, deleteProductImage } = useFile();
   const { reviews, isLoading: reviewsLoading, getReviewsByProductId } = useReview();
-  
+
   const [createModalOpen, setCreateModalOpen] = useState(false);
   const [editModalOpen, setEditModalOpen] = useState(false);
   const [detailModalOpen, setDetailModalOpen] = useState(false);
@@ -31,7 +31,7 @@ const SellerProductPage: React.FC = () => {
   useEffect(() => {
     getListCategories();
     getSellerProducts();
-  }, []);
+  }, [getListCategories, getSellerProducts]);
 
   const handleCreateProduct = () => {
     createForm.resetFields();
@@ -54,7 +54,7 @@ const SellerProductPage: React.FC = () => {
           quantity: values.quantity || 0,
           isAvailable: values.isAvailable ?? true,
         });
-      } catch (err) {
+      } catch {
         message.error('Tạo sản phẩm thất bại, vui lòng thử lại.');
         setCreateModalLoading(false);
         return;
@@ -67,7 +67,7 @@ const SellerProductPage: React.FC = () => {
               await uploadProductImage(file.originFileObj as File, String(productId));
             }
           }
-        } catch (err) {
+        } catch {
           message.error('Upload ảnh thất bại, sản phẩm đã tạo thành công. Bạn có thể thêm ảnh sau!');
           setCreateModalLoading(false);
           // Do NOT close modal so user can retry upload if needed
@@ -114,9 +114,9 @@ const SellerProductPage: React.FC = () => {
           message.success('Cập nhật sản phẩm thành công!');
         }
       }
-    } catch (error) {
-
-        }
+    } catch {
+      message.error('Cập nhật sản phẩm thất bại');
+    }
   };
 
   // Delete product
@@ -136,13 +136,13 @@ const SellerProductPage: React.FC = () => {
 
   const handleImageUpload = async (file: File) => {
     if (!editingProduct) return;
-    
+
     setUploadLoading(true);
     try {
       await uploadProductImage(file, String(editingProduct.id));
       message.success('Upload ảnh thành công!');
       await getSellerProductDetail(String(editingProduct.id));
-    } catch (error) {
+    } catch {
       message.error('Upload ảnh thất bại!');
     } finally {
       setUploadLoading(false);
@@ -155,7 +155,7 @@ const SellerProductPage: React.FC = () => {
       await deleteProductImage(imageId);
       message.success('Đã xóa ảnh');
       await getSellerProductDetail(String(editingProduct.id));
-    } catch (error) {
+    } catch {
       message.error('Xóa ảnh thất bại');
     }
   };
@@ -256,10 +256,10 @@ const SellerProductPage: React.FC = () => {
             placement="topRight"
           >
             <Tooltip title="Ngừng bán">
-              <Button 
-                type="primary" 
-                danger 
-                size="small" 
+              <Button
+                type="primary"
+                danger
+                size="small"
                 icon={<DeleteOutlined />}
               />
             </Tooltip>
@@ -326,84 +326,88 @@ const SellerProductPage: React.FC = () => {
         confirmLoading={createModalLoading}
       >
         <Spin spinning={createModalLoading} tip="Đang xử lý...">
-        <Form form={createForm} layout="vertical" autoComplete="off">
-          <Form.Item
-            label="Tên Sản Phẩm"
-            name="name"
-            rules={[{ required: true, message: 'Vui lòng nhập tên sản phẩm' }]}
-          >
-            <Input placeholder="Nhập tên sản phẩm" />
-          </Form.Item>
-
-          <Form.Item label="Mô Tả" name="description">
-            <Input.TextArea rows={3} placeholder="Nhập mô tả sản phẩm" />
-          </Form.Item>
-
-          <Form.Item
-            label="Danh Mục"
-            name="categoryId"
-            rules={[{ required: true, message: 'Vui lòng chọn danh mục' }]}
-          >
-            <Select placeholder="Chọn danh mục" loading={!listCategories.length}>
-              {listCategories.map((cat) => (
-                <Select.Option key={cat.id} value={cat.id}>
-                  {cat.name}
-                </Select.Option>
-              ))}
-            </Select>
-          </Form.Item>
-
-          <Row gutter={16}>
-            <Col xs={24} md={12}>
-              <Form.Item
-                label="Giá"
-                name="price"
-                rules={[{ required: true, message: 'Vui lòng nhập giá' }]}
-              >
-                <InputNumber min={0} className="w-full" placeholder="0" />
-              </Form.Item>
-            </Col>
-            <Col xs={24} md={12}>
-              <Form.Item 
-                label="Số Lượng" 
-                name="quantity"
-                rules={[{ required: true, message: 'Vui lòng nhập số lượng' }]}
-              >
-                <InputNumber min={0} className="w-full" placeholder="0" />
-              </Form.Item>
-            </Col>
-          </Row>
-
-          <Row gutter={16}>
-            <Col xs={24} md={12}>
-              <Form.Item label="Cân Nặng (kg)" name="weight">
-                <InputNumber min={0} step={0.1} className="w-full" placeholder="0" />
-              </Form.Item>
-            </Col>
-            <Col xs={24} md={12}>
-              <Form.Item label="Còn Bán" name="isAvailable" valuePropName="checked" initialValue={true}>
-                <Switch />
-              </Form.Item>
-            </Col>
-          </Row>
-
-          <Form.Item label="Ảnh sản phẩm">
-            <Upload
-              multiple
-              listType="picture"
-              fileList={createFileList}
-              accept="image/*"
-              beforeUpload={() => false}
-              onChange={({ fileList }) => setCreateFileList(fileList)}
-              onRemove={(file) => {
-                setCreateFileList((prev) => prev.filter((f) => f.uid !== file.uid));
-                return true;
-              }}
+          <Form form={createForm} layout="vertical" autoComplete="off">
+            <Form.Item
+              label="Tên Sản Phẩm"
+              name="name"
+              rules={[{ required: true, message: 'Vui lòng nhập tên sản phẩm' }]}
             >
-              <Button type="dashed" icon={<PlusOutlined />}>Chọn ảnh</Button>
-            </Upload>
-          </Form.Item>
-        </Form>
+              <Input placeholder="Nhập tên sản phẩm" />
+            </Form.Item>
+
+            <Form.Item label="Mô Tả" name="description">
+              <Input.TextArea rows={3} placeholder="Nhập mô tả sản phẩm" />
+            </Form.Item>
+
+            <Form.Item
+              label="Danh Mục"
+              name="categoryId"
+              rules={[{ required: true, message: 'Vui lòng chọn danh mục' }]}
+            >
+              <Select placeholder="Chọn danh mục" loading={!listCategories.length}>
+                {listCategories.map((cat) => (
+                  <Select.Option key={cat.id} value={cat.id}>
+                    {cat.name}
+                  </Select.Option>
+                ))}
+              </Select>
+            </Form.Item>
+
+            <Row gutter={16}>
+              <Col xs={24} md={12}>
+                <Form.Item
+                  label="Giá"
+                  name="price"
+                  rules={[{ required: true, message: 'Vui lòng nhập giá' }]}
+                >
+                  <InputNumber min={0} className="w-full" placeholder="0" />
+                </Form.Item>
+              </Col>
+              <Col xs={24} md={12}>
+                <Form.Item
+                  label="Số Lượng"
+                  name="quantity"
+                  rules={[{ required: true, message: 'Vui lòng nhập số lượng' }]}
+                >
+                  <InputNumber min={0} className="w-full" placeholder="0" />
+                </Form.Item>
+              </Col>
+            </Row>
+
+            <Row gutter={16}>
+              <Col xs={24} md={12}>
+                <Form.Item
+                  label="Cân Nặng (kg)"
+                  name="weight"
+                  rules={[{ required: true, message: 'Vui lòng nhập cân nặng' }]}
+                >
+                  <InputNumber min={0} step={0.1} className="w-full" placeholder="0" />
+                </Form.Item>
+              </Col>
+              <Col xs={24} md={12}>
+                <Form.Item label="Còn Bán" name="isAvailable" valuePropName="checked" initialValue={true}>
+                  <Switch />
+                </Form.Item>
+              </Col>
+            </Row>
+
+            <Form.Item label="Ảnh sản phẩm">
+              <Upload
+                multiple
+                listType="picture"
+                fileList={createFileList}
+                accept="image/*"
+                beforeUpload={() => false}
+                onChange={({ fileList }) => setCreateFileList(fileList)}
+                onRemove={(file) => {
+                  setCreateFileList((prev) => prev.filter((f) => f.uid !== file.uid));
+                  return true;
+                }}
+              >
+                <Button type="dashed" icon={<PlusOutlined />}>Chọn ảnh</Button>
+              </Upload>
+            </Form.Item>
+          </Form>
         </Spin>
       </Modal>
 
@@ -458,8 +462,8 @@ const SellerProductPage: React.FC = () => {
               </Form.Item>
             </Col>
             <Col xs={24} md={12}>
-              <Form.Item 
-                label="Số Lượng" 
+              <Form.Item
+                label="Số Lượng"
                 name="quantity"
                 rules={[{ required: true, message: 'Vui lòng nhập số lượng' }]}
               >
@@ -470,7 +474,11 @@ const SellerProductPage: React.FC = () => {
 
           <Row gutter={16}>
             <Col xs={24} md={12}>
-              <Form.Item label="Cân Nặng (kg)" name="weight">
+              <Form.Item
+                label="Cân Nặng (kg)"
+                name="weight"
+                rules={[{ required: true, message: 'Vui lòng nhập cân nặng' }]}
+              >
                 <InputNumber min={0} step={0.1} className="w-full" placeholder="0" />
               </Form.Item>
             </Col>
@@ -522,8 +530,8 @@ const SellerProductPage: React.FC = () => {
             {sellerProductDetail?.images && sellerProductDetail.images.length > 0 ? (
               <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                 {sellerProductDetail.images.map((img) => (
-                  <div 
-                    key={img.id} 
+                  <div
+                    key={img.id}
                     className="relative border rounded-lg overflow-hidden bg-gray-100"
                     style={{
                       width: '200px',
@@ -533,9 +541,9 @@ const SellerProductPage: React.FC = () => {
                       justifyContent: 'center'
                     }}
                   >
-                    <Button 
-                      size="small" 
-                      danger 
+                    <Button
+                      size="small"
+                      danger
                       className="!absolute top-2 right-2 z-10"
                       icon={<DeleteOutlined />}
                       onClick={() => handleDeleteImage(img.id)}
@@ -589,10 +597,10 @@ const SellerProductPage: React.FC = () => {
                   </div>
                   <div className="text-sm text-gray-600 mt-1">
                     Đánh giá trung bình: {' '}
-                    <Rate 
-                      disabled 
-                      allowHalf 
-                      value={reviews.reduce((acc, review) => acc + review.rating, 0) / reviews.length} 
+                    <Rate
+                      disabled
+                      allowHalf
+                      value={reviews.reduce((acc, review) => acc + review.rating, 0) / reviews.length}
                     />
                     <span className="ml-2 font-semibold">
                       {(reviews.reduce((acc, review) => acc + review.rating, 0) / reviews.length).toFixed(1)} / 5
@@ -607,8 +615,8 @@ const SellerProductPage: React.FC = () => {
                     <List.Item key={review.id}>
                       <List.Item.Meta
                         avatar={
-                          <Avatar 
-                            src={review.avatarUrl} 
+                          <Avatar
+                            src={review.avatarUrl}
                             size={48}
                           >
                             {review.userName?.charAt(0).toUpperCase() || 'U'}
@@ -640,7 +648,7 @@ const SellerProductPage: React.FC = () => {
                 />
               </>
             ) : (
-              <Empty 
+              <Empty
                 description="Chưa có đánh giá nào cho sản phẩm này"
                 image={Empty.PRESENTED_IMAGE_SIMPLE}
               />
