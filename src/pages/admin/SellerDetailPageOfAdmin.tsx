@@ -182,27 +182,29 @@ const SellerDetailPageOfAdmin: React.FC = () => {
 
                                     <Divider />
 
-                                    <div className="flex justify-end gap-2">
-                                        <Button
-                                            type="primary"
-                                            danger
-                                            icon={<CloseOutlined />}
-                                            size="large"
-                                            onClick={handleReject}
-                                            loading={loading}
-                                        >
-                                            Từ chối
-                                        </Button>
-                                        <Button
-                                            type="primary"
-                                            icon={<CheckOutlined />}
-                                            size="large"
-                                            onClick={handleApprove}
-                                            loading={loading}
-                                        >
-                                            Xác minh
-                                        </Button>
-                                    </div>
+                                    {sellerDetail?.isVerified !== 2 && (
+                                        <div className="flex justify-end gap-2">
+                                            <Button
+                                                type="primary"
+                                                danger
+                                                icon={<CloseOutlined />}
+                                                size="large"
+                                                onClick={handleReject}
+                                                loading={loading}
+                                            >
+                                                Từ chối
+                                            </Button>
+                                            <Button
+                                                type="primary"
+                                                icon={<CheckOutlined />}
+                                                size="large"
+                                                onClick={handleApprove}
+                                                loading={loading}
+                                            >
+                                                Xác minh
+                                            </Button>
+                                        </div>
+                                    )}
                                 </div>
                             )}
                         </Spin>

@@ -98,6 +98,7 @@ export interface ISellerDetailInfo {
     bankAccountNumber: string
     citizenIdNumber: string
     businessAddress?: IBusinessAddress
+    isVerified?: number
 }
 
 export interface IVerificationRequestResponse {

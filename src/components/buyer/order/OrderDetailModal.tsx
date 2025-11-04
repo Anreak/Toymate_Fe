@@ -53,7 +53,7 @@ const OrderDetailModal: React.FC<OrderDetailModalProps> = ({ isOpen, onClose, or
                         <Step title="Đã xác nhận"
                             description={order.confirmedAt ? dayjs(order.confirmedAt).format('DD/MM/YYYY') : ''} />
                         <Step title="Đang giao"
-                            description={order.deliveringAt ? dayjs(order.deliveringAt).format('DD/MM/YYYY') : ''} />
+                            description={order.delveringDate ? order.delveringDate : ''} />
                         <Step title="Hoàn thành" />
                     </Steps>
                     {isCancelled && <p className="text-red-500 mt-2 text-center">Đơn hàng đã bị hủy.</p>}
