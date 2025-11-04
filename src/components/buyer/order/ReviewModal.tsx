@@ -1,8 +1,9 @@
 import React from 'react';
-import {Button, Form, Input, Modal, Rate} from 'antd';
-import {useReview} from "../../../hooks/useReview.ts";
-import {useSelector} from 'react-redux';
-import {getUserId} from "../../../store/reducers/auth.ts";
+import { Button, Form, Input, Modal, Rate } from 'antd';
+import { useReview } from "../../../hooks/useReview.ts";
+import { useSelector } from 'react-redux';
+import { getUserId } from "../../../store/reducers/auth.ts";
+
 
 interface ReviewModalProps {
     isOpen: boolean;
@@ -11,9 +12,9 @@ interface ReviewModalProps {
     productName: string | null;
 }
 
-const ReviewModal: React.FC<ReviewModalProps> = ({isOpen, onClose, productId, productName}) => {
+const ReviewModal: React.FC<ReviewModalProps> = ({ isOpen, onClose, productId, productName }) => {
     const [form] = Form.useForm();
-    const {createReview} = useReview();
+    const { createReview } = useReview();
     const userId = useSelector(getUserId);
 
     const handleFinish = async (values: { rating: number; comment: string }) => {
@@ -55,14 +56,14 @@ const ReviewModal: React.FC<ReviewModalProps> = ({isOpen, onClose, productId, pr
                 <Form.Item
                     name="rating"
                     label="Bạn đánh giá sản phẩm này bao nhiêu sao?"
-                    rules={[{required: true, message: 'Vui lòng chọn số sao!'}]}
+                    rules={[{ required: true, message: 'Vui lòng chọn số sao!' }]}
                 >
-                    <Rate/>
+                    <Rate />
                 </Form.Item>
                 <Form.Item
                     name="comment"
                     label="Hãy chia sẻ cảm nhận của bạn về sản phẩm"
-                    rules={[{required: true, message: 'Vui lòng viết nhận xét!'}]}
+                    rules={[{ required: true, message: 'Vui lòng viết nhận xét!' }]}
                 >
                     <Input.TextArea
                         rows={5}
