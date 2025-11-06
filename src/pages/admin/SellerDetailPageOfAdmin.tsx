@@ -148,37 +148,39 @@ const SellerDetailPageOfAdmin: React.FC = () => {
                                         </>
                                     )}
 
-                                    <div>
-                                        <h3 className="text-lg font-semibold mb-4">Ảnh Căn Cước Công Dân</h3>
-                                        <Row gutter={[16, 16]}>
-                                            <Col xs={24} md={12}>
-                                                <Card title="Mặt trước" size="small" bordered>
-                                                    {frontUrl ? (
-                                                        <Image
-                                                            src={frontUrl}
-                                                            alt="Mặt trước CCCD"
-                                                            style={{ maxWidth: '100%', height: 'auto' }}
-                                                        />
-                                                    ) : (
-                                                        <span className="text-gray-400">Không có ảnh</span>
-                                                    )}
-                                                </Card>
-                                            </Col>
-                                            <Col xs={24} md={12}>
-                                                <Card title="Mặt sau" size="small" bordered>
-                                                    {backUrl ? (
-                                                        <Image
-                                                            src={backUrl}
-                                                            alt="Mặt sau CCCD"
-                                                            style={{ maxWidth: '100%', height: 'auto' }}
-                                                        />
-                                                    ) : (
-                                                        <span className="text-gray-400">Không có ảnh</span>
-                                                    )}
-                                                </Card>
-                                            </Col>
-                                        </Row>
-                                    </div>
+                                    {sellerDetail?.isVerified !== 2 && (
+                                        <div>
+                                            <h3 className="text-lg font-semibold mb-4">Ảnh Căn Cước Công Dân</h3>
+                                            <Row gutter={[16, 16]}>
+                                                <Col xs={24} md={12}>
+                                                    <Card title="Mặt trước" size="small" bordered>
+                                                        {frontUrl ? (
+                                                            <Image
+                                                                src={frontUrl}
+                                                                alt="Mặt trước CCCD"
+                                                                style={{ maxWidth: '100%', height: 'auto' }}
+                                                            />
+                                                        ) : (
+                                                            <span className="text-gray-400">Không có ảnh</span>
+                                                        )}
+                                                    </Card>
+                                                </Col>
+                                                <Col xs={24} md={12}>
+                                                    <Card title="Mặt sau" size="small" bordered>
+                                                        {backUrl ? (
+                                                            <Image
+                                                                src={backUrl}
+                                                                alt="Mặt sau CCCD"
+                                                                style={{ maxWidth: '100%', height: 'auto' }}
+                                                            />
+                                                        ) : (
+                                                            <span className="text-gray-400">Không có ảnh</span>
+                                                        )}
+                                                    </Card>
+                                                </Col>
+                                            </Row>
+                                        </div>
+                                    )}
 
                                     <Divider />
 
