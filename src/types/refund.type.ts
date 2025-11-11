@@ -1,7 +1,8 @@
 export interface ICreateRefundRequest {
     orderId: number;
+    userId: string
     reason: string;
-    status: string
+    amount: number
 }
 
 export interface IRefundResponse {

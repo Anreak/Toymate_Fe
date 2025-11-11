@@ -66,7 +66,7 @@ export interface ISellerOrder {
     id: number;
     sellerId: number;
     shippingFee: number;
-    sellerOrderStatus: 'Pending' | 'Confirmed' | 'Delivering' | 'Completed' | 'Cancelled';
+    sellerOrderStatus: 'Pending' | 'Processing' | 'Shipped' | 'Unpaid' | 'Completed' | 'Cancelled' | 'Refunded';
     totalSellerAmount: number;
     createdAt: string;
     trackingCode: string | null;

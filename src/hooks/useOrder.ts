@@ -86,6 +86,33 @@ export const useOrder = () => {
         }
     }, [instance]);
 
+    const userUpdateOrderStatus = useCallback(async (sellerOrderId: number, orderStatus: ISellerOrder['sellerOrderStatus']) => {
+        setIsLoading(true);
+        try {
+            await instance.get(`/UserChangeOrder/${sellerOrderId}/${orderStatus}`);
+            notification.success({message: "Huỷ đơn hàng thành công."})
+        } catch (error) {
+            getErrorMessage(error as AxiosError);
+        } finally {
+            setIsLoading(false);
+        }
+    }, [instance]);
+
+    const updateOrderStatus = useCallback(async (sellerOrderId: number, newStatus: ISellerOrder['sellerOrderStatus'], note: string = "") => {
+        setIsLoading(true);
+        try {
+            await instance.post(`/api/Order/seller-order/${sellerOrderId}/status`, {
+                sellerOrderId,
+                newStatus,
+                note
+            });
+        } catch (error) {
+            getErrorMessage(error as AxiosError);
+        } finally {
+            setIsLoading(false);
+        }
+    }, [instance]);
+
     return {
         order,
         listOrder,
@@ -96,6 +123,8 @@ export const useOrder = () => {
         getOrderDetail,
         getOrderCost,
         placeOrder,
-        getOrderHistory
+        getOrderHistory,
+        updateOrderStatus,
+        userUpdateOrderStatus,
     }
 }

@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from 'react';
-import {Avatar, Button, Card, Divider, Empty, Pagination, Spin, Tag} from 'antd';
+import {Avatar, Button, Card, Divider, Empty, Pagination, Popconfirm, Spin, Tag} from 'antd';
 import {useOrder} from "../../hooks/useOrder.ts";
 import type {ISellerOrder} from "../../types/order.type.ts";
 import {formatVND} from "../../utils/helpers.ts";
@@ -9,20 +9,22 @@ import ReviewModal from "../../components/buyer/order/ReviewModal.tsx";
 import OrderDetailModal from "../../components/buyer/order/OrderDetailModal.tsx";
 
 const StatusTag: React.FC<{ status: ISellerOrder['sellerOrderStatus'] }> = ({status}) => {
-    const statusMap = {
+    const statusMap: Record<string, { color: string; text: string }> = {
         Pending: {color: 'gold', text: 'Chờ xác nhận'},
-        Confirmed: {color: 'blue', text: 'Đã xác nhận'},
-        Delivering: {color: 'processing', text: 'Đang giao hàng'},
-        Completed: {color: 'success', text: 'Đã hoàn thành'},
+        Processing: {color: 'blue', text: 'Đang giao'},
+        Shipped: {color: 'cyan', text: 'Đã giao'},
+        Unpaid: {color: 'orange', text: 'Chưa thanh toán'},
+        Completed: {color: 'green', text: 'Đã hoàn thành'},
         Cancelled: {color: 'default', text: 'Đã hủy'},
+        Refunded: {color: 'purple', text: 'Đã hoàn tiền'},
     };
-    const {color, text} = statusMap[status] || {color: 'default', text: status};
+
+    const {color, text} = statusMap[status] ?? {color: 'default', text: status};
     return <Tag color={color}>{text}</Tag>;
 };
 
-
 const OrderHistoryPage: React.FC = () => {
-    const {sellerOrders, isLoading, getOrderHistory} = useOrder();
+    const {sellerOrders, isLoading, getOrderHistory, userUpdateOrderStatus} = useOrder();
     const [currentPage, setCurrentPage] = useState(1);
     const [isRefundModalOpen, setIsRefundModalOpen] = useState(false);
     const [selectedOrderId, setSelectedOrderId] = useState<number | null>(null);
@@ -137,13 +139,27 @@ const OrderHistoryPage: React.FC = () => {
                                             className="text-red-500">{formatVND(order.totalSellerAmount)}</span>
                                         </p>
                                         <div className="flex justify-end gap-2 mt-2">
-                                            {(order.sellerOrderStatus === 'Completed' || order.sellerOrderStatus === 'Delivering') && (
+                                            {order.sellerOrderStatus === 'Pending' && (
+                                                <Popconfirm
+                                                    title="Hủy đơn hàng?"
+                                                    description="Bạn chắc chắn muốn hủy đơn hàng này khi đang chờ xác nhận?"
+                                                    okText="Hủy đơn"
+                                                    okType="danger"
+                                                    cancelText="Không"
+                                                    onConfirm={async () => {
+                                                        await userUpdateOrderStatus(order.id, 'Cancelled')
+
+                                                        await getOrderHistory()
+                                                    }
+                                                    }
+                                                >
+                                                    <Button danger>Hủy đơn</Button>
+                                                </Popconfirm>
+                                            )}
+                                            {(order.sellerOrderStatus === 'Shipped') && (
                                                 <Button onClick={() => handleOpenRefundModal(order.id)}>
                                                     Yêu cầu Hoàn tiền
                                                 </Button>
-                                            )}
-                                            {order.sellerOrderStatus === 'Completed' && (
-                                                <Button>Viết đánh giá</Button>
                                             )}
                                             <Button type="primary" onClick={() => handleOpenDetailModal(order)}>
                                                 Xem chi tiết
@@ -170,9 +186,9 @@ const OrderHistoryPage: React.FC = () => {
             )}
             <RefundRequestModal
                 isOpen={isRefundModalOpen}
-                status={'pending'}
                 onClose={() => setIsRefundModalOpen(false)}
                 orderId={selectedOrderId}
+                amount={sellerOrders.find(o => o.id === selectedOrderId)?.totalSellerAmount}
             />
             <ReviewModal
                 isOpen={isReviewModalOpen}
